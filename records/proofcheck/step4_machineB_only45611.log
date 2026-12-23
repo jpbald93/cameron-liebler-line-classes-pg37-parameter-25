@@ -1,0 +1,70 @@
+proof check of step 2: 8 of 13 profiles are complete; 54 tasks with about 3228 cases to do on 16 cores.
+On the machine this was written on a case takes 4 to 10 seconds on one core, so expect 0.2 to 0.6 hours (a rough estimate; the time left is printed after every task).
+[1/54, 4 min, about 197 min left] profile 4, part 12 of 14: ok
+[2/54, 4 min, about 98 min left] profile 4, part 4 of 14: ok
+[3/54, 4 min, about 67 min left] profile 4, part 14 of 14: ok
+[4/54, 4 min, about 49 min left] profile 4, part 11 of 14: ok
+[5/54, 4 min, about 39 min left] profile 4, part 8 of 14: ok
+[6/54, 4 min, about 32 min left] profile 4, part 10 of 14: ok
+[7/54, 4 min, about 27 min left] profile 4, part 5 of 14: ok
+[8/54, 4 min, about 23 min left] profile 4, part 7 of 14: ok
+[9/54, 4 min, about 20 min left] profile 4, part 2 of 14: ok
+[10/54, 4 min, about 18 min left] profile 4, part 3 of 14: ok
+[11/54, 4 min, about 16 min left] profile 4, part 13 of 14: ok
+[12/54, 4 min, about 15 min left] profile 4, part 9 of 14: ok
+[13/54, 4 min, about 13 min left] profile 4, part 6 of 14: ok
+[14/54, 4 min, about 12 min left] profile 4, part 1 of 14: ok
+[15/54, 5 min, about 13 min left] profile 5, part 2 of 14: ok
+[16/54, 5 min, about 12 min left] profile 6, part 1 of 14: ok
+[17/54, 5 min, about 11 min left] profile 6, part 2 of 14: ok
+[18/54, 5 min, about 11 min left] profile 5, part 1 of 14: ok
+[19/54, 6 min, about 10 min left] profile 6, part 3 of 14: ok
+[20/54, 6 min, about 10 min left] profile 6, part 4 of 14: ok
+[21/54, 6 min, about 9 min left] profile 6, part 5 of 14: ok
+[22/54, 6 min, about 9 min left] profile 6, part 6 of 14: ok
+[23/54, 6 min, about 9 min left] profile 6, part 7 of 14: ok
+[24/54, 7 min, about 8 min left] profile 6, part 8 of 14: ok
+[25/54, 7 min, about 8 min left] profile 6, part 9 of 14: ok
+[26/54, 7 min, about 7 min left] profile 6, part 10 of 14: ok
+[27/54, 7 min, about 7 min left] profile 6, part 11 of 14: ok
+[28/54, 7 min, about 7 min left] profile 6, part 12 of 14: ok
+[29/54, 7 min, about 6 min left] profile 6, part 13 of 14: ok
+[30/54, 8 min, about 6 min left] profile 6, part 14 of 14: ok
+[31/54, 9 min, about 7 min left] profile 5, part 12 of 14: ok
+[32/54, 9 min, about 6 min left] profile 5, part 6 of 14: ok
+[33/54, 9 min, about 6 min left] profile 5, part 3 of 14: ok
+[34/54, 9 min, about 5 min left] profile 5, part 4 of 14: ok
+[35/54, 9 min, about 5 min left] profile 11, part 3 of 14: ok
+[36/54, 9 min, about 5 min left] profile 5, part 9 of 14: ok
+[37/54, 9 min, about 4 min left] profile 5, part 7 of 14: ok
+[38/54, 9 min, about 4 min left] profile 5, part 11 of 14: ok
+[39/54, 9 min, about 4 min left] profile 5, part 13 of 14: ok
+[40/54, 9 min, about 3 min left] profile 5, part 5 of 14: ok
+[41/54, 9 min, about 3 min left] profile 11, part 4 of 14: ok
+[42/54, 9 min, about 3 min left] profile 5, part 8 of 14: ok
+[43/54, 9 min, about 2 min left] profile 5, part 14 of 14: ok
+[44/54, 9 min, about 2 min left] profile 5, part 10 of 14: ok
+[45/54, 9 min, about 2 min left] profile 11, part 5 of 14: ok
+[46/54, 10 min, about 2 min left] profile 11, part 6 of 14: ok
+[47/54, 11 min, about 2 min left] profile 11, part 8 of 14: ok
+[48/54, 11 min, about 1 min left] profile 11, part 7 of 14: ok
+[49/54, 11 min, about 1 min left] profile 11, part 10 of 14: ok
+[50/54, 11 min, about 1 min left] profile 11, part 12 of 14: ok
+[51/54, 11 min, about 1 min left] profile 11, part 9 of 14: ok
+[52/54, 11 min, about 0 min left] profile 11, part 13 of 14: ok
+[53/54, 11 min, about 0 min left] profile 11, part 14 of 14: ok
+[54/54, 11 min, about 0 min left] profile 11, part 11 of 14: ok
+   profile  0:     6 cases,     6 with a verified proof   PROOF-CHECKED
+   profile  1:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  2:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  3:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  4:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile  5:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile  6:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile  7:  7049 cases,     0 with a verified proof
+   profile  8:     2 cases,     2 with a verified proof   PROOF-CHECKED
+   profile  9:     6 cases,     6 with a verified proof   PROOF-CHECKED
+   profile 10:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile 11:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile 12:     2 cases,     2 with a verified proof   PROOF-CHECKED
+PROOF CHECK NOT COMPLETE: 12 of 13 profiles proof-checked; open: [7]; failed tasks: []; profiles whose proof run disagrees with the stored run: []

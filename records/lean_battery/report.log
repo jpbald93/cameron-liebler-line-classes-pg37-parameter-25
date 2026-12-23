@@ -1,0 +1,33 @@
+LEANCHECK pg37x25lean Wed Dec 23 04:18:07 AM UTC 2026
+PASS (33 declarations, standard axioms only)
+ok pencil_sum_identity_coeff rejected
+ok converse_point_sums_rhs rejected
+ok residue_lemma_disjunction rejected
+ok diag_constant_conclusion rejected
+ok quadrangle_of_five_bound rejected
+ok invariant_copy_count_rhs rejected
+ALL 6 TAMPERING TESTS REJECTED
+2026-12-23 04:22:48 step2b 10/24
+2026-12-23 04:25:25 step2b 20/24
+2026-12-23 04:27:00 layer 8b: 21 witness links, 0 rejected claims
+2026-12-23 04:27:00 ALL DONE
+
+see inventory.md for the definition table
+GAPCHECK DONE
+linter (library): 0 warnings in 6 files
+linter (scratch): 0 warnings in 0 files
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (33 declarations, standard axioms only) |
+| tamper (layer 2) | 6/6 planted defects rejected, ALL TAMPERING TESTS REJECTED |
+| baseline build | 6 of 6 files ok |
+| conclusion mutations (layer 4) | **55/55 rejected** (55 by error, 0 by timeout/heartbeat); 0 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 20 probed ok — no-hyp 4 |
+| satisfiability (layer 8) | 3/24 certified [0 with hypotheses, 3 hypothesis-free binders, 0 closed], 21 unresolved, 0 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 21 theorems linked (21 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 24/24 credited, 0 unresolved |
+| hypothesis ablation (layer 6) | 42 needed, **0 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 0 warnings in 6 files |
+| linter, scratch (layer 7) | 0 warnings in 0 files |
+| bridge inventory (layer 9) | 8 notions, 1 has-bridge, 7 NO-BRIDGE (see inventory.md) |
+== REPORT $HOME/leancheck/reports/pg37x25lean_20261223_041807.md
+LEANCHECK DONE Wed Dec 23 04:29:21 AM UTC 2026

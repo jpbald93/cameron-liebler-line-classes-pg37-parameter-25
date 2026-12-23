@@ -1,0 +1,1 @@
+{"pair": 7, "h": [0, 8, 16, 12, 13, 8, 0], "g": [0, 7, 21, 7, 14, 7, 1], "label": 1, "cubes": 7049, "part": [65, 118], "cubes_checked": 60, "points_with_label": 8, "line_types": 28, "variables": 52255, "clauses": 257499, "solutions": 0, "labellings": [], "stabilisers": [], "check": "VERIFIED UNSAT: 60 cubes, part 65 of 118", "seconds": 141.2}

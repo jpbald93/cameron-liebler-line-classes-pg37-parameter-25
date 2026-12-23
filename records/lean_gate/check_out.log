@@ -1,0 +1,121 @@
+@Setup : {P : Type u_1} → {L : Type u_2} → [Fintype P] → [Fintype L] → Type (max u_1 u_2)
+@Setup.pencil_sum_identity : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [inst_3 : DecidableEq L] (S : Setup) (X : Finset L) (x : ℚ),
+  S.IsCL X x →
+    ∀ (m : L), ∑ P_1 ∈ S.lnPts m, S.nCount X P_1 = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1) * if m ∈ X then 1 else 0
+@Setup.converse_point_sums : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [inst_3 : DecidableEq L] (S : Setup) (w : P → ℤ) (x : ℤ),
+  (∀ (l : L), ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x ∨ ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1)) →
+    ∃ X u,
+      (∀ (l : L), l ∈ X ↔ ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1)) ∧
+        ∀ (l : L), S.lsumQ u l = if l ∈ X then 1 else 0
+@residue_lemma : ∀ {A : Type u_1} {B : Type u_2} [Nonempty A] [Nonempty B] {r : ℕ},
+  3 ≤ r →
+    ∀ (α : A → ZMod r) (β : B → ZMod r),
+      (∀ (a : A) (b : B), α a + β b = 0 ∨ α a + β b = 1) → (∀ (a a' : A), α a = α a') ∨ ∀ (b b' : B), β b = β b'
+@diag_constant : ∀ {A : Type u_1} {r : ℕ},
+  3 ≤ r →
+    ∀ (a b : A → ℤ),
+      (∀ (P : A), a P = 0 ∨ a P = 1) →
+        (∀ (P : A), b P = 0 ∨ b P = 1) → (∀ (P Q : A), ↑(a P - b P) = ↑(a Q - b Q)) → ∀ (P Q : A), a P - b P = a Q - b Q
+@transversal_corollary : ∀ {q s e1 e2 x : ℤ},
+  x = (q + 1) * s - q * (e1 + e2) → q + 1 ∣ x - (e1 + e2) ∧ x = (q + 1) * (s - e1 - e2) + (e1 + e2)
+@homology_r_point : ∀ {q r x V s u k : ℤ}, x - V + (q + 1) * s = s + u + r * k → x - V + q * s - u = r * k
+@homology_r_flag : ∀ {q r x U V N s t u v k : ℤ},
+  q + 1 ≠ 0 →
+    x = U + V - (q + 1) * N →
+      x - V + (q + 1) * s + (x - U + (q + 1) * t) = x + (q + 1) * (v + u + r * k) → s + t - u - v - N = r * k
+@homology_two_s : ∀ {a b u v N s : ℤ}, a + b - u - v - N = 2 * s → 2 * s = a + b - u - v - N
+@involution_two_lines : ∀ {q x e1 e2 t tp Cb Ra nPa nQb mAb mBa : ℤ},
+  q + 1 ≠ 0 →
+    nPa + mAb = x + (q + 1) * (e1 + t) →
+      nQb + mAb = x + (q + 1) * Cb →
+        nPa + mBa = x + (q + 1) * Ra → nQb + mBa = x + (q + 1) * (e2 + tp) → tp = Ra + Cb - t - e1 - e2
+@involution_parity : ∀ {t T s : ℤ}, t = T + 2 * s → t - T = 2 * s ∧ (t - T) % 2 = 0
+@quadrangle_of_five : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [DecidableEq L] (S : Setup) (A : Finset P),
+  5 ≤ A.card → (∀ (l : L), {P_1 ∈ A | S.Inc P_1 l}.card ≤ 3) → ∃ B ⊆ A, IsQuad S B
+@quadrangle_of_four : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [DecidableEq L] (S : Setup) (A : Finset P),
+  4 ≤ A.card → (∀ (l : L), {P_1 ∈ A | S.Inc P_1 l}.card ≤ 2) → ∃ B ⊆ A, IsQuad S B
+@conj_fiber_card : ∀ {G : Type u_1} [inst : Group G] [Fintype G] [DecidableEq G] (H : Subgroup G) (g : G),
+  Nat.card { x // x⁻¹ * g * x ∈ H } = Nat.card { h // ∃ x, x⁻¹ * g * x = ↑h } * Nat.card ↥(Subgroup.centralizer {g})
+@orbit_fiber_card : ∀ {G : Type u_1} {X : Type u_2} [inst : Group G] [inst_1 : MulAction G X] [Fintype G] [Fintype X]
+  [DecidableEq G] [DecidableEq X] (Y : X) (g : G),
+  Nat.card { x // x⁻¹ * g * x ∈ MulAction.stabilizer G Y } =
+    Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z } * Nat.card ↥(MulAction.stabilizer G Y)
+@invariant_copy_count : ∀ {G : Type u_1} {X : Type u_2} [inst : Group G] [inst_1 : MulAction G X] [Fintype G]
+  [Fintype X] [DecidableEq G] [DecidableEq X] (Y : X) (g : G),
+  Nat.card { h // ∃ x, x⁻¹ * g * x = ↑h } * Nat.card ↥(Subgroup.centralizer {g}) =
+    Nat.card ↥(MulAction.stabilizer G Y) * Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z }
+@bridge_isCL_iff : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [inst_3 : DecidableEq L] (S : Setup) (X : Finset L) (x : ℚ),
+  S.IsCL X x ↔ ∃ u, (∀ (l : L), ∑ P ∈ S.lnPts l, u P = if l ∈ X then 1 else 0) ∧ ∑ P, u P = x
+@bridge_nCount : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P] [DecidableEq L]
+  (S : Setup) (X : Finset L) (P_1 : P), S.nCount X P_1 = ↑{l ∈ X | S.Inc P_1 l}.card
+@bridge_lsumQ : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P] [DecidableEq L]
+  (S : Setup) (u : P → ℚ) (l : L), S.lsumQ u l = ∑ P ∈ S.lnPts l, u P
+@bridge_pencil_sum_identity : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [inst_3 : DecidableEq L] (S : Setup) (X : Finset L) (x : ℚ),
+  S.IsCL X x →
+    ∀ (m : L), ∑ P_1 ∈ S.lnPts m, S.nCount X P_1 = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1) * if m ∈ X then 1 else 0
+@bridge_converse_point_sums : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [inst_3 : DecidableEq L] (S : Setup) (w : P → ℤ) (x : ℤ),
+  (∀ (l : L), ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x ∨ ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1)) →
+    ∃ X u,
+      (∀ (l : L), l ∈ X ↔ ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1)) ∧
+        ∀ (l : L), S.lsumQ u l = if l ∈ X then 1 else 0
+@bridge_residue_lemma : ∀ {A : Type u_1} {B : Type u_2} [Nonempty A] [Nonempty B] {r : ℕ},
+  3 ≤ r →
+    ∀ (α : A → ZMod r) (β : B → ZMod r),
+      (∀ (a : A) (b : B), α a + β b = 0 ∨ α a + β b = 1) → (∀ (a a' : A), α a = α a') ∨ ∀ (b b' : B), β b = β b'
+@bridge_diag_constant : ∀ {A : Type u_1} {r : ℕ},
+  3 ≤ r →
+    ∀ (a b : A → ℤ),
+      (∀ (P : A), a P = 0 ∨ a P = 1) →
+        (∀ (P : A), b P = 0 ∨ b P = 1) → (∀ (P Q : A), ↑(a P - b P) = ↑(a Q - b Q)) → ∀ (P Q : A), a P - b P = a Q - b Q
+@bridge_transversal_corollary : ∀ {q s e1 e2 x : ℤ},
+  x = (q + 1) * s - q * (e1 + e2) → q + 1 ∣ x - (e1 + e2) ∧ x = (q + 1) * (s - e1 - e2) + (e1 + e2)
+@bridge_homology_r_point : ∀ {q r x V s u k : ℤ}, x - V + (q + 1) * s = s + u + r * k → x - V + q * s - u = r * k
+@bridge_homology_r_flag : ∀ {q r x U V N s t u v k : ℤ},
+  q + 1 ≠ 0 →
+    x = U + V - (q + 1) * N →
+      x - V + (q + 1) * s + (x - U + (q + 1) * t) = x + (q + 1) * (v + u + r * k) → s + t - u - v - N = r * k
+@bridge_homology_two_s : ∀ {a b u v N s : ℤ}, a + b - u - v - N = 2 * s → 2 * s = a + b - u - v - N
+@bridge_involution_two_lines : ∀ {q x e1 e2 t tp Cb Ra nPa nQb mAb mBa : ℤ},
+  q + 1 ≠ 0 →
+    nPa + mAb = x + (q + 1) * (e1 + t) →
+      nQb + mAb = x + (q + 1) * Cb →
+        nPa + mBa = x + (q + 1) * Ra → nQb + mBa = x + (q + 1) * (e2 + tp) → tp = Ra + Cb - t - e1 - e2
+@bridge_involution_parity : ∀ {t T s : ℤ}, t = T + 2 * s → t - T = 2 * s ∧ (t - T) % 2 = 0
+@bridge_quadrangle_of_five : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [DecidableEq L] (S : Setup) (A : Finset P),
+  5 ≤ A.card → (∀ (l : L), {P_1 ∈ A | S.Inc P_1 l}.card ≤ 3) → ∃ B ⊆ A, IsQuad S B
+@bridge_quadrangle_of_four : ∀ {P : Type u_1} {L : Type u_2} [inst : Fintype P] [inst_1 : Fintype L] [DecidableEq P]
+  [DecidableEq L] (S : Setup) (A : Finset P),
+  4 ≤ A.card → (∀ (l : L), {P_1 ∈ A | S.Inc P_1 l}.card ≤ 2) → ∃ B ⊆ A, IsQuad S B
+@bridge_conj_fiber_card : ∀ {G : Type u_1} [inst : Group G] [Fintype G] [DecidableEq G] (H : Subgroup G) (g : G),
+  Nat.card { x // x⁻¹ * g * x ∈ H } = Nat.card { h // ∃ x, x⁻¹ * g * x = ↑h } * Nat.card ↥(Subgroup.centralizer {g})
+@bridge_orbit_fiber_card : ∀ {G : Type u_1} {X : Type u_2} [inst : Group G] [inst_1 : MulAction G X] [Fintype G]
+  [Fintype X] [DecidableEq G] [DecidableEq X] (Y : X) (g : G),
+  Nat.card { x // x⁻¹ * g * x ∈ MulAction.stabilizer G Y } =
+    Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z } * Nat.card ↥(MulAction.stabilizer G Y)
+@bridge_invariant_copy_count : ∀ {G : Type u_1} {X : Type u_2} [inst : Group G] [inst_1 : MulAction G X] [Fintype G]
+  [Fintype X] [DecidableEq G] [DecidableEq X] (Y : X) (g : G),
+  Nat.card { h // ∃ x, x⁻¹ * g * x = ↑h } * Nat.card ↥(Subgroup.centralizer {g}) =
+    Nat.card ↥(MulAction.stabilizer G Y) * Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z }
+'PG25.Setup.pencil_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.Setup.converse_point_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.residue_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.diag_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.transversal_corollary' depends on axioms: [propext, Quot.sound]
+'PG25.homology_r_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.homology_r_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.homology_two_s' does not depend on any axioms
+'PG25.involution_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.involution_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.quadrangle_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.quadrangle_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.conj_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.orbit_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.invariant_copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]

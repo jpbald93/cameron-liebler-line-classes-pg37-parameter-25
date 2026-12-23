@@ -1,0 +1,44 @@
+gate.sh 2026-12-23 04:18:07 UTC in $HOME/pg37x25lean
+sources: PG25.lean PG25/Basic.lean PG25/Bridge.lean PG25/Copies.lean PG25/Geometry.lean PG25/Lemmas.lean PG25/SatWitness.lean 
+stage 0: no forbidden tokens
+--- lake build (exit 0)
+Build completed successfully (3024 jobs).
+--- lake env lean checks/AxiomsGate.lean (exit 0)
+'PG25.Setup.pencil_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.Setup.converse_point_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.residue_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.diag_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.transversal_corollary' depends on axioms: [propext, Quot.sound]
+'PG25.homology_r_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.homology_r_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.homology_two_s' does not depend on any axioms
+'PG25.involution_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.involution_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.quadrangle_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.quadrangle_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.conj_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.orbit_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.invariant_copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_isCL_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_nCount' depends on axioms: [propext, Quot.sound]
+'PG25.bridge_lsumQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_pencil_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_converse_point_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_residue_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_diag_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_transversal_corollary' depends on axioms: [propext, Quot.sound]
+'PG25.bridge_homology_r_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_homology_r_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_homology_two_s' does not depend on any axioms
+'PG25.bridge_involution_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_involution_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_quadrangle_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_quadrangle_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_conj_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_orbit_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PG25.bridge_invariant_copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+stage 2: 33 REQUIRED declarations, standard axioms only
+--- lake env lean checks/AxiomsSweep.lean (exit 0)
+SWEEP 153 constants, 0 nonstandard
+stage 3: sweep of 153 PG25 constants, standard axioms only
+PASS (33 declarations, standard axioms only)

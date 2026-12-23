@@ -1,0 +1,5 @@
+argon r2 rc=2
+argon r2 rc=0
+opus r2 rc=0
+astra r2 rc=0
+fable r2 rc=0

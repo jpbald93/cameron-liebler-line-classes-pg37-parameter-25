@@ -1,0 +1,54 @@
+Statements for a projective-space-like incidence structure and its line classes:
+a self-contained extract.
+
+An incidence structure consists of finite sets P (points) and L (lines), a Boolean relation
+"P lies on l", and a natural number q >= 2, such that: every line has q+1 points; every point lies
+on q^2+q+1 lines; two distinct points lie on exactly one common line; and two distinct lines lie
+on at most one common point. A line set X has parameter x (a rational number) if there is a
+rational weight function u on the points whose sum over the points of each line l is 1 if l is in X
+and 0 otherwise, and whose total sum over all points is x; for a point P let n_P be the number of
+lines of X through P.
+
+1 (point sums). Let X be a line set with parameter x. For every line l, the sum of n_P over the
+points P of l equals (q+1)*x + q*(q+1) if l is in X and (q+1)*x otherwise. Conversely, if
+w : P -> integers has, on every line, sum (q+1)*x or (q+1)*x + q*(q+1) for an integer x, then the
+set X of lines whose sum is the larger value is a class in the above sense: there is a rational
+weight function u on P with line sums the indicator of X.
+
+2 (residue lemma). Let A and B be nonempty finite sets and r >= 3 a natural number. Let
+alpha : A -> integers mod r and beta : B -> integers mod r satisfy: for all a in A and b in B,
+alpha(a) + beta(b) is 0 or 1 modulo r. Then alpha is constant or beta is constant.
+
+3 (transversal arithmetic). For integers q, s, e1, e2, x with x = (q+1)*s - q*(e1+e2), the
+integer q+1 divides x - (e1+e2), and x = (q+1)*(s - e1 - e2) + (e1+e2).
+
+4 (difference constant). Let r >= 3, and let a, b : A -> integers take only the values 0 and 1.
+If a(P) - b(P) is congruent to a(Q) - b(Q) modulo r for all P, Q in A, then a(P) - b(P) =
+a(Q) - b(Q) as integers for all P, Q.
+
+5 (homology divisibility). For integers q, r, x, U, V, N, s, t, u, v, k: if q+1 is nonzero,
+x = U + V - (q+1)*N, and
+(x - V + (q+1)*s) + (x - U + (q+1)*t) = x + (q+1)*(v + u + r*k),
+then s + t - u - v - N = r*k. Also, for integers x, V, s, u, k, the equation
+x - V + (q+1)*s = s + u + r*k implies x - V + q*s - u = r*k.
+
+6 (involution identities). (a) For integers q, x, e1, e2, t, t', Cb, Ra, nPa, nQb, mAb, mBa with
+q+1 nonzero and
+nPa + mAb = x + (q+1)*(e1+t),  nQb + mAb = x + (q+1)*Cb,
+nPa + mBa = x + (q+1)*Ra,     nQb + mBa = x + (q+1)*(e2+t'),
+we have t' = Ra + Cb - t - e1 - e2. (b) For integers t, T, s, if t = T + 2*s then t - T = 2*s and
+t - T is even.
+
+7 (orbit number). For integers a, b, u, v, N, s: if a + b - u - v - N = 2*s then
+2*s = a + b - u - v - N.
+
+8 (quadrangle). In such an incidence structure, let A be a finite set of points. (a) If A has at
+least 5 points and no line contains 4 points of A, then A contains four points no three of which
+are collinear (i.e. there is B contained in A of size 4 with every line meeting B in at most 2
+points). (b) If A has at least 4 points and no line contains 3 points of A, then A contains such a
+four-point subset.
+
+9 (invariant copies). Let a finite group G act on a finite set X, let Y be a point of X, and let
+g be an element of G. Let H be the stabiliser of Y, let C be the centraliser of g in G, and let t
+be the number of elements of H that are conjugate to g in G. Let m be the number of points Z of
+the orbit of Y (under G) fixed by g. Then t * |C| = |H| * m.

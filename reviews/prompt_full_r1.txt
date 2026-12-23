@@ -1,0 +1,2229 @@
+You are reviewing a mathematics paper for a strict, careful referee report. Read everything below and then write the report only (no preamble).
+
+This is a full review of the current revision of the paper: the whole text below is the revision under review.
+
+THE PAPER (Markdown, house format):
+
+# Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser, with a Lean 4 core
+
+*Final version, 2026-12-23. House format of the author's manuscript of 22 December 2026. Prior-art gate, supplement reproduction with the proof check on two independent machines, Lean battery (layers 1–9), independent full-remit review (layer 12), blind restatement (layer 13) and layers 14–15 applied. The Lean core is pinned at commit `4d4c2e2`, at which the battery ran; the deposit is pinned by its SHA256SUMS.*
+
+## Abstract
+
+A Cameron–Liebler line class of $\mathrm{PG}(3,7)$ with parameter $25$ is a set of $1425$ lines that meets every line spread in $25$ lines. Three such classes are known up to collineations and dualities: the class of Bruen and Drudge, its derived class, and a class of Cossidente and Pavese. We show, with computer assistance, that these are the only ones with a non-trivial stabiliser: a class with parameter $25$ that is fixed by a collineation other than the identity is equivalent to one of the three or to the dual of one. The proof goes through the twelve conjugacy classes of subgroups of prime order of $\mathrm{PGL}(4,7)$. For the orders $5$, $7$ and $19$ the invariant classes are found by complete lattice enumerations with certified pruning. For the six types of elements of order $2$ and $3$ the enumerations are out of reach, and each type is settled by an argument on its fixed lines; the main tools are the identities of Gavrilyuk and Mogilnykh for the pattern of a line and the modular equality of Gavrilyuk and Metsch. The last case, the homologies of order $2$, is reduced by counting arguments with exact certificates to thirteen satisfiability problems, and a second route through $403$ smaller problems gives the same answer. In every case the number of invariant copies of each known class equals the number predicted from its stabiliser. Whether there is a class with parameter $25$ and trivial stabiliser is not decided, and neither are the parameters $21$ and $24$.
+
+## 1. Introduction
+
+A *Cameron–Liebler line class* with parameter $x$ of $\mathrm{PG}(3,q)$ is a set $X$ of lines that meets every line
+spread in exactly $x$ lines; equivalently, its characteristic vector lies in the rational row space of the
+point-line incidence matrix [CL82; Pe91]. It has $x(q^2+q+1)$ lines, its complement is a class with parameter
+$q^2+1-x$, and its image under a duality of the space is a class with the same parameter. The classes with
+$x\le2$ are the *trivial* ones: a star, a plane, and the union of a star and a plane that are not incident.
+For $q\le5$ all classes are known [GMa18]. For $q=7$, Gavrilyuk and Matkin [GMa18] left the parameters
+$18$, $21$, $24$ and $25$ (up to complements); there is no class with $x=18$ [Ba26b], and classes are known
+only for $x=25=(q^2+1)/2$: the class of Bruen and Drudge [BD99], the class obtained from it by derivation
+[GMP18; CP17], and a class of Cossidente and Pavese [CP17, Theorem 3.9]. We call them $\mathsf{BD}$, $\mathsf{D}$ and
+$\mathsf{CP}$; their stabilisers in $\mathrm{PGL}(4,7)$ have orders $117600$, $2352$ and $784$. None of them is equivalent to its
+dual under collineations, so up to collineations there are six classes (Table 1). Since $7$ is prime,
+$\mathrm{PGL}(4,7)$ is the full collineation group of $\mathrm{PG}(3,7)$.
+
+**Theorem 1.1 (computer-assisted).** Let $X$ be a Cameron–Liebler line class of $\mathrm{PG}(3,7)$ with parameter $25$ whose stabiliser in $\mathrm{PGL}(4,7)$ is not
+trivial. Then $X$ is equivalent under $\mathrm{PGL}(4,7)$ to one of the six classes $\mathsf{BD}$, $\mathsf{D}$, $\mathsf{CP}$, $\mathsf{BD}^*$, $\mathsf{D}^*$,
+$\mathsf{CP}^*$ of Table 1.
+
+So a further class with parameter $25$, if there is one, cannot be found by prescribing a group of collineations.
+The theorem says nothing about classes with trivial stabiliser, and nothing about the parameters $21$ and $24$, for
+which a class has trivial stabiliser by [Ba26a] (see Section 6 for what the present computations
+confirm there).
+
+**The proof.** A non-trivial stabiliser contains an element of prime order, and the order of $\mathrm{PGL}(4,7)$
+is $2^{10} 3^4 5^2 7^6 19$. Up to conjugacy and powers there are twelve elements of prime order
+(Table 2). For each of them, $g$ say, we determine all classes with $x=25$ that are fixed by $g$, and all
+of them turn out to be copies of the six. The twelve cases are of very different difficulty.
+
+- *Orders $5$, $7$, $19$* (Section 3). The classes fixed by $g$ are the $0/1$ points of a coset of a lattice [partD], and they are enumerated completely; the floating-point pruning of the enumeration is certified by interval arithmetic for each lattice.
+- *Order $3$* (Section 4). The search trees are estimated at $10^{10}$ to $10^{14}$ nodes or more. Each of the three types is settled by restricting the fixed lines that a class can contain: by a lemma on pencils, by a search in the axis of a homology, and by the identities for the pattern of a line [GMo14] with the modular equality [GMe14].
+- *Order $2$* (Section 5). An involution without fixed points fixes no class with odd parameter. For an involution that fixes two skew lines pointwise, the patterns of these two lines leave $40$ possibilities for the numbers of lines of the class on the $16$ fixed points and in the $16$ fixed planes, and an exact search over the fixed planes does the rest. For a homology of order $2$ the fixed lines are described by a set of lines of the axis; counting arguments, with exact certificates, leave thirteen possibilities for the numbers of points and lines with each label, and each of them is a satisfiability problem.
+
+For every type and every known class $Y$, the number of copies of $Y$ fixed by $g$ must be
+$t |C_G(g)|/|\mathrm{Stab}(Y)|$, where $t$ is the number of elements of $\mathrm{Stab}(Y)$ conjugate to $g$. In all
+twelve cases the computation returns exactly these numbers and nothing else (Table 2).
+
+**What kind of result this is.** The theorem is a computation, and Section 7 says what was
+checked and what was not. The lemmas are proved by hand. The lattice enumerations use floating point with
+certificates. The searches for the elements of order $2$ and $3$ are in integer arithmetic. The satisfiability
+problems were solved with CaDiCaL [cadical]; for all thirteen problems every answer of the solver was verified by a separate proof checker, and all thirteen are confirmed by the second route. The programs, the results and a script that checks
+them are in the supplement. Nothing here has been checked by another person.
+
+## 2. Preliminaries
+
+
+**Notation.** $\mathrm{PG}(3,7)$ has $400$ points, $400$ planes and $2850$ lines; $G=\mathrm{PGL}(4,7)$. For a class $X$
+with parameter $x$, $n_P$ is the number of lines of $X$ on the point $P$ and $m_\pi$ the number of lines of $X$ in
+the plane $\pi$. For an incident pair $(P,\pi)$ let $p(P,\pi)$ be the number of lines of $X$ in the pencil of
+$P$ and $\pi$. Then [GMo14]
+
+$$
+n_P+m_\pi=x+(q+1)\,p(P,\pi)\qquad\text{for every incident pair }(P,\pi).
+$$
+
+The *dual* $X^*$ of a class is its image under a polarity; it is determined up to equivalence. Brackets
+denote truth values: $[l\in X]$ is $1$ if $l\in X$ and $0$ otherwise.
+
+**Lemma 2.1.** For a Cameron–Liebler line class $X$ with parameter $x$ of $\mathrm{PG}(3,q)$ and every line $l$,
+$\sum_{P\in l}n_P=(q+1)x+q(q+1) [l\in X]$. Conversely, if $w$ is an integer function on the points whose sum over
+each line is $(q+1)x$ or $(q+1)x+q(q+1)$, then the lines of the larger sum form a Cameron–Liebler line class.
+
+
+*Proof.* A line $l$ meets $(q+1)x+(q^2-1)[l\in X]$ lines of $X$ other than itself [GMo14], and $l$ is counted at each of
+its $q+1$ points if it is in $X$. Conversely, if $N$ is the point-line incidence matrix and $Y$ the set of lines of
+the larger sum, then $\mathbf 1_Y=(N^{\mathsf T}w-(q+1)x \mathbf 1)/(q(q+1))$ is in the rational row space of $N$,
+which contains $\mathbf 1$. *q.e.d.*
+
+So a class fixed by a collineation $g$ is the same thing as a $g$-invariant integer function on the points with all
+line sums in $\{8x, 8x+56\}$. In Sections 4 and 5 this is the test that every candidate has
+to pass at the end, with the number of lines of the larger sum equal to $57x$; all other steps only remove
+candidates.
+
+**The pattern of a line.** For a line $l$, a point $Q$ of $l$ and a plane $\sigma$ on $l$ let $t(Q,\sigma)$
+be the number of lines of $X$ other than $l$ in the pencil of $(Q,\sigma)$, and let $\chi=[l\in X]$.
+
+**Lemma 2.2 (Gavrilyuk and Mogilnykh [GMo14, Lemma 4]).**
+For a Cameron–Liebler line class with parameter $x$ of $\mathrm{PG}(3,q)$ and every line $l$:
+(1) $0\le t(Q,\sigma)\le q$;
+(2) $\sum t(Q,\sigma)=(q+1)x+(q^2-1)\chi$;
+(3) $t(Q,\sigma)=r_Q+c_\sigma$ for suitable numbers $r_Q$, $c_\sigma$;
+(4) $\sum t(Q,\sigma)^2=(x-\chi)^2+q(x-\chi)+\chi q^2(q+1)$.
+The sums are over the $(q+1)^2$ pairs $(Q,\sigma)$.
+
+Here (3) is a form of (1), and (4) is quadratic in the class. The second tool is the modular equality of
+Gavrilyuk and Metsch [GMe14, Theorem 1.1]: the number $n$ of lines of $X$ on a point, or in a plane, satisfies
+$\binom x2+n(n-x)\equiv0\pmod{q+1}$. For $q=7$ and $x=25$ it says that $n\equiv4$ or $5\pmod 8$. Both statements
+were tested on the six classes and on three trivial classes, for all $2850$ lines and all points
+(`pattern_identity.py`).
+
+| class | $\vert{}\mathrm{Stab}\vert{}$ | $n_P$ (value$^{\text{number of points}}$) | $m_\pi$ (value$^{\text{number of planes}}$) | sets |
+|---|---|---|---|---|
+| $\mathsf{BD}$ | 117600 | $4^{50}$, $28^{175}$, $36^{175}$ | $21^{175}$, $29^{175}$, $53^{50}$ | 39 414 816 |
+| $\mathsf{BD}$$^*$ | 117600 | $21^{175}$, $29^{175}$, $53^{50}$ | $4^{50}$, $28^{175}$, $36^{175}$ | 39 414 816 |
+| $\mathsf{D}$ | 2352 | $4^{1}$, $20^{147}$, $28^{175}$, $36^{28}$, $52^{49}$ | $5^{49}$, $21^{28}$, $29^{175}$, $37^{147}$, $53^{1}$ | 1 970 740 800 |
+| $\mathsf{D}$$^*$ | 2352 | $5^{49}$, $21^{28}$, $29^{175}$, $37^{147}$, $53^{1}$ | $4^{1}$, $20^{147}$, $28^{175}$, $36^{28}$, $52^{49}$ | 1 970 740 800 |
+| $\mathsf{CP}$ | 784 | $4^{1}$, $12^{49}$, $20^{98}$, $28^{77}$, $36^{126}$, $44^{49}$ | $13^{49}$, $21^{126}$, $29^{77}$, $37^{98}$, $45^{49}$, $53^{1}$ | 5 912 222 400 |
+| $\mathsf{CP}$$^*$ | 784 | $13^{49}$, $21^{126}$, $29^{77}$, $37^{98}$, $45^{49}$, $53^{1}$ | $4^{1}$, $12^{49}$, $20^{98}$, $28^{77}$, $36^{126}$, $44^{49}$ | 5 912 222 400 |
+
+
+*Table 1.* The six classes with $x=25$. The last column is $|G|/|\mathrm{Stab}|$, the number of classes as sets in the
+equivalence class.
+
+
+**The known classes.** Table 1 lists the six classes with their numbers $n_P$ and $m_\pi$.
+$\mathsf{BD}$ has $n_P=4$ at $50$ points, which form an elliptic quadric, and its stabiliser has order
+$117600=7^2(7^4-1)$: it is the Bruen–Drudge class, whose stabiliser is a subgroup of index $2$ of the group of the
+quadric [GMP18]. $\mathsf{D}$ has a stabiliser of order $2352=7^2(7^2-1)$, the order given in [GMP18] for the
+derived class, and it is obtained from $\mathsf{BD}^*$ by exchanging the $49$ lines on a point outside a plane on it with
+the $49$ lines of the plane off the point. $\mathsf{CP}$ has the numbers $n_P$ and $m_\pi$ listed in
+[CP17, Remark 3.16] for the class obtained for $q=7$ from the Bruen–Drudge class by the derivation of
+[CP17, Theorem 3.9]; the identification is by these numbers and by the group, which contains the group of
+order $q^2(q+1)=392$ of [CP17, Proposition 3.10] with index $2$. In each of the three pairs the dual of a class
+is also its complement. Representatives of the six classes as sets of lines are in the supplement
+(`known_classes_x25.json`); classes are compared by canonical forms of the point-line incidence graph
+with the lines of the class marked, computed with nauty [nauty].
+
+**Invariant copies.** If $g\in G$ and $Y$ is a class, the number of classes equivalent to $Y$ that are
+fixed by $g$ is
+
+$$
+t\,|C_G(g)|\,/\,|\mathrm{Stab}(Y)|,\qquad t=\text{the number of elements of }\mathrm{Stab}(Y)\text{ conjugate to }g\text{ in }G.
+$$
+
+The numbers $t$ are obtained by listing the elements of the three stabilisers (`copycount.py`). This gives,
+for every type, the numbers of copies of the six classes that a complete search must return. It is the main check
+of the computations below: it detects a search that loses known classes, though not one that loses an unknown
+class only.
+
+**Elements of prime order.** An element of order $2$, $3$, $5$ or $19$ of $G$ is semisimple, and two
+semisimple elements are conjugate in $G$ if and only if their characteristic polynomials differ by a substitution
+$t\mapsto\lambda t$; going through the monic polynomials of degree $4$ gives the conjugacy classes of cyclic
+subgroups of these orders. An element of order $7$ is unipotent, with Jordan type $(4)$, $(3,1)$, $(2,2)$ or
+$(2,1,1)$. Table 2 lists the twelve types by their numbers of fixed points and fixed lines
+(`conjclasses.py`).
+
+| order | fixed points, fixed lines | copies of $\mathsf{BD}$, $\mathsf{D}$, $\mathsf{CP}$ | classes |  |
+|---|---|---|---|---|
+| 19 | $1$, $0$ | – | $0$ | Theorem 3.1 |
+| 7 | $1$, $1$ (Jordan type $(4)$) | – | $0$ | Theorem 3.1 |
+| 7 | $8$, $8$ (type $(3,1)$) | $294$, $294$, $882$ | $2940$ | Theorem 3.1 |
+| 7 | $8$, $57$ (type $(2,2)$) | – | $0$ | Theorem 3.1 |
+| 7 | $57$, $106$ (elations) | – | $0$ | Theorem 3.1 |
+| 5 | $0$, $0$ | $16$, $0$, $0$ | $32$ | Theorem 3.1 |
+| 3 | $16$, $66$ (two skew lines) | – | $0$ | Theorem 4.4 |
+| 3 | $58$, $114$ (homologies) | – | $0$ | Theorem 4.6 |
+| 3 | $10$, $18$ | $252$, $504$, $0$ | $1512$ | Theorem 4.7 |
+| 2 | $0$, $50$ | – | $0$ | Section 3 |
+| 2 | $16$, $66$ (two skew lines) | $14 112$, $28 224$, $84 672$ | $254 016$ | Theorem 5.2 |
+| 2 | $58$, $114$ (homologies) | $100 548$, $804 384$, $2 413 152$ | $6 636 168$ | Theorem 5.6 |
+
+
+*Table 2.* The twelve types of elements of prime order of $\mathrm{PGL}(4,7)$, up to conjugacy and powers, and the classes with $x=25$ fixed by an element of
+each type: the numbers of copies of $\mathsf{BD}$, $\mathsf{D}$, $\mathsf{CP}$ (the same numbers again for their duals) and the total. In every row the numbers found are
+the numbers (2).
+
+
+## 3. Elements of order 5, 7 and 19: lattice enumerations
+
+The method is that of [partD]. For a cyclic group $H=\langle g\rangle$ with point orbits $A_1,\dots,A_s$ and
+line orbits $O_1,\dots,O_k$, the $H$-invariant classes with parameter $x$ are the $0/1$ vectors $y\in\mathbb{Z}^k$ in one
+coset of a lattice of rank $s-1$, and they are exactly the vectors of that coset nearest to $(\tfrac12,\dots,\tfrac12)$
+[partD, Proposition 2.3]. Written in the numbers $n_P$ this is the complete orbit model of
+[Ba26a, Section 2.2]. The following additions are used here.
+
+**The lattice from generators.** For $q=p$ prime, [partD, Theorem 3.5] describes the lattice of all
+integer vectors in the rational row space of the point-line incidence matrix: it is generated by the rows, the
+all-ones vector and the vectors $\frac1p\sum_{P\in\ell}\tilde f(P)$, $f$ a form of degree $p-1$ and $\tilde f$ an
+integer lift. For the invariant vectors we take the rows of the orbit matrix $C_{ij}=|\ell\cap A_i|$ ($\ell\in O_j$),
+the all-ones vector, and the vectors of the third kind for a basis of the $H$-invariant forms of degree $6$
+(between $14$ and $50$ of them for the types here). The lattice they generate consists of invariant integer vectors
+of the row space, and it is all of them as soon as it is saturated in $\mathbb{Z}^k$. This is checked for every type by a
+Smith normal form (all invariant factors $1$; computed with FLINT [flint]). So the lattice does not depend on a rational nullspace computation,
+and each one comes with a certificate. The number $d_H$ of Table 3 is the positive generator of the
+parameters of its vectors [partD, Lemma 2.4].
+
+**Enumeration with box pruning.** All $0/1$ vectors of the coset are found by a Fincke–Pohst
+enumeration [FP85] of $z=y-\tfrac12\mathbf 1$, which has $z_j=\pm\tfrac12$ and $\|z\|^2=k/4$. At a node of the
+search tree the top coefficients are fixed, and the orthogonal projection $w$ of every completion $z$ is known. Three
+necessary conditions are tested: $\|w\|^2\le k/4$; $\|w\|^2\le\tfrac12\|w\|_1$ (because $\langle z,w\rangle=\|w\|^2$
+and $\|z\|_\infty=\tfrac12$); and, for every coordinate $j$, $\bigl||w_j|-\tfrac12\bigr|\le\rho p_j$, where
+$\rho^2=k/4-\|w\|^2$ and $p_j$ is the length of the projection of the $j$th unit vector on the span of the basis
+vectors still free. The second and third are the box conditions used for $0/1$ problems by Ritter and by
+Wassermann [Wa25]; the program `boxenum.c` is a plain implementation of about $150$ lines. On the
+element of order $7$ with $8$ fixed points the three levels of pruning need $9.6\cdot10^8$, $1.7\cdot10^7$ and
+$7.5\cdot10^6$ nodes and return the same $2940$ vectors ($7.6\cdot10^6$ on the basis used later). The order $5$, which fplll would have needed about
+$10^{11.3}$ nodes for, takes $9.7\cdot10^7$. The speed is about $10^6$ nodes per second for $k\approx1000$.
+
+**Certified pruning.** The three tests are evaluated in double precision. In the build used for the final
+runs every tolerance is explicit ($10^{-5}$ on squared norms, entering the range of a coefficient and the radius
+$\rho$ under the square root; $10^{-4}$ in the second test; $10^{-5}$ in the third; $10^{-7}$ on the range), and a
+solution can only be lost if a rounding error exceeds one of them. The program `certify.py` excludes this for a
+given lattice file. It recomputes the Gram–Schmidt vectors, their norms, the coefficients, the orthogonal part, the
+radius and the projection lengths in ball arithmetic (Arb [flint], $400$ bits; every result is an interval that
+contains the exact value) and measures how far the numbers used by the search are from them; the deviations found are
+below $10^{-15}$. The integer coefficients of any solution are bounded through the dual basis. With these inputs an
+explicit error budget (stated in the program) bounds the error of every quantity that a test compares, along the path
+of any solution, and the certificate is that the four bounds are below the four tolerances; in the cases here the
+margins are between one and five orders of magnitude. What this does not cover is the arithmetic of the processor
+and the compiler, which is assumed to follow IEEE 754, and the logic of the program itself.
+
+**Complements, prefixes, tree size.** For $x=25=(q^2+1)/2$ the complement of a class has the same parameter,
+so the set of solutions is closed under $z\mapsto-z$; the program then enumerates only the vectors whose first
+non-zero Gram–Schmidt coefficient is positive, and the complements are added afterwards (runs marked ${}^h$ in
+Table 3). A run can be restricted to the subtree with given top coefficients, which splits a computation
+over several cores. The size of a tree is estimated before it is searched by Knuth's method [Kn75]: random descents, each
+weighted by the product of the numbers of surviving children. On the trees that were then searched completely the
+estimate was between the true size and about a hundredth of it, so it is a rough lower indication
+only.
+
+**Normaliser.** The invariant classes come in orbits of the normaliser $N$ of $\langle g\rangle$ in $G$.
+Generators of $N$ are obtained as random invertible solutions $Z$ of the linear equations $Zg=g^eZ$ over $\mathbb{F}_7$, and
+the action on the line orbits gives the orbits of $N$ on the list. Only one class from each orbit is passed to nauty
+[nauty] for the canonical form, the stabiliser, the dual and the complement.
+
+**An exact cross-check.** The orbit model in the unknowns $n_i=c+8k_i$ (one residue $c$, one index
+$k_i\in\{0,\dots,7\}$ for each point orbit, one $0/1$ unknown $b_j$ for each line orbit, and the equations
+$\sum_iC_{ij}k_i=x-c+7b_j$) is solved with CP-SAT [ortools] in exact integer arithmetic. It is much slower than
+the lattice enumeration, but where it finishes it certifies the count.
+
+**Theorem 3.1 (computation).** For Cameron–Liebler line classes of $\mathrm{PG}(3,7)$ with parameter $25$:
+- (i)  an element of order $19$ fixes no class;
+- (ii)  an element of order $7$ of Jordan type $(3,1)$ fixes exactly $2940$ classes, namely $294$ copies of
+each of $\mathsf{BD}$, $\mathsf{BD}^*$, $\mathsf{D}$, $\mathsf{D}^*$ and $882$ copies of each of $\mathsf{CP}$, $\mathsf{CP}^*$; an element of order $7$ of Jordan type
+$(4)$, $(2,2)$ or $(2,1,1)$ fixes no class;
+- (iii)  an element of order $5$ fixes exactly $32$ classes, $16$ copies of $\mathsf{BD}$ and $16$ of $\mathsf{BD}^*$.
+
+
+
+*Proof (How it is obtained).* For each of the six types the lattice is built and certified as described, all $0/1$ vectors of the coset are
+enumerated, and the classes found are identified with nauty. The ranks of the lattices and the sizes of the search
+trees are in Table 3. All six enumerations were run a second time with the certified build of the
+program, with the same results, and the certificate of Section 3 was computed for each lattice. *q.e.d.*
+
+
+| order | type | $s$ | $k$ | rank | $d_H$ | classes with $x=25$ | nodes |
+|---|---|---|---|---|---|---|---|
+| $19$ | $(1,0)$ | $22$ | $150$ | $21$ | $1$ | none | $17^{h}$ |
+| $7$ | $(1,1)$, Jordan type $(4)$ | $58$ | $408$ | $57$ | $1$ | none | (fplll) |
+| $7$ | $(8,8)$, Jordan type $(3,1)$ | $64$ | $414$ | $63$ | $1$ | $2940$ | $3.8\cdot10^{6 h}$ |
+| $7$ | $(8,57)$, Jordan type $(2,2)$ | $64$ | $456$ | $63$ | $1$ | none | (fplll) |
+| $7$ | $(57,106)$, Jordan type $(2,1,1)$ | $106$ | $498$ | $105$ | $1$ | none | $1.1\cdot10^{7}$ |
+| $5$ | $(0,0)$ | $80$ | $570$ | $79$ | $5$ | $32$ | $9.7\cdot10^{7}$ |
+| $2$ | $(0,50)$ | $200$ | $1450$ | $199$ | $2$ | none ($d_H$) | – |
+
+
+*Table 3.* The lattice enumerations. Type: numbers of fixed points and fixed lines. $s$, $k$: numbers of point and
+line orbits; rank: of the lattice; $d_H$: the parameters of the invariant integer vectors of the row space are the
+multiples of $d_H$. Nodes: size of the search tree of the box-pruned enumeration (${}^h$: half tree); two types were
+done with fplll [fplll] first and then with the certified build.
+
+Parts of this are known by hand: elations fix only trivial classes, and so do elements of order $7$ of the types
+$(4)$ and $(2,2)$ and elements of order $19$ for the parameters considered here [Ba26e; Ba26g]. The enumerations
+confirm these statements for $q=7$ and add the list for the type $(3,1)$ and for the order $5$.
+For the type $(3,1)$ of order $7$, $|C_G(g)|=14406$, and the $294$, $294$, $882$ copies of $\mathsf{BD}$, $\mathsf{D}$, $\mathsf{CP}$
+correspond in (2) to $t=2400$, $48$, $48$: the elements of order $7$ of $\mathrm{PSL}(2,49)$, and the
+non-identity elements of a group of order $49$. For the order $5$, $|C_G(g)|=400$ and the $16$ copies of $\mathsf{BD}$ give
+$t=4704$, the number of elements of order $5$ of $\mathrm{PSL}(2,49)$.
+
+**Involutions without fixed points.** The last row of Table 3 belongs to Section 5: for
+an involution without fixed points the lattice has $d_H=2$, so it fixes no class with an odd parameter. This is the
+exact part of the computation (a Smith normal form), and no enumeration is needed. It is also a case of the theorem
+of [Ba26e] that such involutions fix only trivial classes.
+
+## 4. Elements of order 3
+
+For the three types of elements of order $3$ the search trees of Section 3 are estimated at $10^{9.9}$,
+$10^{12.3}$ and $10^{13.8}$ nodes, and such estimates tend to be too low. Each of the types
+is settled here by an argument on the fixed lines that leaves only small cases: a lemma on pencils for the elements
+that fix two skew lines, a search for the patterns in the axis for the homologies, and the identities for the pattern
+of a line for the elements with ten fixed points.
+
+### 4.1 Pencils and fixed lines
+
+By the pencil identity (1), all $n_P$ are congruent modulo $q+1$, and so
+are all $m_\pi$; hence there are integers $\nu_P$, $\mu_\pi$ and a constant $c_0$ with
+
+$$
+p(P,\pi)=\nu_P+\mu_\pi+c_0\qquad\text{for every incident pair }(P,\pi).
+$$
+
+
+**Lemma 4.1.** Let $r\ge3$ divide $q-1$ and let $g\in\mathrm{PGL}(4,q)$ have order $r$ and fix two skew lines $L_1$, $L_2$ pointwise. Let $X$
+be a $g$-invariant Cameron–Liebler line class. Then the transversals of $L_1$ and $L_2$ that belong to $X$ form a
+union of full pencils $\{PQ:Q\in L_2\}$ with $P$ in a subset of $L_1$, or a union of full pencils $\{PQ:P\in L_1\}$
+with $Q$ in a subset of $L_2$.
+
+
+*Proof.* For $P\in L_1$ and $Q\in L_2$ let $T_{PQ}\in\{0,1\}$ say whether $PQ\in X$, and let $\pi_Q=\langle L_1,Q\rangle$. On
+$\pi_Q$ the element $g$ is a homology with axis $L_1$ and centre $Q$, so of the $q+1$ lines of the pencil of $P$ in
+$\pi_Q$ it fixes $L_1$ and $PQ$ and permutes the others in orbits of length $r$. As $X$ is invariant,
+$p(P,\pi_Q)\equiv[L_1\in X]+T_{PQ}\pmod r$, and by (3) $T_{PQ}\equiv\alpha_P+\beta_Q\pmod r$ with
+$\alpha_P$ depending only on $P$ and $\beta_Q$ only on $Q$. Suppose $\alpha$ takes two values $a\ne a'$ and $\beta$
+two values $b\ne b'$ modulo $r$. The residues $a+b$, $a'+b$ are distinct and both in $\{0,1\}$, so $a'-a=\pm1$, and
+likewise $b'-b=\pm1$, with the same sign in both cases ($+$ if $a+b=0$, $-$ if $a+b=1$). Then $a'+b'$ is $2$ or $-1$
+modulo $r$, which is not in $\{0,1\}$ because $r\ge3$. So $\alpha$ or $\beta$ is constant, which is the claim. *q.e.d.*
+
+
+**Corollary 4.2.** In the situation of Lemma 4.1 let $S$ be the set of centres of the pencils. Then
+$(q+1) |S|=x+q ([L_1\in X]+[L_2\in X])$. In particular $x\equiv[L_1\in X]+[L_2\in X]\pmod{q+1}$, so
+$x\equiv0$, $1$ or $2\pmod{q+1}$.
+
+
+*Proof.* For two skew lines $l$, $m$ the number of lines of $X\setminus\{l,m\}$ that meet both is
+$x+q(\chi_X(l)+\chi_X(m))$ [GMo14, Lemma 1]. For $L_1$, $L_2$ this number is $(q+1)|S|$. *q.e.d.*
+
+For $q=7$ this excludes $x=21$ without any computation, and it says that for $x=25$ exactly one of the two lines
+is in $X$ and $|S|=4$, for $x=24$ neither is and $|S|=3$, and for $x=18$ both are and $|S|=4$. For affine classes
+the statement that such elements force $x\equiv0,1\pmod{q+1}$ is in [Ba26f].
+
+**Lemma 4.3.** Let $r\ge3$ divide $q-1$ and let $g\in\mathrm{PGL}(4,q)$ of order $r$ be conjugate to $\mathrm{diag}(1,1,\omega,\omega')$ with
+$\omega\ne\omega'$ of order $r$; it fixes a line $L$ pointwise and two further points $E$, $E'$. For a $g$-invariant
+class $X$ and $P\in L$ let $a_P$, $b_P\in\{0,1\}$ say whether $PE$, $PE'$ belong to $X$. Then $a_P-b_P$ does not
+depend on $P$: either $a=b$, or $a\equiv1$, $b\equiv0$, or $a\equiv0$, $b\equiv1$.
+
+
+*Proof.* In the plane $\langle L,E\rangle$, $g$ is a homology with axis $L$ and centre $E$; as before
+$a_P\equiv\nu_P+c\pmod r$ with $c$ independent of $P$, and in the same way $b_P\equiv\nu_P+c'$. So
+$a_P-b_P\in\{-1,0,1\}$ is constant modulo $r$, hence constant. *q.e.d.*
+
+
+### 4.2 The case split
+
+Fixing the coordinates of a set $F$ of line orbits to a $0/1$ pattern $t$ leaves the $0/1$ points of a coset of the
+sublattice of the vectors that vanish on $F$. This is exact integer linear algebra: an LLL transformation gives a
+basis of the projection of the lattice to $F$ and of the sublattice; the pattern is possible at all only if $t$ lies
+in the projected coset (an exact rational solve), and then the remaining coordinates are enumerated as before, in a
+lattice of smaller rank. The program `casesplit.py` was tested on the type $(3,1)$ of order $7$: over the $256$
+patterns on its $8$ fixed lines it returns the $2940$ classes ($250$ patterns are not in the projected coset).
+
+**Theorem 4.4 (Lemma 4.1 and computation).** No Cameron–Liebler line class of $\mathrm{PG}(3,7)$ with $x\in\{18,21,24,25\}$ is fixed by an element of order $3$ that
+fixes two skew lines pointwise.
+
+
+*Proof (How it is obtained).* Such an element $g$ has $66$ fixed lines: $L_1$, $L_2$ and the $64$ transversals; the lattice has rank $143$, the
+projection to the $66$ coordinates has rank $65$, and the sublattice rank $78$. By Lemma 4.1 the pattern on
+the fixed lines is given by $[L_1\in X]$, $[L_2\in X]$, a side and a subset $S$ of the $8$ points of that side. The
+normaliser of $\langle g\rangle$ induces $\mathrm{PGL}(2,7)$ on each of the two lines, which has $10$ orbits on
+subsets, so there are $72$ different patterns up to the normaliser. For $x=25$, $64$ of them are not in the projected coset; the other $8$ are exactly those allowed by Corollary 4.2 (one of the two lines in $X$ and $|S|=4$); they were enumerated completely, $1.1\cdot10^{9}$ nodes in all, and contain no class. For $x=24$ the numbers are $70$ and $2$ (neither line in $X$, $|S|=3$; $3.2\cdot10^{8}$ nodes, no class). For $x=21$ and for $x=18$ none of the $72$ patterns is in the projected coset; for $x=21$ this is Corollary 4.2, for $x=18$ the lattice excludes the four patterns that the corollary allows. *q.e.d.*
+
+The $8$ cases for $x=25$ and the $2$ cases for $x=24$ that had to be enumerated were also given to the exact solver
+CP-SAT (the orbit model of Section 3 with the $66$ fixed lines set to the pattern): it reports each of
+them infeasible, in $37$ to $112$ seconds.
+As a test of the lemma and of the program together, the same computation was made for the parameters $1$ and $2$
+with all $2040$ patterns allowed by the lemma and no reduction by the normaliser. It returns $32$ and $112$ classes,
+which are the numbers of invariant trivial classes: a star or a plane at one of the $16$ fixed points or planes,
+and a fixed point with a fixed plane not on it.
+
+### 4.3 Homologies of order 3
+
+Let $h$ be a homology of order $r\ge3$, $r\mid q-1$, with centre $C$ and axis $A$ (a plane not on $C$). Its fixed
+lines are the $q^2+q+1$ lines on $C$ and the $q^2+q+1$ lines of $A$, and every other line lies in an orbit of length
+$r$, because the powers of $h$ other than the identity are homologies with the same centre and axis. For an
+$h$-invariant class $X$ let $V$ be the set of lines of $A$ in $X$ and $U$ the set of points $P$ of $A$ with $CP\in X$;
+for a point $P$ of $A$ let $s_P$ be the number of lines of $V$ on $P$, and for a line $m$ of $A$ let $t_m=|U\cap m|$.
+
+**Lemma 4.5.** In this situation $N=(|U|+|V|-x)/(q+1)$ is an integer, and
+- (a)  $s_P-[P\in U]+t_m-[m\in V]-N$ is a multiple of $r$ between $0$ and $q-1$, for every flag $(P,m)$ of $A$;
+- (b)  $x-|U|+q t_m-[m\in V]$ is a multiple of $r$ between $0$ and $q^2$, for every line $m$ of $A$;
+- (c)  $x-|V|+q s_P-[P\in U]$ is a multiple of $r$ between $0$ and $q^2$, for every point $P$ of $A$.
+
+
+
+*Proof.* The pencil identity for $(P,A)$ gives $n_P=x-|V|+(q+1)s_P$. Of the lines on $P$, the $q+1$ lines of $A$ and the line
+$CP$ are fixed, and the other $q^2$ fall into orbits of length $r$; so $n_P-s_P-[P\in U]$ is a multiple of $r$ between
+$0$ and $q^2$, which is (c). Let $\sigma=\langle C,m\rangle$. The pencil identity for $(C,\sigma)$ gives
+$m_\sigma=x-|U|+(q+1)t_m$, and the $q^2$ lines of $\sigma$ other than $m$ and the lines on $C$ fall into orbits of
+length $r$: this is (b). The pencil of $(P,\sigma)$ consists of $m$, $CP$ and $q-1$ lines in orbits of length $r$, so
+$p(P,\sigma)=[m\in V]+[P\in U]+rk$ with $0\le rk\le q-1$, and $n_P+m_\sigma=x+(q+1) p(P,\sigma)$ becomes
+$(q+1) (s_P+t_m-[m\in V]-[P\in U]-rk)=|U|+|V|-x$. *q.e.d.*
+
+Modulo $r$, (c) says that $s_P-[P\in U]\equiv\varphi$ for all $P$, with $\varphi=|V|-x$; as $r\ge3$, this determines
+$U$ from $V$ and $\varphi$, or shows that there is no $U$. For $q=7$, $r=3$ the projection of the lattice to the $114$ fixed lines has full rank and
+index $3^{57}\cdot 8$ in $\mathbb Z^{114}$, so the condition that a pattern lies in the projected coset is no more than
+(c) modulo $3$ and $|U|+|V|\equiv x \pmod 8$; conditions (a), (b), (c) are much stronger. The sublattice of the vectors
+that vanish on the fixed lines has rank $57$.
+
+**The search for the pairs.** The program `uvenum2.c` decides the lines of $A$ one by one. When all
+lines on a point $P$ are decided, (c) modulo $3$ gives $[P\in U]$ or fails. By (a) the numbers $s_P-[P\in U]$ of two
+points differ by at most $6$, since two points lie on a line; this is tested as well. When $V$ is complete, (a), (b)
+and (c) are tested in full. The centraliser of $h$ induces on $A$ the group $\mathrm{PGL}(3,7)$ of order $5 630 688$,
+and part of it is used in the search: fix a conic of $A$ and order the lines as its $8$ tangents, its $28$ secants and
+its $21$ external lines. The stabiliser of the conic, of order $336$, has $10$ orbits on sets of tangents; for each
+representative $T$ the tangents of $V$ are set to $T$, and the set of secants of $V$ is required to be the smallest
+one, as a binary number, among its images under the stabiliser of $T$. (The program checks that the orbits of the
+sets it keeps contain together as many sets as there were before this reduction.) The search itself depends on $x$
+only through $\varphi$. A polarity that exchanges $C$ and $A$ normalises $\langle h\rangle$ and exchanges the roles of
+$U$ and $V$; it replaces $\varphi$ by $x-\varphi$ modulo $3$ (summing (c) over the points gives
+$|U|+|V|\equiv0\pmod 3$). For $x\equiv1$ this exchanges $\varphi=0$ and $\varphi=1$, for $x\equiv0$ it exchanges
+$\varphi=1$ and $\varphi=2$, so the searches with $\varphi=0$ and $\varphi=2$ are enough for $x\in\{1,18,21,24,25\}$.
+The pairs found are then sorted into orbits of $\mathrm{PGL}(3,7)$ by canonical forms of the incidence graph of $A$
+coloured by $U$ and $V$ (nauty), and for one pair of each orbit the remaining coordinates are enumerated in the
+sublattice of rank $57$ (`hom3.py`).
+
+**Result.** The $30$ searches ($\varphi=0,1,2$ and the $10$ sets $T$; $\varphi=1$ is not needed, but was run as a check) took
+$4.2\cdot10^{10}$ nodes; $1298288$ times a set $V$ was completed with (c) modulo $3$ satisfied. Table 4 shows what satisfies (a), (b), (c) in full.
+For $x=25$ there are $34$ pairs $(U,V)$ up to $\mathrm{PGL}(3,7)$; their stabilisers have orders from $3$ to $5630688$
+(the largest belongs to a pair with $U$ or $V$ empty), and the largest of the $34$ sublattice enumerations has $2.7\cdot10^{6}$ nodes.
+
+| $x$ | pairs found | up to the conic group | orbits | with $\varphi=0,1,2$ | nodes (sublattices) | classes |
+|---|---|---|---|---|---|---|
+| $25$ | $63800$ | $62806$ | $34$ | $9$, $9$, $16$ | $6.1\cdot10^{6}$ | $0$ |
+| $24$ | $9691$ | $9387$ | $7$ | $7$, $0$, $0$ | $2.9\cdot10^{6}$ | $0$ |
+| $21$ | $2168$ | $2148$ | $4$ | $4$, $0$, $0$ | $2.8\cdot10^{4}$ | $0$ |
+| $18$ | $11682$ | $11632$ | $6$ | $6$, $0$, $0$ | $1.9\cdot10^{4}$ | $0$ |
+| $1$ | $28$ | $8$ | $4$ | $1$, $1$, $2$ | $2.3\cdot10^{2}$ | $116$ |
+
+
+*Table 4.* Homologies of order $3$: the pairs $(U,V)$ that satisfy Lemma 4.5. “Pairs found” are the pairs returned by the search, which is
+reduced by the group of the conic only in part; the next column counts them up to that group; “orbits” are their orbits under $\mathrm{PGL}(3,7)$; the nodes are those of the enumerations in the
+sublattice of rank $57$, one for each orbit (certified build); the last column counts the invariant classes, each orbit with its length.
+
+
+**Theorem 4.6 (Lemma 4.5 and computation).** No Cameron–Liebler line class of $\mathrm{PG}(3,7)$ with $x\in\{18,21,24,25\}$ is fixed by a homology of order $3$.
+
+
+**Checks of this computation.**
+
+(i) *The reduction.* The pairs of one orbit of $\mathrm{PGL}(3,7)$ that the search can return form as many classes under the group of the
+conic as the stabiliser of the pair has orbits on the $16 758$ conics of $A$. This number was computed for every orbit and equals the number
+found, in every case (the sums are the third column of Table 4); so within each orbit nothing was lost.
+(ii) *The duality.* For $x=25$ and $x=1$ the orbits found with $\varphi=1$ correspond to those with $\varphi=0$: the same number, with
+$|U|$ and $|V|$ exchanged and the same orders of stabilisers. For $x=18,21,24$ there is no pair with $\varphi=1$ and none with $\varphi=2$.
+(iii) *The trivial classes.* For $x=1$ the computation returns $4$ orbits of pairs and $116$ classes, which are the
+invariant trivial classes: the star of $C$, the plane $A$, the $57$ stars of points of $A$ and the $57$ planes on $C$. For $x=2$, where all
+invariant trivial classes have $\varphi=1$ and only this value was searched, it returns $2$ orbits and $2794=1+57\cdot49$ classes, again all of them.
+(iv) *The lemma.* Conditions (a), (b), (c) were written a second time in Python (`hom_lemma.py`); they hold for the patterns
+of these $116+2794$ classes, and every pair returned by the C program was tested with the Python version.
+(v) The search for the pairs is integer arithmetic throughout, and the program checks its own reduction (the orbits of the sets of secants it keeps
+have as many elements as there were sets). The enumerations in the sublattices are certified as in Section 3.
+(vi) *The test on the differences.* For three of the ten sets $T$ (no tangent, one tangent, all tangents) and all three values of $\varphi$
+the search was repeated without the test that the numbers $s_P-[P\in U]$ differ by at most $6$: the same pairs, and the same numbers of nodes, so this
+test never removes anything there and the result does not depend on it.
+
+### 4.4 Elements of order 3 with ten fixed points
+
+Let $g$ be as in Lemma 4.3 with $q=7$, $r=3$. It fixes $L$ pointwise and the points $E$, $E'$; its $18$ fixed
+lines are $L$, $EE'$ and the lines $PE$, $PE'$ with $P\in L$, and its fixed planes are $\pi=\langle L,E\rangle$,
+$\pi'=\langle L,E'\rangle$ and the eight planes $\tau_P=\langle P,E,E'\rangle$. By Lemma 4.3, for a $g$-invariant
+class either $a=b$ is the indicator of a set $S\subseteq L$, or $a\ne b$ are constant. Together with $[L\in X]$ and
+$[EE'\in X]$ this gives $48$ patterns on the fixed lines up to the normaliser of $\langle g\rangle$, which induces
+$\mathrm{PGL}(2,7)$ on $L$, with $10$ orbits on subsets.
+
+**The forty special pencils.** The pencil of a fixed point $Q$ in a fixed plane $\sigma$ consists of two fixed
+lines and two orbits of length $3$, except for $(E,\pi)$ and $(E',\pi')$, whose lines are all fixed. There are $40$
+such pencils, five for each $P\in L$: $(P,\pi)$, $(P,\pi')$, $(P,\tau_P)$, $(E,\tau_P)$, $(E',\tau_P)$. Let
+$s^1_P,s^2_P,s^\tau_P,s^E_P,s^{E'}_P\in\{0,1,2\}$ be the numbers of the two orbits of these pencils that lie in $X$.
+Counting the lines on $E$ and in $\pi$ gives $n_E=[EE'\in X]+\sum_Pa_P+3\sum_Ps^E_P$ and
+$m_\pi=[L\in X]+\sum_Pa_P+3\sum_Ps^1_P$, and likewise for $E'$ and $\pi'$. With these, the pencil identity for the
+$42$ incident pairs of a fixed point and a fixed plane gives the numbers $n_P$ and $m_{\tau_P}$ for all $P\in L$, and
+the relations
+
+$$
+\begin{gathered}
+3\Bigl(\sum_Ps^1_P+\sum_Ps^E_P\Bigr)=x+6\sum_Pa_P-[L\in X]-[EE'\in X],\quad\text{and the same with }s^2,\ s^{E'},\ b,\notag\\
+s^1_P-s^2_P\ \text{ and }\ s^E_P-s^{E'}_P\ \text{ do not depend on }P,\\
+3\,s^\tau_P=3\,(s^1_P+s^E_P)+[L\in X]+[EE'\in X]+a_P-b_P-\sum_{Q\in L}a_Q.\notag
+\end{gathered}
+$$
+
+For $x=25$ these relations have solutions for $12$ of the $48$ patterns on the fixed lines: exactly one of $L$, $EE'$
+is in $X$, and either $a\ne b$, or $a=b$ and $|S|\in\{1,4,7\}$ (four sets up to $\mathrm{PGL}(2,7)$, two of them of
+size $4$). Complementation exchanges the six patterns with $EE'\in X$ and the six with $L\in X$. The function
+`sums_by_hand` lists all solutions of (4) in $\{0,1,2\}^{40}$ for a given pattern on the fixed lines.
+The ternary enumeration on the projected coset of the lattice, with which these patterns were first found, gives
+exactly the same lists, for every pattern on the fixed lines; so the lattice adds nothing at this level.
+
+**The tests.** If $l$ is a fixed line, $g$ permutes its points and the planes on it, and the pattern $t$ of $l$
+(Lemma 2.2) is constant on orbits. A solution of (4) is discarded if one of the following fails. All of this is integer arithmetic.
+
+- (i) *Range.* The numbers $n_E$, $n_{E'}$, $m_\pi$, $m_{\pi'}$, $n_P$, $m_{\tau_P}$ that it determines lie between $0$ and $57$.
+- (ii) *Modular equality* for $n_E$ and $m_\pi$ (then it holds for the other numbers of (i)).
+- (iii) *The pattern of $L$.* Its rows are the eight points $P$; its columns are $\pi$, $\pi'$ and two orbits of three planes. The columns of $\pi$ and $\pi'$ are known, $t(P,\pi)=a_P+3s^1_P$ and $t(P,\pi')=b_P+3s^2_P$, and by (3) the other two kinds of columns are $t(P,\pi)+\gamma$ and $t(P,\pi)+\gamma'$ with integers $\gamma$, $\gamma'$. Conditions (1), (2) and (4) must have a solution $(\gamma,\gamma')$.
+- (iv) *The pattern of $EE'$*, in the same way: the rows are $E$, $E'$ and two orbits of three points, the columns are the planes $\tau_P$, and $t(E,\tau_P)=a_P+3s^E_P$, $t(E',\tau_P)=b_P+3s^{E'}_P$.
+- (v) *The patterns of the $16$ lines $PE$, $PE'$.* For $PE$ the rows are $P$, $E$ and two orbits of points, the columns $\pi$, $\tau_P$ and two orbits of planes. Four entries are known: $t(P,\pi)=[L\in X]+3s^1_P$, $t(P,\tau_P)=b_P+3s^\tau_P$, $t(E,\pi)=\sum_{Q\ne P}a_Q$ and $t(E,\tau_P)=[EE'\in X]+3s^E_P$. By (3) the matrix is then given by two row offsets and two column offsets, and (1), (2), (4) must have a solution in these four integers.
+
+
+**The enumeration.** The solutions that pass the tests are reduced by the stabiliser of the pattern on the
+fixed lines in the normaliser of $\langle g\rangle$. For each representative, a pencil with $s=0$ or $2$ has both
+orbits fixed; for a pencil with $s=1$ one of the two orbits is in $X$; the elements of the normaliser that fix every
+special pencil and exchange the two orbits of some of them are used to fix this choice in up to two pencils. The
+rest of the class is enumerated in the sublattice, with the certified build (`cs4_r3_10_18.py`).
+
+| pattern on the fixed lines | solutions of (4) | pass the tests | representatives | nodes | classes |
+|---|---|---|---|---|---|
+| $a=b$, $\vert{}S\vert{}=1$ | $287000$ | $994$ | $28$ | $4.1\cdot10^{8}$ | $0$ |
+| $a=b$, $\vert{}S\vert{}=4$, harmonic | $1080399$ | $2869$ | $371$ | $1.0\cdot10^{9}$ | $9$ |
+| $a=b$, $\vert{}S\vert{}=4$, equianharmonic | $1080399$ | $2869$ | $245$ | $7.4\cdot10^{8}$ | $0$ |
+| $a=b$, $\vert{}S\vert{}=7$ | $287000$ | $994$ | $28$ | $3.8\cdot10^{8}$ | $0$ |
+| $a\equiv1$, $b\equiv0$ | $15084$ | $64$ | $2$ | $1.6\cdot10^{8}$ | $0$ |
+| $a\equiv0$, $b\equiv1$ | $15084$ | $64$ | $2$ | $8.1\cdot10^{7}$ | $0$ |
+| total | $2764966$ | $7854$ | $676$ | $2.8\cdot10^{9}$ | $9$ |
+
+
+*Table 5.* Elements of order $3$ with ten fixed points, $x=25$, patterns with $L\notin X$ and $EE'\in X$. A set of four points of $L$ is
+harmonic or equianharmonic; its stabiliser in $\mathrm{PGL}(2,7)$ has order $8$ or $12$. For each pattern on the fixed lines: the solutions of (4), those that
+pass the tests (i)–(v), their representatives under the stabiliser of the pattern, the nodes of the enumerations in the sublattices (certified
+build, ranks up to $91$), and the classes found.
+
+Table 5 gives the result for $x=25$. For a set $S$ of four points, for example, of the $1080399$ solutions of
+(4) the range test removes $779836$, the modular equality $282764$, the pattern of $L$ $10758$ and
+the pattern of $EE'$ $4172$. The $9$ classes found all belong to the pattern in which $S$ is one of the $42$
+harmonic quadruples of points of $L$. Their images under the normaliser of
+$\langle g\rangle$, and the complements of these, are $1512$ classes: $252$ copies of each of $\mathsf{BD}$ and $\mathsf{BD}^*$ and $504$ of each of $\mathsf{D}$ and
+$\mathsf{D}^*$, which are exactly the numbers of invariant copies that the stabilisers of these classes predict (Table 2).
+
+**Theorem 4.7 (Lemma 2.2, the modular equality and computation).** Let $X$ be a Cameron–Liebler line class of $\mathrm{PG}(3,7)$ that is fixed by an element of order $3$ with exactly ten fixed
+points. If $x=25$, then $X$ is equivalent to $\mathsf{BD}$, $\mathsf{BD}^*$, $\mathsf{D}$ or $\mathsf{D}^*$. If $x\in\{18,21,24\}$, there is no such
+class.
+
+For $x=18,21,24$ the relations (4) have solutions for three patterns on the fixed lines: $L$ and $EE'$ are not
+in $X$, and $a=b$ is the indicator of a set of $0$, $3$ or $6$ points. For $x=24$ they have $137640$, $716800$ and $276668$ solutions, of which $0$, $0$ and $60$ pass the tests ($12$ representatives, $3.6\cdot10^{7}$ nodes, no class); for $x=21$ they have $72592$, $424032$ and $194096$ solutions, of which none passes the tests; for $x=18$ they have $31864$, $198296$ and $102728$ solutions, of which $0$, $200$ and $2$ pass the tests ($39$ representatives, $3.1\cdot10^{7}$ nodes, no class).
+
+**Checks of this computation.**
+
+(i) *The known classes.* The count of $1512$ is a complete positive control: had the tests removed the pattern of one invariant copy
+of a known class, copies would be missing. One invariant copy of each of $\mathsf{BD}$, $\mathsf{BD}^*$, $\mathsf{D}$, $\mathsf{D}^*$ was also taken from the run for the
+elements of order $6$ and passed through the tests directly (`filter_known.py`).
+(ii) *The complements.* The six patterns with $L\in X$ and $EE'\notin X$ follow from Table 5 by complementation. They were
+run as well: the same numbers of solutions, of solutions that pass and of representatives (with $S$ replaced by its complement),
+$2.7\cdot10^{9}$ nodes, and $9$ classes, whose images under the normaliser alone, together with those of
+Table 5, are again the $1512$ classes.
+(iii) *The trivial classes.* For $x=1$ and $x=2$ the same program, over all $48$ patterns, returns $20$ and $58$ classes, the numbers of
+invariant trivial classes (a star or a plane at one of the $10$ fixed points or planes; a fixed point with a fixed plane not on it). For $x=49$ and
+$x=48$ it returns $20$ and $58$ again, the complements of these.
+(iv) *Without the tests.* The two patterns with $a\ne b$ had been enumerated before without the tests ($85$ representatives each,
+$4.7\cdot10^{9}$ nodes): no class, as now.
+(v) The list of the solutions of (4) is produced twice, by direct enumeration and by the lattice, with the same result for all $48$
+patterns and each of $x=1,2,18,21,24,25$ (where the pattern on the fixed lines is not in the projected coset, (4) has no solution). The enumerations in the sublattices are certified as in Section 3.
+(vi) *A second basis.* $52$ of the enumerations ($38$ representatives of the harmonic pattern, among them the three with classes, $2$ of a
+pattern with $a\ne b$, and the $12$ for $x=24$) were repeated on a basis reduced with block size $30$ instead of $20$: the same classes.
+
+### 4.5 Summary for the order 3
+
+
+**Corollary 4.8.** A Cameron–Liebler line class of $\mathrm{PG}(3,7)$ with $x=25$ that is fixed by an element $g$ of order $3$ is equivalent to
+$\mathsf{BD}$, $\mathsf{BD}^*$, $\mathsf{D}$ or $\mathsf{D}^*$. The element $g$ then has exactly ten fixed points, and it fixes exactly $1512$
+classes with $x=25$: $252$ copies of each of $\mathsf{BD}$, $\mathsf{BD}^*$ and $504$ copies of each of $\mathsf{D}$, $\mathsf{D}^*$.
+
+
+*Proof.* Theorems 4.4, 4.6 and 4.7; the numbers are those found in the enumeration for
+Theorem 4.7, and they are the numbers (2). *q.e.d.*
+
+
+## 5. Elements of order 2
+
+$\mathrm{PGL}(4,7)$ has three types of involutions: those without fixed points, those that fix two skew lines pointwise
+($16$ fixed points, $66$ fixed lines), and the homologies ($58$ fixed points, $114$ fixed lines). The first type
+fixes no class with an odd parameter (Section 3). For the other two types no lattice and no floating
+point is used: everything is integer arithmetic on the numbers $n_P$, and the last test is that of
+Lemma 2.1.
+
+### 5.1 Involutions that fix two skew lines pointwise
+
+Let $j$ be induced by $\mathrm{diag}(1,1,-1,-1)$. It fixes the lines $L_1$ and $L_2$ pointwise; let $P_0,\dots,P_7$
+be the points of $L_1$ and $Q_0,\dots,Q_7$ those of $L_2$. The fixed lines are $L_1$, $L_2$ and the $64$ transversals
+$P_aQ_b$, and the fixed planes are $\alpha_b=\langle L_1,Q_b\rangle$ and $\beta_a=\langle L_2,P_a\rangle$. In
+$\alpha_b$, $j$ is a homology with axis $L_1$ and centre $Q_b$: the six lines on $P_a$ in $\alpha_b$ other than $L_1$
+and $P_aQ_b$ form three orbits of length $2$, and so do the six points of $P_aQ_b$ other than $P_a$, $Q_b$. The same
+holds in $\beta_a$.
+For a $j$-invariant class $X$ let $e_i=[L_i\in X]$, $T_{ab}=[P_aQ_b\in X]$, and let $t_{ab}$ and $t'_{ab}$ be the
+entries of the patterns of $L_1$ and $L_2$ in the sense of Lemma 2.2: $t_{ab}$ is the number of lines of $X$
+other than $L_1$ on $P_a$ in $\alpha_b$, and $t'_{ab}$ the number of lines of $X$ other than $L_2$ on $Q_b$ in
+$\beta_a$.
+
+**Lemma 5.1.** (a) $t_{ab}=r_a+c_b$ for integers $r_a$, $c_b$, which are unique if $\min_ar_a=0$.
+(b) $T_{ab}\equiv t_{ab}\pmod 2$, and $s_{ab}=(t_{ab}-T_{ab})/2$ is the number of the three orbits of lines on
+$P_a$ in $\alpha_b$ that lie in $X$.
+(c) $t'_{ab}=R_a+C_b-t_{ab}-e_1-e_2$, where $R_a=\sum_bT_{ab}$ and $C_b=\sum_aT_{ab}$, and
+$t'_{ab}\equiv T_{ab}\pmod 2$.
+(d) $n_{P_a}=e_1+\sum_bt_{ab}$, $m_{\alpha_b}=e_1+\sum_at_{ab}$, $n_{Q_b}=e_2+\sum_at'_{ab}$,
+$m_{\beta_a}=e_2+\sum_bt'_{ab}$.
+
+
+*Proof.* (a) is Lemma 2.2(3), (b) holds because the other lines of the pencil come in pairs, and (d) counts the lines on
+a point of $L_i$, or in a plane on $L_i$, by the pencils. For (c), the pencil identity (1) for the four
+pairs $(P_a,\alpha_b)$, $(Q_b,\alpha_b)$, $(P_a,\beta_a)$, $(Q_b,\beta_a)$ reads
+$n_{P_a}+m_{\alpha_b}=x+8(e_1+t_{ab})$, $n_{Q_b}+m_{\alpha_b}=x+8C_b$, $n_{P_a}+m_{\beta_a}=x+8R_a$ and
+$n_{Q_b}+m_{\beta_a}=x+8(e_2+t'_{ab})$; the alternating sum gives (c). *q.e.d.*
+
+So the class determines $e_1$, $e_2$ and sixteen integers $r_a$, $c_b$, and these determine all the numbers of the
+lemma.
+
+**Level A.** The pairs $(r,c)$ with $\min r=0$ are listed for which the pattern $t$ of $L_1$ satisfies
+(1), (2), (4) of Lemma 2.2, the pattern $t'$ of $L_2$ obtained from (c) satisfies (1), (2), (4) and the parity
+condition, and the $32$ numbers of (d) lie between $0$ and $57$ and satisfy the modular equality [GMe14]. All of
+this depends only on the multisets of the $r_a$ and of the $c_b$. The centraliser of $j$ induces
+$\mathrm{PGL}(2,7)\times\mathrm{PGL}(2,7)$ on $L_1\cup L_2$, so each pair of multisets is placed on the points of
+$L_1$ and $L_2$ in all ways up to this group.
+
+**Level B.** For a labelled pattern, the lines of $X$ in $\alpha_b$ are $L_1$ (if $e_1=1$), the transversals
+with $T_{ab}=1$ and, for every $a$, $s_{ab}$ of the three orbits on $P_a$: at most $3^8$ *options*. An option
+determines the number $n_R=x-m_{\alpha_b}+8 |\{\text{lines of the option on }R\}|$ for the $24$ orbits of
+moving points $R$ of $\alpha_b$, again by (1). Options with a number outside $[0,57]$, or with the wrong
+sum on a transversal (Lemma 2.1), are dropped. The same is done for the planes $\beta_a$. A class gives one
+option for each of the $16$ planes, and the options of $\alpha_b$ and $\beta_a$ give the same three numbers on
+$P_aQ_b$. The options are first reduced until every option of a plane has a partner in each plane that meets it in a
+transversal; then all families of options for $\alpha_0,\dots,\alpha_7$ are listed for which every $\beta_a$ keeps
+an agreeing option (depth-first search).
+
+**Level C.** A family of options for the eight planes $\alpha_b$ gives $n_R$ for all $400$ points, and it is
+tested with Lemma 2.1.
+
+**Theorem 5.2 (computation; Lemmas 2.2, 5.1 and 2.1).** Let $j$ be an involution of $\mathrm{PGL}(4,7)$ that fixes two skew lines pointwise.
+*(i)* Exactly $254 016$ Cameron–Liebler line classes with $x=25$ are fixed by $j$: $14 112$ copies of $\mathsf{BD}$,
+$28 224$ of $\mathsf{D}$, $84 672$ of $\mathsf{CP}$, and the same numbers of copies of their duals. So a class with $x=25$ that is
+fixed by such an involution is one of the six classes of Table 1.
+*(ii)* No class with $x\in\{18,21,24\}$ is fixed by $j$.
+
+For $x=25$, level A leaves $40$ pairs of multisets, all with $e_1\ne e_2$, and they give $720$ labelled
+patterns. Level B passes $36$ families to level C, and all of them are classes; with their images under the centraliser these are
+the classes of (i). The computing time is eight minutes on two cores, and no plane has more than $6201$ options. For $x=21$
+there are $4$ pairs and $36$ labelled patterns, for $x=18$ there are $11$ and $248$, and no family reaches level C;
+for $x=24$ no pair passes level A.
+
+**Checks of this computation.**
+
+(i) *Numbers of copies.* The numbers in (i) are the numbers $t |C_G(j)|/|\mathrm{Stab}|$ of (2), with
+$|C_G(j)|=1 354 752$ and $t=1225$, $49$, $49$ involutions of this type in the stabilisers of $\mathsf{BD}$, $\mathsf{D}$, $\mathsf{CP}$ (Table 2).
+So levels A and B lose no copy of a known class.
+(ii) *Trivial classes.* For $x=1$ the program returns the $32$ stars and planes of the fixed points and planes, for $x=2$ the
+$112$ unions of a fixed star and a fixed plane, and for $x=49$ and $48$ their complements.
+(iii) *Without two of the tests.* The search was repeated without the modular equality and without the identities (2) and (4) for $L_2$,
+so that level A uses only Lemma 2.2 for $L_1$ and the ranges. Then $64$ pairs and $952$ labelled patterns remain for $x=25$,
+$28$ and $242$ for $x=24$, $38$ and $734$ for $x=21$, $11$ and $248$ for $x=18$. The result is the same: the same
+$36$ classes for $x=25$ and none for the other parameters. So Theorem 5.2 does not depend on [GMe14], and for $x=24$ it does not rest
+on level A alone.
+(iv) Every class found was identified by a canonical form (nauty), and level C is an exact test that does not use the steps before it.
+What was not done: the program was written once, and Lemma 2.2 for $L_1$ is used in every run.
+
+### 5.2 Homologies of order 2
+
+Let $h$ be the homology of order $2$ with centre $C$ and axis the plane $A$. Its fixed lines are the $57$ lines $CP$,
+$P\in A$, and the $57$ lines of $A$; its fixed planes are $A$ and the planes $\langle C,m\rangle$, $m$ a line of $A$.
+On $CP$ the six points other than $C$, $P$ form three orbits. For an $h$-invariant class $X$ let, as in
+Section 4.3, $U$ be the set of points $P$ of $A$ with $CP\in X$ and $V$ the set of lines of $A$ in $X$;
+let $a_P$ be the number of lines of $V$ on $P$ and $b_m$ the number of points of $U$ on $m$.
+
+**Lemma 5.3.** Let $N=(|U|+|V|-x)/8$. Then:
+(a) $n_C=|U|$, $m_A=|V|$, $n_P=x+8a_P-|V|$ and $m_{\langle C,m\rangle}=x+8b_m-|U|$.
+(b) For every flag $(P,m)$ of $A$, the number of orbits $\{l,l^h\}$ of lines of $X$ on $P$ in
+$\langle C,m\rangle$, other than $m$ and $CP$, is
+$s_{P,m}=\tfrac12\bigl(a_P+b_m-[P\in U]-[m\in V]-N\bigr)\in\{0,1,2,3\}$.
+(c) $N$ is an integer, $N\equiv|U|+|V|\pmod 2$, and $P\in U$ if and only if $a_P\not\equiv|U|\pmod2$,
+$m\in V$ if and only if $b_m\not\equiv|V|\pmod 2$. So $V$ and the parity of $|U|$ determine $U$.
+(d) The two points of an orbit on $CP$ have $n=|U|+8\rho$ with integers $\rho_1,\rho_2,\rho_3$ (one for each
+orbit), and the pattern of the line $CP$ is $r+c$ with rows
+$r=(0,\ a_P-N,\ \rho_1,\rho_1,\rho_2,\rho_2,\rho_3,\rho_3)$ for the points $C$, $P$ and the six others, and columns
+$c_m=b_m-[P\in U]$ for the eight lines $m$ of $A$ on $P$.
+
+
+*Proof.* (a) and (b) are the pencil identity (1) for the pairs $(C,\langle C,m\rangle)$, $(P,A)$ and
+$(P,\langle C,m\rangle)$, whose pencils contain $b_m$, $a_P$ and $[m\in V]+[P\in U]+2s_{P,m}$ lines of $X$. In (c),
+the parity of $a_P-[P\in U]+b_m-[m\in V]$ is that of $N$ for every flag; since any two points are on a line, the
+first difference has the same parity for all points and the second for all lines; summing over the $57$ points, and
+over the $57$ lines, and using $\sum_Pa_P=8|V|$ and $\sum_mb_m=8|U|$, shows that these parities are those of $|U|$ and
+$|V|$. (d) is
+(1) for a moving point and Lemma 2.2(3). *q.e.d.*
+
+The lemma was tested on the $924$ homologies of order $2$ in the stabilisers of the six classes: $350$ each for
+$\mathsf{BD}$ and its dual and $56$ each for the other four (`hom2_known.py`). Each class has two kinds of them,
+with $(|U|,|V|)=(28,21)$ and $(36,29)$ for $\mathsf{BD}$, $\mathsf{D}$, $\mathsf{CP}$, and $(21,28)$ and $(29,36)$ for the duals.
+
+**Local types.** With (d), the identities (2) and (4) of Lemma 2.2 for the line $CP$, the ranges and the
+modular equality leave, for given $|U|$ and $|V|$, a finite list of *point types*: the label $a_P$, the multiset
+of the labels $b_m$ on the eight lines on $P$, and the multiset $\{\rho_1,\rho_2,\rho_3\}$. Dually there is a list of
+*line types*: $b_m$ and the multiset of the $a_P$ on $m$. A type is removed if it needs a label that no type of
+the other kind provides, and this is repeated.
+
+**The pairs $(|U|,|V|)$.** By the modular equality and Lemma 5.3(c), $|U|$ and $|V|$ are congruent
+to $4$ and $5$ modulo $8$ in some order and $|U|+|V|\equiv1\pmod{16}$: $48$ pairs. For $36$ of them no local
+types remain. The other $12$ form three families under duality (which exchanges $U$ and $V$) and complementation:
+
+$$
+\begin{gathered}F_1=\{(28,21),(21,28),(36,29),(29,36)\},\qquad F_2=\{(20,13),(13,20),(37,44),(44,37)\},\\
+F_3=\{(12,37),(37,12),(20,45),(45,20)\}.\end{gathered}
+$$
+
+$F_1$ consists of the pairs of the known classes.
+*$F_2$.* Let $p_T$ be the number of points of a point type $T$ and $l_S$ the number of lines of a line type $S$.
+Counting the flags $(P,m)$ with given labels $(a_P,b_m)$ from the points and from the lines, the points, the lines,
+and the elements of $U$ and $V$, gives $32$ linear equations in non-negative unknowns. For each pair of $F_2$ they
+have no solution, not even a rational one: a rational vector $y$ with $A^{\mathsf T}y\ge0$ and $b\cdot y<0$ is stored
+and verified in exact arithmetic (`hom2_farkas.py`; the vector is found in floating point, the verification
+does not use it).
+*$F_3$.* A depth-first search (`abenum3.c`) lists all labellings $P\mapsto a_P$ of the $57$ points of $A$
+for which every pencil has a point type and every line a line type, up to $\mathrm{PGL}(3,7)$: the line types are
+ordered; a fixed line $m_0$ gets the first type that occurs, in one arrangement out of each orbit of
+$\mathrm{PGL}(2,7)$, and a second line through its first point is prescribed up to the group that fixes $m_0$
+pointwise. For each of the four pairs of $F_3$ the search is complete ($252$, $1038$, $1257$, $1266$ jobs and $5.7\cdot10^{6}$, $3.6\cdot10^{7}$, $7.7\cdot10^{7}$, $1.2\cdot10^{7}$ nodes for $(20,45)$, $(45,20)$, $(12,37)$, $(37,12)$) and finds exactly one labelling,
+with a stabiliser of order $24$. In a second stage (`hom2_stage2.py`) the numbers $|U|+8\rho$ are assigned to
+the three orbits on every line $CP$ in all ways allowed by the point types, and a line of $\mathrm{PG}(3,7)$ is tested with
+Lemma 2.1 as soon as its points have numbers. No assignment survives for any of the four labellings. (One
+pair would be enough, since duality and complementation map classes to classes; the four runs are independent.)
+
+**Proposition 5.4 (computation).** If a Cameron–Liebler line class of $\mathrm{PG}(3,7)$ with $x=25$ is fixed by a homology of order $2$ with centre $C$ and
+axis $A$, then $(n_C,m_A)$ is one of $(28,21)$, $(21,28)$, $(36,29)$, $(29,36)$, the pairs that occur for the six
+known classes.
+
+
+**Reduction to the pair $(28,21)$.** The complement of an $h$-invariant class is $h$-invariant, with $U$ and
+$V$ replaced by their complements in the sets of points and lines of $A$; this exchanges $(28,21)$ and $(29,36)$. A
+polarity that exchanges $C$ and $A$ normalises $\langle h\rangle$ and exchanges the roles of $U$ and $V$; it
+exchanges $(28,21)$ and $(21,28)$. So the classes of the four pairs correspond to each other, and it is enough to
+find all classes with $(|U|,|V|)=(28,21)$. From here on this is assumed; then $N=3$, $U$ is the set of points with
+$a_P$ odd, $V$ is the set of lines with $b_m$ even, and after the reduction of the local types the labels are
+$a_P\in\{0,\dots,6\}$ and $b_m\in\{1,\dots,7\}$, with $43$ multisets of labels on a line and $48$ pairs
+$(a_P,\{b_m\})$ for a point.
+A *labelling* is a function $P\mapsto a_P$ on the $57$ points of $A$ for which every line has a line type and
+every pencil a point type. The first stage of the search lists all labellings up to $\mathrm{PGL}(3,7)$, which is
+the group induced on $A$ by the centraliser of $h$; the second stage finds the classes over each labelling as for
+$F_3$. A direct search for the labellings, as for $F_3$, is too long here (at least $3\cdot10^{10}$ nodes in a sample,
+and no bound). The first stage was therefore split in two steps, and it was made a second time
+in another way.
+
+**Step 1: histograms.** Let $h_v$ be the number of points with $a_P=v$ and $g_w$ the number of lines with
+$b_m=w$. Counting the points, the incident pairs of a point and a line of $V$, and the pairs of lines of $V$ on a
+point, gives
+
+$$
+\sum_vh_v=57,\qquad\sum_vv\,h_v=8\,|V|,\qquad\sum_vv^2h_v=|V|^2+7\,|V|,\qquad\sum_{v\text{ odd}}h_v=|U|,
+$$
+
+and the same holds for $g$ with $U$ and $V$ exchanged (and even $w$ in the last sum). There are $268$ such
+histograms $h$ and $285$ histograms $g$. For a pair $(h,g)$ the numbers $p_T$ and $l_S$ satisfy the equations used
+for $F_2$ and, in addition, for every two labels $v\le w$: the lines of type $S$ contain together as many pairs of
+points with labels $v$ and $w$ as there are such pairs, since two points lie on exactly one line; and dually for the
+pairs of lines on a point. If this system has no non-negative rational solution, the pair is excluded by a rational
+vector as above, verified in exact arithmetic (`hom2_histcert.py`). Result: $255$ of the histograms $h$ are excluded already without $g$ (the system with the equations for the points only), and of the $13\cdot285=3705$ remaining pairs $3 692$ are excluded. Thirteen pairs are left (Table 6): the three pairs of the known classes and ten others. All stored vectors were verified again by a separate run that does not use the linear programming solver.
+
+|  | labels $a_P$ (value$^{\text{points}}$) | labels $b_m$ (value$^{\text{lines}}$) | $v$ | cases | seconds | labellings | distr. |
+|---|---|---|---|---|---|---|---|
+| 0 | $1^{5}$, $2^{22}$, $3^{12}$, $4^{7}$, $5^{11}$ | $1^{1}$, $2^{4}$, $3^{24}$, $4^{7}$, $5^{11}$, $6^{10}$ | $1$ | $6$ | $19$ | none$^{ p}$ | $1$ |
+| 1 | $1^{6}$, $2^{20}$, $3^{12}$, $4^{9}$, $5^{10}$ | $2^{6}$, $3^{24}$, $4^{5}$, $5^{12}$, $6^{10}$ | $1$ | $68$ | $25$ | none$^{ p}$ | $132$ |
+| 2 | $1^{6}$, $2^{20}$, $3^{12}$, $4^{9}$, $5^{10}$ | $1^{1}$, $2^{5}$, $3^{22}$, $4^{7}$, $5^{13}$, $6^{9}$ | $1$ | $68$ | $29$ | none$^{ p}$ | $128$ |
+| 3 | $1^{6}$, $2^{20}$, $3^{12}$, $4^{9}$, $5^{10}$ | $1^{2}$, $2^{4}$, $3^{20}$, $4^{9}$, $5^{14}$, $6^{8}$ | $1$ | $68$ | $28$ | none$^{ p}$ | $10$ |
+| 4 | $1^{7}$, $2^{18}$, $3^{12}$, $4^{11}$, $5^{9}$ | $2^{6}$, $3^{23}$, $4^{7}$, $5^{12}$, $6^{8}$, $7^{1}$ | $1$ | $837$ | $267$ | none | $4$ |
+| 5 | $1^{7}$, $2^{18}$, $3^{12}$, $4^{11}$, $5^{9}$ | $1^{1}$, $2^{5}$, $3^{21}$, $4^{9}$, $5^{13}$, $6^{7}$, $7^{1}$ | $1$ | $837$ | $372$ | none | $14$ |
+| 6 | $1^{7}$, $2^{18}$, $3^{12}$, $4^{11}$, $5^{9}$ | $1^{1}$, $2^{6}$, $3^{20}$, $4^{7}$, $5^{15}$, $6^{8}$ | $1$ | $837$ | $90$ | none | $78$ |
+| 7 | $1^{8}$, $2^{16}$, $3^{12}$, $4^{13}$, $5^{8}$ | $2^{7}$, $3^{21}$, $4^{7}$, $5^{14}$, $6^{7}$, $7^{1}$ | $1$ | $7 049$ | $464$ | none | $14$ |
+| 8 | $0^{1}$, $2^{21}$, $3^{28}$, $6^{7}$ | $1^{7}$, $3^{7}$, $4^{21}$, $5^{21}$, $7^{1}$ | $6$ | $2$ | $0$ | $\mathsf{D}$$^{ p}$ | $1$ |
+| 9 | $0^{1}$, $1^{5}$, $2^{18}$, $3^{14}$, $4^{10}$, $5^{9}$ | $2^{5}$, $3^{25}$, $4^{7}$, $5^{10}$, $6^{9}$, $7^{1}$ | $1$ | $6$ | $13$ | none$^{ p}$ | $2$ |
+| 10 | $0^{1}$, $1^{6}$, $2^{16}$, $3^{14}$, $4^{12}$, $5^{8}$ | $2^{6}$, $3^{23}$, $4^{7}$, $5^{12}$, $6^{8}$, $7^{1}$ | $1$ | $68$ | $62$ | none$^{ p}$ | $6$ |
+| 11 | $0^{1}$, $1^{7}$, $2^{14}$, $3^{14}$, $4^{14}$, $5^{7}$ | $2^{7}$, $3^{21}$, $4^{7}$, $5^{14}$, $6^{7}$, $7^{1}$ | $1$ | $837$ | $112$ | $\mathsf{CP}$ | $12$ |
+| 12 | $0^{8}$, $3^{28}$, $4^{21}$ | $3^{28}$, $4^{21}$, $7^{8}$ | $0$ | $2$ | $1$ | $\mathsf{BD}$$^{ p}$ | $1$ |
+
+
+*Table 6.* The thirteen pairs of histograms for $(|U|,|V|)=(28,21)$ that are not excluded by counting. Step 2: the label $v$ of the frame, the number
+of cases, the time of the run, and the labellings found (one labelling up to $\mathrm{PGL}(3,7)$ for the pairs of the known classes); ${}^{p}$: the
+run was repeated with every answer of the solver verified by the proof checker. Last column: the number of distributions of the second route.
+
+
+**Step 2: the labellings for a pair of histograms.** For a pair $(h,g)$ the labellings are the solutions
+of a propositional formula (`hom2_sat.py`): a variable for each point and label; for each line a variable
+for each line type, with clauses that tie it to the labels of the eight points; the same for the pencils; and
+counters which say that exactly $h_v$ points have the label $v$ and exactly $g_w$ lines have $b_m=w$. All solutions
+are listed (each one is excluded by a clause after it is found), so the result is a list of labellings together with
+the statement that there is no other. The group $\mathrm{PGL}(3,7)$ is used through a quadrangle.
+
+**Lemma 5.5.** A set of at least five points of a projective plane with no four collinear points contains four points no three of
+which are collinear. So does a set of at least four points with no three collinear points.
+
+
+*Proof.* If a line $l$ contains three points $a$, $b$, $c$ of the set, let $d$, $e$ be two points of the set off $l$. The line
+$de$ meets $l$ in one point, so two of $a$, $b$, $c$, say $a$ and $b$, are not on $de$, and no three of $a$, $b$,
+$d$, $e$ are collinear. *q.e.d.*
+
+Let $v$ be a label with $h_v\ge5$ such that no line type has more than three points with label $v$, or with
+$h_v\ge4$ and no line type with more than two; among these the one with the smallest $h_v$ is taken ($v=1$ for eleven of the thirteen pairs, $v=6$ for the pair of $\mathsf{D}$ and $v=0$ for the pair of $\mathsf{BD}$). By
+Lemma 5.5 the points with label $v$ contain a quadrangle, and since $\mathrm{PGL}(3,7)$ is transitive on
+ordered quadrangles, the four points of a fixed frame get the label $v$. The set of the other $h_v-4$ points with
+label $v$ is then prescribed, in all ways up to the $24$ collineations that permute the frame and with no more of
+these points on a line than the line types allow: between $2$ and $7 049$ cases (Table 6). The cases are passed to one
+solver one after the other, as assumptions, so that what the solver learns in one case is used in the others.
+
+**Result.** All thirteen problems were decided (Table 6; CaDiCaL [cadical], $25$ minutes in all). Ten pairs have no
+labelling. The pairs of $\mathsf{BD}$, $\mathsf{D}$ and $\mathsf{CP}$ have exactly one labelling each up to $\mathrm{PGL}(3,7)$, and the stabilisers of these labellings in $\mathrm{PGL}(3,7)$ have orders $336$,
+$42$ and $14$. For $\mathsf{BD}$ the $8$ points with $a_P=0$ form an arc, hence a conic by Segre's theorem, and $V$ is the set of the $21$ lines that miss it. For $8$ of the pairs (marked in Table 6) the computation was made a second time with one solver call for each case, and the proof of the
+solver that the call has no further solution (in the DRUP format) was verified with a checker written for this purpose (`rupcheck.c`, a forward check by unit
+propagation, tested on valid and invalid proofs): $288$ calls, with the same results. In the completing run
+recorded in §8 the remaining five pairs were proof-checked the same way; all $10\,685$ cases of the thirteen
+problems now have a verified proof.
+
+**The same by another route: distributions.** Before step 2 was found in this form, the labellings had been
+determined in a longer way, which is kept as a check. For each of the $13$ pairs the integer solutions $(p,l)$ of
+the counting system of step 1 were listed with CP-SAT [ortools], which works in exact integer arithmetic:
+$1 920$ solutions, with $403$ different vectors $l$. Such a vector is a *distribution*: it says how
+many lines of each type a labelling has. For $5$ of the $13$ pairs (numbers 0, 3, 8, 9, 12 of Table 6) the list was computed a second time by an exhaustive search written for this purpose (`intsol.c`), with the same result; for the other pairs that search did not finish within the limits of a few minutes that were set, and the list rests on CP-SAT alone. For each distribution the formula of step 2 was solved with
+counters for the numbers of lines and points of each type in place of the histograms, and with the group used in
+one of three ways: (a) a line of a type with few lines is moved to a fixed line $m_0$, in one arrangement out of
+each orbit of $\mathrm{PGL}(2,7)$, and for up to $600$ elements $\gamma$ of the stabiliser of the arrangement the
+condition is added that the labelling is not larger than its image under $\gamma$ in the lexicographic order; (b) a
+quadrangle as in step 2, with the lexicographic condition for the $24$ collineations that permute the frame; (c) as
+in step 2. All $403$ distributions were decided in the way (c), in a median time of $2$ seconds (at most $143$). Before that,
+$169$ distributions had been decided in the way (a) and $76$ in the way (b), which are much slower on part of them (minutes, and for (a) not at all within the
+limits that were set); for the $240$ distributions that were decided in two ways the results are the same, and for $22$ distributions the proof of the solver was checked.
+Exactly three distributions have labellings, and they are the three labellings of step 2.
+
+**The second stage.** For each of the three labellings the second stage finds exactly three classes, and they are copies of $\mathsf{BD}$, of $\mathsf{D}$ and of $\mathsf{CP}$, respectively. (The three classes over
+a labelling are permuted by the homologies of order $3$ with centre $C$ and axis $A$, which commute with $h$ and fix every point of $A$.) A labelling with a stabiliser of order $s$ has
+$5 630 688/s$ images under $\mathrm{PGL}(3,7)$, so there are
+
+$$
+3\cdot\frac{5\,630\,688}{336}+3\cdot\frac{5\,630\,688}{42}+3\cdot\frac{5\,630\,688}{14}=50\,274+402\,192+1\,206\,576=1\,659\,042
+$$
+
+classes with $(|U|,|V|)=(28,21)$. These are exactly the numbers (2) for the $t=175$, $28$ and $28$ homologies with $(|U|,|V|)=(28,21)$ in the stabilisers of $\mathsf{BD}$, $\mathsf{D}$ and
+$\mathsf{CP}$, with $|C_G(h)|=33 784 128$.
+
+**Theorem 5.6 (computation; Lemmas 2.2, 2.1, 5.3 and 5.5).** Let $h$ be a homology of order $2$ of $\mathrm{PGL}(4,7)$. Exactly $6 636 168$ Cameron–Liebler line classes with $x=25$ are fixed by $h$: $100 548$ copies of $\mathsf{BD}$,
+$804 384$ of $\mathsf{D}$, $2 413 152$ of $\mathsf{CP}$, and the same numbers of copies of their duals. So a class with $x=25$ that is fixed by a homology of order $2$ is one
+of the six classes of Table 1.
+
+
+*Proof (How it is obtained).* By Proposition 5.4 the pair $(|U|,|V|)$ is one of four, and the classes with $(|U|,|V|)=(28,21)$ are the $1 659 042$ classes just found. The complement
+of each of them has the pair $(29,36)$, and it is a copy of the dual class, since for the six classes the dual is the complement. The images under a polarity that exchanges
+$C$ and $A$ have the pair $(21,28)$ and are copies of the duals as well, and their complements have the pair $(36,29)$. This gives $4\cdot1 659 042$ classes. *q.e.d.*
+
+
+**Checks of this computation.**
+
+*(1)* The second stage and the depth-first search for labellings return, for $x=1$, the $116$ stars and planes of the fixed points and planes, and for $x=2$ the
+$2 794$ unions of a fixed star and a fixed plane. (The run for $x=2$ exposed an error in the first version of the list of types, a parity rule that was right only for odd $x$;
+the lists for $x=25$ were not changed by the correction.)
+*(2)* Step 2 and the route through the distributions use the same formula for the types, but they use the counting conditions and the group in different ways, and they give
+the same three labellings.
+*(3)* Two earlier searches, which were complete only in part, agree as far as they go: the depth-first search for $(28,21)$ on the $195$ jobs of its first line type
+($1.8\cdot10^{8}$ nodes) gives the labelling of $\mathsf{BD}$ and no other; and a search with the formula of step 2 but without histograms, organised by a family of six line types of which
+every labelling has a line (an exact certificate of the same kind as in step 1, `hom2_family.py`), was completed for three of the six types and returns the labellings of
+$\mathsf{D}$, $\mathsf{CP}$ and $\mathsf{BD}$ and no other.
+
+## 6. Proof of Theorem 1.1, and the other parameters
+
+
+*Proof (Proof of Theorem 1.1).* Let $X$ be a class with $x=25$ and let $g\ne1$ be in its stabiliser. A power of $g$ has prime order, so we may
+assume that $g$ has order $2$, $3$, $5$, $7$ or $19$, and up to conjugacy and powers $g$ is one of the twelve
+elements of Table 2. If the order is $5$, $7$ or $19$, then $X$ is one of the six classes by
+Theorem 3.1. If the order is $3$, then $g$ has ten fixed points by Theorems 4.4 and 4.6, and
+$X$ is equivalent to $\mathsf{BD}$, $\mathsf{BD}^*$, $\mathsf{D}$ or $\mathsf{D}^*$ by Theorem 4.7. If the order is $2$, then $g$ has fixed
+points because $25$ is odd (Section 3), and $X$ is one of the six classes by Theorem 5.2 or by
+Theorem 5.6. *q.e.d.*
+
+The theorem can be read from the other side. Every one of the six classes is fixed by a homology of order $2$
+(Table 2). So a seventh class with $x=25$ would have no collineation at all, and it could not be found by
+any search that prescribes a group.
+
+**The parameters $18$, $21$ and $24$.** There is no class with $x=18$ [Ba26b], and a
+class with $x=21$ or $24$ has trivial stabiliser by [Ba26a]; that theorem is computer-assisted and was obtained
+by other means. The computations of this paper were made for these parameters as well, where the method allows it,
+and they agree with it: no class with $x\in\{18,21,24\}$ is fixed by an element of order $5$, $7$ or $19$ (lattice
+enumerations), by an element of order $3$ (Theorems 4.4, 4.6, 4.7) or by an involution that
+fixes two skew lines pointwise (Theorem 5.2). For the homologies of order $2$ the first two stages of
+Section 5.2 are complete for $x=18$ and for some of the pairs $(|U|,|V|)$ for $x=21$ and $x=24$, with no
+class; the remaining pairs were not treated with the method of steps 1 and 2. So for $x=21$ and $24$ this paper gives
+an independent confirmation of the theorem of [Ba26a] except for the homologies of order $2$ (and, for $x=24$,
+the involutions without fixed points).
+
+## 7. What was checked, what was not, and limits
+
+
+(1) *Every class found is verified exactly.* In the lattice enumerations each vector is recomputed from its integer coefficients and tested to be $0/1$, and the numbers $n_P$ are tested against the orbit equations in integer arithmetic. In Sections 4 and 5 every candidate passes the test of Lemma 2.1 on all $2850$ lines. Classes are identified by canonical forms.
+(2) *Numbers of copies.* For each of the twelve types and each of the six classes, the number of invariant copies found equals the number (2) computed from the stabiliser of the class (Table 2). This is a strong test that a search loses none of the known classes. It cannot detect a search that loses only an unknown class.
+(3) *The lattices* are certified by Smith normal forms, and the floating-point pruning by interval arithmetic (Section 3). The enumerations for three of the four types of order $7$ were made with two programs (fplll and the box-pruned enumerator) on two differently constructed lattices, with the same results. An exact solver (CP-SAT on the orbit model) confirms the cases where it finishes: order $19$, and the Jordan types $(4)$ and $(2,2)$ of order $7$.
+(4) *The trivial classes.* Each search of Sections 4 and 5 was also run for the parameters $1$ and $2$, where the answer is known: the stars, the planes and the unions of a star and a plane that are fixed by the element. The numbers agree in all cases (for the homologies of order $2$ this test was made with the depth-first search of the first stage, not with steps 1 and 2).
+(5) *The identities.* Lemma 2.2 and the modular equality were tested on nine classes, for all lines and points; Lemma 5.3 on the $924$ homologies of order $2$ in the stabilisers of the six classes.
+(6) *Redundant tests.* The search of Theorem 5.2 gives the same result without the modular equality and without the identities for the second line.
+(7) *The homologies of order $2$.* The certificates of step 1 are verified in exact rational arithmetic, and were verified a second time by a run that does not use the linear programming solver. Step 2 was repeated for $8$ of the $13$ pairs with every answer of the solver verified by a proof checker ($288$ solver calls), and after the completing run of §8 for all $13$ pairs ($10\,685$ cases). The labellings were determined a second time by the route through the $403$ distributions, in which $240$ distributions were decided in two ways and $22$ with a checked proof; the result is the same. The three labellings had also been found by two earlier searches, which were complete only in part (the checks after Theorem 5.6).
+
+
+**What is not checked.**
+
+The certificates of the lattice enumerations bound rounding errors; they do not prove the programs correct.
+Lemmas 4.1, 4.3, 4.5, 5.1, 5.3 and 5.5 are proved by hand in a few lines
+each. [GMo14, Lemma 4] and [GMe14, Theorem 1.1] are used as published; they were tested, not proved
+again. Each search of Sections 4 and 5 was programmed once; only the labellings of
+Section 5.2 were found by two routes. The enumerations of
+Theorem 4.7 were made with one program and one basis each. In Section 5.2, step 2 rested on the answer “no further solution” of the SAT solver for the $5$ pairs without checked proofs (numbers 4, 5, 6, 7, 11 of Table 6); these were proof-checked in the completing run of §8, so every solver answer now has a verified proof. Step 2 still rests on one encoding of the types, which was written once and is shared by all routes; an encoding that loses labellings would pass a proof check, and the tests against this are that the three
+known labellings are found and that the counts of copies come out right. The list of distributions of the second route rests on CP-SAT for the $8$ pairs that
+were not recomputed; step 2 does not use this list. The exactness of the certificates rests on Python's rational arithmetic.
+No part of the paper has been read or rerun by another person; the hand lemmas of Sections 2, 4 and 5 have a Lean counterpart in the abstract form described in §8, and no computational result is formalised. The supplement
+contains a script that reruns the last step on any machine.
+
+## 8. Verification
+
+The paper was put through the following checks; the records are in the deposit (`records/`).
+
+*Prior-art gate.* A frozen claim sheet of 25 rows was searched on 23 December 2026: arXiv (33 entries for
+`Cameron-Liebler`), zbMATH Open (51 records), OpenAlex (21 works since 1 November 2026), Zenodo (12 relevant
+records), GitHub code search, together with the author's search of 21–22 December recorded in §9. The two
+published inputs, the pattern identities [GMo14, Lemma 4] and the modular equality [GMe14, Theorem 1.1], are
+cited, not claimed; the classification of Theorem 1.1 and the hand lemmas of Sections 4–5 were not found in those
+sources (records `GATE.md`, `SCOUT.md`). Coverage limits: paywalled issues were reached through zbMATH indexing
+only, and a private or unindexed manuscript cannot be excluded.
+
+*Supplement.* The supplement (3373 files, of which 3372 are listed in `SHA256SUMS`) was checked from a fresh
+unpack. `sha256sum -c SHA256SUMS` passes on all 3372 entries. `checks_F.py --hom2` ends in `ALL CHECKS PASSED`
+(17 checks: checksums; 268 and 285 histograms with 255 and 3692 certificates verified in exact rational arithmetic;
+1920 integer solutions and 403 distributions; the second route; the three labellings with stabilisers 336, 42 and
+14; agreement of step 2 with the stored runs; the second stage's 1 659 042 classes; and the `rupcheck.c` control).
+The full `checks_F.py` (the checks of the working report as well as of the last step) was also run on a fresh unpack of the supplement: it reports 95 checks passed, none failed, and ends with `ALL CHECKS PASSED` (log `records/proofcheck/checks_F_full.log`). The code, certificates and logs are in the supplement; what was not re-run here is listed in §7.
+
+*The proof check of step 2.* Following the instruction file that accompanies the supplement, the proof check of
+step 2 was completed for the remaining five profiles 4, 5, 6, 7 and 11 (the other eight were already proof-checked).
+The check was run on two independent machines: profile 7 on one and profiles 4, 5, 6, 11 on the other; the new
+`hom2_framesat_x25_28_21_prf_p*.jsonl` files were then combined in one folder. Step 2 there ends with exit code 0
+and the line
+
+`PROOF CHECK COMPLETE: every solver answer of step 2 is verified for 13 of 13 profiles; three labellings (stabilisers 14, 42, 336), the same as in the stored runs`
+
+and `checks_F.py --hom2` then ends with `ALL CHECKS PASSED`. All 10 685 cases of the thirteen profiles now carry a
+verified proof (the 288 cases of the earlier run among them). The optional rerun of step 2 without proofs gives
+`RERUN COMPLETE AND IN AGREEMENT: 13 of 13 profiles give the same labellings as the stored runs`. The records are
+`proofcheck_result.txt`, the `prf` files and the printed logs of steps 4 and 5.
+
+*The Lean core.* The abstract statements of Sections 2, 4 and 5 that are not computations are formalised in Lean 4
+(Lean 4.25.0, Mathlib v4.25.0), in the project `PG25`: modules `PG25/Basic.lean`, `PG25/Lemmas.lean`,
+`PG25/Geometry.lean`, `PG25/Copies.lean` and the layer-10 bridge module `PG25/Bridge.lean`, pinned at commit
+`4d4c2e2`. No projective space, field or collineation group is constructed: every lemma is stated for an abstract
+incidence structure, with the classical incidence numbers as hypotheses.
+
+- Lemma 2.1: `pencil_sum_identity` and `converse_point_sums` (`PG25/Basic.lean:166`, `PG25/Basic.lean:187`): the point-sum formula
+  and the converse from integer point weights to a class, for a finite incidence structure with unique line through
+  two points, `q+1` points on a line, `q²+q+1` lines through a point and two distinct lines meeting in at most one
+  point; a class is taken in its row-space form (rational weights on the points whose line sums are its indicator).
+- Lemma 4.1: `residue_lemma` (`PG25/Lemmas.lean:79`): the combinatorial core, α(a) + β(b) ∈ {0, 1} in `ZMod r`
+  with `r ≥ 3` forces α or β constant; the reduction of the geometric case to this statement is prose.
+- Corollary 4.2: `transversal_corollary` (`PG25/Lemmas.lean:156`): the arithmetic consequence
+  `x = (q+1)s − q(e₁+e₂)` ⇒ `(q+1)  divides  x − (e₁+e₂)`.
+- Lemma 4.3: `diag_constant` (`PG25/Lemmas.lean:136`): two {0,1}-valued functions whose difference is constant
+  modulo `r ≥ 3` have constant difference.
+- Lemma 4.5: `homology_r_point` and `homology_r_flag` (`PG25/Lemmas.lean:166`, `PG25/Lemmas.lean:173`): the divisibility steps
+  `x − |V| + q s − u = r k` and `s + t − u − v − N = r k` from the power-counting and pencil identities.
+- Lemma 5.1: `involution_two_lines` and `involution_parity` (`PG25/Lemmas.lean:189`, `PG25/Lemmas.lean:202`): the alternating-sum
+  identity `t′ = R_a + C_b − t − e₁ − e₂` and the parity `t − T = 2s`.
+- Lemma 5.3: `homology_two_s` (`PG25/Lemmas.lean:185`): the orbit-number formula `2s = a + b − u − v − N`.
+- Lemma 5.5: `quadrangle_of_five` and `quadrangle_of_four` (`PG25/Geometry.lean:28`, `PG25/Geometry.lean:164`): five points with no
+  four collinear contain a quadrangle (and the four-point form).
+- Equation (2): `conj_fiber_card`, `orbit_fiber_card` and `invariant_copy_count` (`PG25/Copies.lean:36`, `PG25/Copies.lean:113`,
+  `PG25/Copies.lean:181`): the cleared-denominator form `t |C_G(g)| = |Stab(Y)|·|{Z ∈ orbit(Y) : g·Z = Z}|` for a finite group
+  acting on a finite set.
+
+The kernel reports only standard axioms for the 33 required declarations of the gate (15 mathematical statements
+and 18 bridge statements; `PG25/Bridge.lean` restates the three local definitions and the 15 statements under
+their prose names): 28 depend on `propext`, `Classical.choice` and `Quot.sound`, 3 on `propext` and `Quot.sound`
+only, and 2 on no axioms. The gate script prints `PASS (33 declarations, standard axioms only)` and
+sweeps 120 `PG25` constants with none non-standard; the six planted defects of `tests/tamper.sh` are all rejected. The battery layers 1–9 at the pin: Gate `PASS (33 declarations, standard axioms only)`; tamper 6/6 planted defects rejected; conclusion mutations 55/55 rejected (0 survived); contradiction probe 0 contradictory (20 probed ok, 4 hypothesis-free); hypothesis ablation 42 needed, 0 unused, 0 skipped, 0 timeout; linter 0 warnings in 5 files (library) and 0 in scratch; satisfiability (layer 8) 3 of 24 certified (all hypothesis-free binders; 21 unresolved, recorded as unresolved, not as success, and no statement refuted or invalid); bridge inventory 8 notions, heuristic 1 has-bridge and 7 NO-BRIDGE (the layer-10 bridge module supplies the three named restatements and the 15 aliases). The report and records are `records/lean_battery/`. What is
+*not* formalised: anything at PG(3,7) itself; the geometric reductions behind Lemmas 4.1, 4.3, 4.5, 5.1 and 5.3;
+Lemma 2.2 (Lemma 4 of [GMo14]) and the modular equality (Theorem 1.1 of [GMe14]), used as published; Corollary
+4.2's incidence count; and the computational Theorems 3.1, 4.4, 4.6, 4.7, 5.2, 5.6, Proposition 5.4 and all
+numbers of Tables 1–6. No theorem of Theorem 1.1 is formalised in full.
+
+*Review and the later layers.* The definition bridges (layer 10) are the three lemmas and 15 aliases of `PG25/Bridge.lean`; the name and line anchors (layer 11) were checked by script (15 anchors resolve to declaration lines at the pin) and the prose-versus-code review is the independent review. The frozen revision was dispatched concurrently to four independent reviewer families with the same full remit; the reports and the disposition of every finding are in `REVIEW_TRIAGE.md` and `reviews/`. Layer 13: a blind restatement of the nine formalised mathematical items by a model that wrote neither the Lean nor the paper (`LAYER13_BLIND.md`, `layer13/`), compared by inspection with the Lean statements, no difference of content. Layers 14 and 15: `LAYER14.md` (statement-by-statement restatement audit; it recomputed the arithmetic and corrected the order of PGL(4,7) from 2⁹ to 2¹⁰ in §1) and `LAYER15_CLAIMS.md` (claim-by-claim table from the signed gate).
+
+## 9. Prior art: literature searched
+
+On 21 and 22 December 2026 the following were searched for a classification of the Cameron–Liebler line classes of $\mathrm{PG}(3,7)$ with parameter $25$,
+with or without a prescribed group, and for further examples with $q=7$: arXiv, OpenAlex (the $40$ records since 2018 with the name in title or abstract, and the $19$ papers
+citing [CP17]), GitHub, Mathlib, and Zenodo.
+*Found*: the three classes, in [BD99], [GMP18] and [CP17]; the statement in the survey [Ih24] that derivation gives $1$, $3$, $5$ additional examples for
+$q=7,9,11$; the author's own notes [Ba26a; Ba26b; Ba26e; Ba26g]. *Not found*: any list of the classes with $x=25$ of $\mathrm{PG}(3,7)$ under a symmetry assumption, any statement
+on the number of such classes, a bound on the stabiliser of a further class, or the stabiliser order $784$ of the class of [CP17].
+The last pass, for Theorem 1.1 as it is stated here, was made on 22 December 2026: arXiv (two searches; the papers returned are constructions and general theory, none
+on $q=7$), OpenAlex (the $11$ records since 15 November with the name in title or abstract, all of them the author's Zenodo records), GitHub (web search only; the repositories
+found are the author's), Mathlib (commit `e533319` of 22 December, no file with the name), and Zenodo ($11$ records for the name, all of them the author's).
+*Relation to earlier work.* The pattern of a line and its identities are from [GMo14] and were used in [GMa18] for all lines at once; no use of them on the fixed
+lines of a collineation was found. The modular equality is from [GMe14]. For $x=18,21,24$ the statements proved here on the way are contained in [Ba26a; Ba26b]. The
+statements on elations, on the orders $7$ and $19$ and on the involutions without fixed points are proved by hand in [Ba26e; Ba26g]; for affine classes a statement like
+Corollary 4.2 is in [Ba26f], of which only the abstract was read.
+*Not checked*: talks and unpublished computer classifications; the full texts of [Ba26e; Ba26f; Ba26g] for a statement like Lemma 4.1 or Lemma 4.5; of the
+papers citing [CP17] only the titles were read, apart from the survey; [CP17] and [GMP18] were read in their arXiv versions. A search of this kind can only
+report what it did not find.
+
+**Supplement.** The supplement contains the programs (Python and C), the lattices with their certificates, the results of all
+searches as text files, the labellings, the certificates of step 1, and a script `checks_F.py` that tests
+the stored results against each other and against the numbers stated in this paper. The file `README.md`
+lists the files and says how to rerun each part.
+
+## 10. Acknowledgements and use of AI
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts, to run the prior-art searches, the numerical checks and the verification battery, and to draft this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper, checked each numbered statement against its informal counterpart by hand, and takes responsibility for all content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean formalisation, the paper says so in its verification section.
+
+## References
+
+* J. Bald, Cameron–Liebler line classes in $\mathrm{PG}(3,7)$ at $x=18,21,24$, Zenodo, 2026, doi:10.5281/zenodo.24810797. [Ba26a]
+* J. Bald, Cameron–Liebler line classes in $\mathrm{PG}(3,7)$: there is no class with parameter $18$, Zenodo, 2026, doi:10.5281/zenodo.25297490. [Ba26b]
+* J. Bald, Collineations of Cameron–Liebler line classes of $\mathrm{PG}(3,q)$, with a Lean 4 arithmetic core, Zenodo, 2026, doi:10.5281/zenodo.25496741. [Ba26e]
+* J. Bald, Defect identities and collineations of order $p$ of Cameron–Liebler line classes of $\mathrm{PG}(3,p^h)$, with a Lean 4 arithmetic core, Zenodo, 2026, doi:10.5281/zenodo.25502936. [Ba26g]
+* J. Bald, Collineations of affine Cameron–Liebler line classes, with a Lean 4 arithmetic core, Zenodo, 2026, doi:10.5281/zenodo.25464396. [Ba26f]
+* J. Bald, Cameron–Liebler line classes as lattice points, draft, December 2026. [partD]
+* A. Biere, K. Fazekas, M. Fleury, M. Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020, in: Proc. SAT Competition 2020, Univ. of Helsinki, 2020, 51–53; version 1.5.3, used through PySAT [pysat]. [cadical]
+* A. A. Bruen, K. Drudge, The construction of Cameron–Liebler line classes in $\mathrm{PG}(3,q)$, Finite Fields Appl. 5 (1999) 35–45. [BD99]
+* P. J. Cameron, R. A. Liebler, Tactical decompositions and orbits of projective groups, Linear Algebra Appl. 46 (1982) 91–102. [CL82]
+* A. Cossidente, F. Pavese, New Cameron–Liebler line classes with parameter $\frac{q^2+1}{2}$, J. Algebraic Combin. 49 (2019) 193–208; arXiv:1707.01878. [CP17]
+* U. Fincke, M. Pohst, Improved methods for calculating vectors of short length in a lattice, including a complexity analysis, Math. Comp. 44 (1985) 463–471. [FP85]
+* The FLINT team, FLINT: Fast Library for Number Theory, https://flintlib.org; used through python-flint. [flint]
+* The FPLLL development team, fplll, a lattice reduction library, https://github.com/fplll/fplll; used through fpylll. [fplll]
+* A. L. Gavrilyuk, I. Matkin, Cameron–Liebler line classes in $\mathrm{PG}(3,5)$, J. Combin. Des. 26 (2018) 563–580; arXiv:1803.10442. [GMa18]
+* A. L. Gavrilyuk, K. Metsch, A modular equality for Cameron–Liebler line classes, J. Combin. Theory Ser. A 127 (2014) 224–242. [GMe14]
+* A. L. Gavrilyuk, I. Yu. Mogilnykh, Cameron–Liebler line classes in $\mathrm{PG}(n,4)$, Des. Codes Cryptogr. 73 (2014) 969–982; arXiv:1205.2351. [GMo14]
+* A. L. Gavrilyuk, I. Matkin, T. Penttila, Derivation of Cameron–Liebler line classes, Des. Codes Cryptogr. 86 (2018) 231–236; arXiv:1609.03774. [GMP18]
+* A. Ignatiev, A. Morgado, J. Marques-Silva, PySAT: a Python toolkit for prototyping with SAT oracles, in: SAT 2018, Lecture Notes in Comput. Sci. 10929, Springer, 2018, 428–437. [pysat]
+* F. Ihringer, A survey of Cameron–Liebler sets and low degree Boolean functions in Grassmann graphs, arXiv:2411.16288. [Ih24]
+* D. E. Knuth, Estimating the efficiency of backtrack programs, Math. Comp. 29 (1975) 121–136. [Kn75]
+* B. D. McKay, A. Piperno, Practical graph isomorphism, II, J. Symbolic Comput. 60 (2014) 94–112; used through pynauty. [nauty]
+* T. Penttila, Cameron–Liebler line classes in $\mathrm{PG}(3,q)$, Geom. Dedicata 37 (1991) 245–252. [Pe91]
+* L. Perron, F. Didier, CP-SAT, Google OR-Tools, https://developers.google.com/optimization/cp/cp_solver. [ortools]
+* A. Wassermann, Solving the market split problem with lattice enumeration, arXiv:2508.08702, 2025. [Wa25]
+
+STATEMENT SHEET (paper <-> Lean correspondence):
+
+# STATEMENT SHEET — PaperPG37X25 (paper ↔ Lean correspondence, pin `4d4c2e2`)
+
+Pinned tree: `lean/` (commit `4d4c2e2aa3ee37b199ba4e00b917a70246d44ec2`, at which the battery ran; project `PG25`,
+files `PG25/Basic.lean` 213 lines, `PG25/Lemmas.lean` 208, `PG25/Geometry.lean` 170, `PG25/Copies.lean` 218,
+`PG25/Bridge.lean` 45, root `PG25.lean`, `Check.lean`). Every Lean declaration named below exists at the pinned
+commit; line anchors are in `PAPER.md` §8. All statements are for an abstract finite incidence structure
+(`Setup`, `PG25/Basic.lean:28`): types `P` of points and `L` of lines, a Boolean incidence `inc`, `q ≥ 2`, every
+line has `q+1` points, every point lies on `q²+q+1` lines, two distinct points lie on a unique line, and two
+distinct lines share at most one point. No projective space, field or collineation group is constructed.
+
+## Formalised (Lean)
+
+| paper item | Lean declaration | statement |
+|---|---|---|
+| Lemma 2.1 (first sentence) | `pencil_sum_identity` (`PG25/Basic.lean:166`) | for a class `X` in row-space form (`IsCL`, `PG25/Basic.lean:58`) with parameter `x` and every line `m`: `∑_{P∈m} n_P = (q+1)x + q(q+1)[m∈X]`, where `nCount X P = #(X ∩ lines P)` |
+| Lemma 2.1 (second sentence) | `converse_point_sums` (`PG25/Basic.lean:187`) | if `w : P → ℤ` has every line sum `(q+1)x` or `(q+1)x + q(q+1)`, then the lines of the larger sum form a class: there are `X` and `u : P → ℚ` with line sums the indicator of `X` |
+| Lemma 4.1 (combinatorial core) | `residue_lemma` (`PG25/Lemmas.lean:79`) | for finite nonempty `A, B`, `r ≥ 3`, `α : A → ZMod r`, `β : B → ZMod r` with `α a + β b ∈ {0,1}` for all `a, b`: `α` or `β` is constant |
+| Corollary 4.2 (arithmetic) | `transversal_corollary` (`PG25/Lemmas.lean:156`) | `x = (q+1)s − q(e₁+e₂)` implies `(q+1) ∣ x − (e₁+e₂)` and `x = (q+1)(s−e₁−e₂) + (e₁+e₂)` |
+| Lemma 4.3 | `diag_constant` (`PG25/Lemmas.lean:136`) | `a, b : A → ℤ` {0,1}-valued with `a P − b P ≡ a Q − b Q (mod r)`, `r ≥ 3`, have `a P − b P = a Q − b Q` |
+| Lemma 4.5 (c), (b) | `homology_r_point` (`PG25/Lemmas.lean:166`) | `x − V + (q+1)s = s + u + r k` ⇒ `x − V + q s − u = r k` |
+| Lemma 4.5 (a) | `homology_r_flag` (`PG25/Lemmas.lean:173`) | with `x = U + V − (q+1)N` and the pencil identity `2x − U − V + (q+1)(s+t) = x + (q+1)(u+v+rk)`: `s + t − u − v − N = r k` |
+| Lemma 5.3 (b) | `homology_two_s` (`PG25/Lemmas.lean:185`) | `a + b − u − v − N = 2 s` ⇒ `2 s = a + b − u − v − N` |
+| Lemma 5.1 (c) | `involution_two_lines` (`PG25/Lemmas.lean:189`) | the alternating sum of the four pencil identities: `t′ = R_a + C_b − t − e₁ − e₂` |
+| Lemma 5.1 (b) | `involution_parity` (`PG25/Lemmas.lean:202`) | `t = T + 2 s` ⇒ `t − T = 2s` and `(t−T) % 2 = 0` |
+| Lemma 5.5 (first clause) | `quadrangle_of_five` (`PG25/Geometry.lean:28`) | `A : Finset P`, `5 ≤ #A`, every line meets `A` in at most 3 points: there is `B ⊆ A`, `#B = 4`, every line meets `B` in at most 2 points (`IsQuad`, `PG25/Geometry.lean:25`) |
+| Lemma 5.5 (second clause) | `quadrangle_of_four` (`PG25/Geometry.lean:164`) | `A : Finset P`, `4 ≤ #A`, every line meets `A` in at most 2 points: `∃ B ⊆ A`, `IsQuad S B` |
+| Equation (2) (step 1) | `conj_fiber_card` (`PG25/Copies.lean:36`) | for a finite group `G` acting on a finite set `X`, `H ≤ G`, `g : G`: `|{x : G : x⁻¹ g x ∈ H}| = |{h ∈ H : h conjugate to g}| · |C_G(g)|` |
+| Equation (2) (step 2) | `orbit_fiber_card` (`PG25/Copies.lean:113`) | `|{x : G : x⁻¹ g x ∈ Stab(Y)}| = |{Z ∈ orbit(Y) : g·Z = Z}| · |Stab(Y)|` |
+| Equation (2) | `invariant_copy_count` (`PG25/Copies.lean:181`) | cleared-denominator form: `t |C_G(g)| = |Stab(Y)| · |{Z ∈ orbit(Y) : g·Z = Z}|` |
+| layer 10 bridges | `bridge_isCL_iff` (`PG25/Bridge.lean:21`), `bridge_nCount` (`:25`), `bridge_lsumQ` (`:28`), and 15 `bridge_*` aliases of the statements above | restatements of the local definitions and the 15 statements under their prose names |
+
+## Not formalised
+
+Anything at PG(3,7) itself (no points, lines, planes, field in Lean); the geometric reductions behind Lemmas
+4.1, 4.3, 4.5, 5.1 and 5.3 (the lemmas are formalised as their arithmetic/shape cores); the incidence count in
+Corollary 4.2; Lemma 2.2 (Lemma 4 of [GMo14]) and the modular equality (Theorem 1.1 of [GMe14]), used as
+published; the computational Theorems 3.1, 4.4, 4.6, 4.7, 5.2, 5.6 and Proposition 5.4; all numbers of Tables
+1–6; the full statement of Theorem 1.1.
+
+## Status labels used in the paper
+
+Lean (abstract form); checked computation; cited; prose.
+
+
+PRIOR-ART GATE (signed claim sheet and verdicts):
+
+---
+paper: PaperPG37X25
+gate_version: 1
+claims_frozen_at: 2026-12-23T00:16:00Z
+prior_art_started_at: 2026-12-23T00:16:30Z
+prior_art_finished_at: 2026-12-23T00:25:00Z
+formalization_started_at: null
+decision: REFRAME
+---
+
+# GATE — Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser
+
+**Timing disclosure.** Pre-formalisation gate. The draft (`work/grouping/incoming/pg37x25/paper.pdf`,
+Draft of 22 December 2026, 21 pp; text `paper.txt`) and its supplement
+(`cameron-liebler-PG37-x25-stabiliser-supplement.zip`, 3373 files) predate this gate; no `.lean` file
+for this paper existed in `AFM/PaperPG37X25/` before `prior_art_finished_at`. The claim sheet was
+transcribed from the paper's numbered statements (Sections 1–8, Tables 1–6) before the verdicts were
+written. `formalization_started_at` is `null` until the first `.lean` file is created.
+
+**Scope.** Rows are per numbered statement, computation record and framing claim. The headline
+Theorem 1.1 and Theorems 3.1, 4.4, 4.6, 4.7, 5.2, 5.6, Proposition 5.4 are computer-assisted
+statements about PG(3,7) and are **not** Lean targets. The two cited identities (Lemma 2.2 = [16,
+Lemma 4], the modular equality [15, Thm 1.1]) are `EXISTS-FULL` and enter as explicit citations.
+The Lean targets are the paper's own general hand lemmas on an abstract PG(3,q)-like incidence
+structure: Lemma 2.1, Lemma 4.1, Corollary 4.2, Lemma 4.3, Lemma 4.5, Lemma 5.1, Lemma 5.3,
+Lemma 5.5, eq. (2) (the invariant-copy count), and the elementary arithmetic.
+
+## Claim sheet (frozen at `claims_frozen_at`)
+
+| id | claim (with hypotheses) | lean name (planned) | relies on |
+|----|--------------------------|---------------------|-----------|
+| C1 | **Theorem 1.1.** Let X be a CL line class of PG(3,7) with x = 25 and non-trivial stabiliser in PGL(4,7). Then X is equivalent under PGL(4,7) to one of BD, D, CP, BD*, D*, CP*. | — (machine content: twelve prime-order types) | C2, C3, C5, C9, C11, C12, C15, C17, C19, C21 |
+| C2 | **Lemma 2.1.** For a class X with parameter x and every line l: Σ_{P∈l} n_P = (q+1)x + q(q+1)[l∈X]. Conversely, if w : points → ℤ has every line sum (q+1)x or (q+1)x + q(q+1), the lines of the larger sum form a CL line class. | `pencil_sum_identity`, `converse_point_sums` (planned) | [16], [22], [9] |
+| C3 | **Lemma 2.2** ([16, Lemma 4]). For a class and line l with χ = [l∈X], Q a point of l, σ a plane on l, t(Q,σ) the number of lines of X other than l in the pencil of (Q,σ): (1) 0 ≤ t ≤ q; (2) Σ t = (q+1)x + (q²−1)χ; (3) t(Q,σ) = r_Q + c_σ; (4) Σ t(Q,σ)² = (x−χ)² + q(x−χ) + χ q²(q+1)/2. | — (`EXISTS-FULL`; cited as [16]) | published |
+| C4 | **Modular equality** ([15, Thm 1.1]). For n = n_P or n = m_π: C(x,2) + n(n−x) ≡ 0 (mod q+1). | — (`EXISTS-FULL`; cited as [15]) | published |
+| C5 | **Theorem 3.1** (orders 5, 7, 19). (i) order 19 fixes no class; (ii) order 7 of Jordan type (3,1) fixes 2940 classes (294 each of BD, BD*, D, D*, 882 each of CP, CP*); types (4), (2,2), (2,1,1) fix none; (iii) order 5 fixes 32 (16 BD, 16 BD*). Table 3: s, k, rank, d_H, nodes. | — (machine content: lattice enumerations) | C21, certificate records |
+| C6 | **Lemma 4.1.** r ≥ 3 divides q−1, g of order r fixes two skew lines L1, L2 pointwise, X a g-invariant CL line class: the transversals of L1 and L2 in X form a union of full pencils on one side. | `transversal_pencils` (planned) | pencil identity (3) |
+| C7 | **Corollary 4.2.** With S the set of centres: (q+1)|S| = x + q([L1∈X] + [L2∈X]); hence x ≡ 0, 1 or 2 (mod q+1). | `transversal_count` (planned) | [16, Lemma 1], C6 |
+| C8 | **Lemma 4.3.** r ≥ 3 divides q−1, g conjugate to diag(1,1,ω,ω′) with ω ≠ ω′ of order r; g fixes a line L pointwise and two points E, E′; for a g-invariant class and P ∈ L, a_P = [PE∈X], b_P = [PE′∈X]: a_P − b_P is constant. | `diag_lemma` (planned) | pencil identity (3) |
+| C9 | **Theorem 4.4.** No CL class of PG(3,7) with x ∈ {18,21,24,25} is fixed by an element of order 3 fixing two skew lines pointwise (72 patterns, 8/2 enumerated, nodes). | — (machine content) | C6, C7, lattice/casesplit records |
+| C10 | **Lemma 4.5.** h a homology of order r ≥ 3 (centre C, axis A). N = (|U|+|V|−x)/(q+1) ∈ ℤ; for every flag (P,m) of A: (a) s_P − [P∈U] + t_m − [m∈V] − N is a multiple of r in [0, q−1]; (b) x − |U| + q t_m − [m∈V] is a multiple of r in [0, q²]; (c) x − |V| + q s_P − [P∈U] is a multiple of r in [0, q²]. | `homology_r_divisibility` (planned) | pencil identity |
+| C11 | **Theorem 4.6.** No CL class of PG(3,7) with x ∈ {18,21,24,25} is fixed by a homology of order 3 (Table 4: pairs, orbits, nodes, classes). | — (machine content) | C10, enumeration records |
+| C12 | **Theorem 4.7.** X fixed by an order-3 element with ten fixed points: x = 25 ⇒ X equivalent to BD, BD*, D, D*; x ∈ {18,21,24} ⇒ none. Relations (4) and Table 5. | — (machine content) | C4, C18, enumeration records |
+| C13 | **Corollary 4.8.** An x = 25 class fixed by an order-3 element is equivalent to BD, BD*, D, D*; the element has ten fixed points; 1512 classes, 252 BD, 252 BD*, 504 D, 504 D*. | — (assembly) | C9, C11, C12 |
+| C14 | **Lemma 5.1.** j an involution fixing two skew lines L1, L2 pointwise; X a j-invariant class with x parameter; e_i, T_ab, t_ab, t′_ab, r_a, c_b: (a) t_ab = r_a + c_b (min r_a = 0); (b) T_ab ≡ t_ab mod 2 and s_ab = (t_ab − T_ab)/2; (c) t′_ab = R_a + C_b − t_ab − e1 − e2, t′_ab ≡ T_ab mod 2; (d) the four formulas for n_{P_a}, m_{α_b}, n_{Q_b}, m_{β_a}. | `involution_two_lines` (planned) | C3, pencil identity |
+| C15 | **Theorem 5.2.** For j as in C14: (i) exactly 254 016 classes with x = 25 are fixed by j (14 112 BD, 28 224 D, 84 672 CP and duals); (ii) none with x = 18, 21, 24. | — (machine content: exact search) | C3, C14, C2 |
+| C16 | **Lemma 5.3.** Homology of order 2 with centre C and axis A: N = (|U|+|V|−x)/8; (a) the formulas for n_C, m_A, n_P, m_{⟨C,m⟩}; (b) s_{P,m} = (a_P + b_m − [P∈U] − [m∈V] − N)/2 ∈ {0,1,2,3}; (c) N ∈ ℤ, N ≡ |U|+|V| mod 2, P∈U ⇔ a_P ≠ |U| mod 2, m∈V ⇔ b_m ≠ |V| mod 2; (d) the pattern of the line CP. | `homology_two` (planned) | pencil identity, C3 |
+| C17 | **Proposition 5.4.** If an x = 25 class is fixed by a homology of order 2 then (n_C, m_A) ∈ {(28,21), (21,28), (36,29), (29,36)}; F2 excluded by exact Farkas certificates, F3 by complete search (one labelling each, no class). | — (machine content) | C16, certificates |
+| C18 | **Lemma 5.5.** A set of ≥5 points of a projective plane with no four collinear contains four points no three of which are collinear; so does a set of ≥4 points with no three collinear. | `quadrangle_of_five` (planned) | elementary finite geometry |
+| C19 | **Theorem 5.6.** For a homology h of order 2: exactly 6 636 168 classes with x = 25 are fixed by h (100 548 BD, 804 384 D, 2 413 152 CP and duals); steps 1–2, second route (403 distributions), stage 2 (1 659 042 for (28,21)). | — (machine content; proof-check of profiles 4,5,6,7,11) | C13, C16, C17, C2 |
+| C20 | **Eq. (2).** For g ∈ G and a class Y: the number of classes equivalent to Y fixed by g is t|C_G(g)|/|Stab(Y)|, t = #{elements of Stab(Y) conjugate to g}. | `invariant_copy_count` (planned) | orbit–stabiliser |
+| C21 | **§2 / Table 2.** PGL(4,7) has order 2⁹3⁴5²7⁶19; twelve conjugacy classes of elements of prime order (fixed points, fixed lines as in Table 2); stabiliser orders 117600, 2352, 784; numbers of invariant copies (Table 2) match eq. (2). | — (exact computations `conjclasses.py`, `copycount.py`) | [8], [17], [10] |
+| C22 | **§7 verification record.** Exact checking of every class; copy numbers; SNF and interval certificates; trivial controls; identities tested; redundant tests; order-2 checks; what is not checked. | — (audited in layers 10–15) | supplement |
+| C23 | **§8 literature and priority.** Not found: a classification under a symmetry assumption, a count, a stabiliser bound, the order 784; relations to [3,4,5,15,16]. | — (prior-art framing; audit row) | `SCOUT.md` |
+| C24 | **Supplement / proof check.** `checks_F.py --hom2` ALL CHECKS PASSED; profiles 4, 5, 6, 7, 11 of step 2 proof-checked (13/13). | — (reproduced here on two independent machines) | supplement + docx |
+| C25 | **Table 1.** The six classes: |Stab| 117600, 2352, 784 (twice each); n_P, m_π value-numbers; sets 39 414 816, 1 970 740 800, 5 912 222 400; duality/complement pairs. | — (computed records) | [8], [17], [10], `checks_F.py` |
+
+## Verdicts
+
+| id | verdict | locator | consequence |
+|----|---------|---------|-------------|
+| C1 | `NONE-FOUND` | arXiv 33 entries (00:16Z 2026-12-23, no PG(3,7) x = 25 classification); zbMATH 51 records; OpenAlex 21 works since 2026-11-01; Zenodo 12 relevant records (all the author's); GitHub Lean code 0; paper §8 (21–22 Dec 2026). **Gap:** paywalled issues via indexing; private manuscripts | headline claim, subject to §8's limits; no unqualified first-ness wording beyond the search record |
+| C2 | `EXISTS-PARTIAL` | the line-count identity is classical [16]; the converse is the row-space characterisation [9, 22]; same counting system in the series' PG37X18/PG37D; no earlier formalisation located | formalise as an abstract lemma; cite, claim no priority |
+| C3 | `EXISTS-FULL` | **Gavrilyuk–Mogilnykh, Des. Codes Cryptogr. 73 (2014), Lemma 4** — the four identities, cited as [16] | cited as published; tested, not proved again; no first-ness |
+| C4 | `EXISTS-FULL` | **Gavrilyuk–Metsch, JCTA 127 (2014), Theorem 1.1** — the modular equality, cited as [15] | cited as published; tested, not proved again |
+| C5 | `NONE-FOUND` | no published list; parts by hand in the author's [3, 4] as §3 states | reproduce the enumerations; no claim over [3, 4] |
+| C6 | `NONE-FOUND` | no source read; [5] has an affine analogue of C7 only | formalise on the abstract structure; the paper's own lemma |
+| C7 | `EXISTS-PARTIAL` | affine analogue in [5] (abstract read); projective statement not located | cite [5] and [16, Lemma 1]; formalise; no first-ness |
+| C8 | `NONE-FOUND` | no source read | formalise; the paper's own |
+| C9 | `NONE-FOUND` | computation | reproduce; no claim |
+| C10 | `NONE-FOUND` | related identities in [3, 4] not this lemma | formalise; the paper's own |
+| C11 | `NONE-FOUND` | computation | reproduce |
+| C12 | `NONE-FOUND` | computation; inputs [15], [16] | reproduce |
+| C13 | `NONE-FOUND` | assembly of C9, C11, C12 | no separate claim |
+| C14 | `NONE-FOUND` | no source read | formalise; the paper's own |
+| C15 | `NONE-FOUND` | computation | reproduce |
+| C16 | `NONE-FOUND` | no source read | formalise; the paper's own |
+| C17 | `NONE-FOUND` | computation | reproduce the certificates |
+| C18 | `EXISTS-PARTIAL` | elementary finite geometry (folklore); no source located | formalise; claim no priority |
+| C19 | `NONE-FOUND` | computation; proof check of 5 open profiles done in this task | reproduce on two independent machines |
+| C20 | `EXISTS-PARTIAL` | elementary orbit–stabiliser counting (folklore) | formalise the abstract count; cite no one |
+| C21 | `EXISTS-PARTIAL` | semisimple/unipotent classification folklore; tables computed | computed records; cite [8, 17, 10] for the classes |
+| C22 | `NONE-FOUND` | own verification record | audit in layers 10–15 |
+| C23 | `EXISTS-PARTIAL` | own search 2026-12-23 agrees with §8; cited notes [3,4,5] not read in full | keep §8's coverage limits; no first-ness sentence beyond the search |
+| C24 | `NONE-FOUND` | own computation | reproduce; report both machines' records |
+| C25 | `EXISTS-PARTIAL` | BD [8], D [17], CP [10, Thm 3.9]; numbers computed here | cite the constructions; report the computed numbers |
+
+No headline row is `EXISTS-FULL`. The two `EXISTS-FULL` rows are published identities (C3, C4)
+that the paper cites as [16], [15] and only tests; `EXISTS-PARTIAL` rows carry a named gap.
+
+## Decision: `REFRAME`
+
+C3 and C4 are `EXISTS-FULL` published results and are restated as explicit citations (instance
+claims: Lemma 2.2 = [16, Lemma 4], modular equality = [15, Theorem 1.1]) — no first-ness language.
+Every other row is `NONE-FOUND` or `EXISTS-PARTIAL` with a named gap. Formalisation of the abstract
+hand lemmas (C2, C6, C7, C8, C10, C14, C16, C18, C20) may start; C1, C5, C9, C11–C13, C15, C17,
+C19, C21, C24, C25 are machine content and are not Lean targets.
+
+## Gaps of this search
+
+- Paywalled 2025–2026 journal issues via zbMATH indexing only.
+- Private or unindexed manuscripts cannot be excluded.
+- The author's notes [3,4,5] were not re-read in full here (the paper's §8 says the same of its own
+  search).
+- Mathlib was not re-queried at the pin here; the author's §8 reports no file with the name at
+  commit e533319 (22 December 2026) and the series' CL7 scout found none.
+- Timebox: the search ran 00:16–00:25Z (within the 90-minute timebox); sources listed in SCOUT.md §0.
+
+
+SCOUT (search log):
+
+# SCOUT — prior-art search for PaperPG37X25
+
+Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser
+(Josh Balde, draft of 22 December 2026, `cameron-liebler-PG37-x25-nontrivial-stabiliser.pdf`;
+supplement `cameron-liebler-PG37-x25-stabiliser-supplement.zip`, 3373 files, SHA256SUMS verified;
+task #54, `AFM/PaperPG37X25/`).
+
+**Date:** 2026-12-23, 00:15–00:25Z. **Tools:** arXiv API (`export.arxiv.org`, all-fields
+`Cameron-Liebler`, newest 100 → 33 entries, 2012–2026), zbMATH Open API (`api.zbmath.org`,
+`Cameron-Liebler`, 51 records, fresh), OpenAlex API (`api.openalex.org`, `Cameron-Liebler` from
+2026-11-01 → 21 works; `Cameron-Liebler line classes PG(3,7) parameter 25` → 7 works), Zenodo API
+(`zenodo.org/api/records`, `Cameron-Liebler`, newest 25 → 12 relevant records, all the author's),
+GitHub (`gh api search/code` `"Cameron-Liebler" language:Lean` → 0; repository search → 1),
+the author's own survey of the literature (§8 of the paper: arXiv, OpenAlex, GitHub, Mathlib,
+Zenodo on 21–22 December 2026), and the series' earlier scouts
+(`AFM/PaperPG37X18/SCOUT.md`, `AFM/PaperCL7/SCOUT.md`, `AFM/PaperD_lattice/SCOUT.md`) which
+already cover the same objects and the same classical references.
+
+**Timing.** Pre-formalisation gate. No `.lean` file for this paper exists in the workspace before
+the gate (`AFM/PaperPG37X25/lean/` is created after `prior_art_finished_at`). The draft and
+supplement predate the gate; the claim sheet was transcribed from the paper's numbered items and
+frozen before the verdicts were written.
+
+## 0. Dated log
+
+| # | what | command / URL | result |
+|---|------|---------------|--------|
+| 1 | arXiv API, all fields, `Cameron-Liebler`, newest 100 | `https://export.arxiv.org/api/query?search_query=all:%22Cameron-Liebler%22&max_results=100&sortBy=submittedDate&sortOrder=descending` | 33 entries, 2012-06 → 2026-08. Titles/abstracts grep for `PG(3,7)` / `stabil` / `parameter 25` / `x = 25`: one spurious hit (`Contextuality in the n-qubit Pauli group`), no paper on the x = 25 classification or on stabilisers at q = 7. Newest CL items: 2503.08260 (CL sets of generators, Q⁺(5,q)), 2411.16288 (survey). |
+| 2 | zbMATH Open API, `Cameron-Liebler`, 51 records (fresh 2026-12-23) | `https://api.zbmath.org/v1/document/_search?search_string=Cameron-Liebler&results_per_page=100` | 51 records, titles read. 2024–2026: non-existence for k-sets (2025), Hb survey (2024), Klein quadric (2026), degree-2 Grassmann functions (2023), contextuality (2026), regular ovoids (2025). None on a classification of PG(3,7) line classes with x = 25, or on their stabilisers. |
+| 3 | OpenAlex, records since 2026-11-01 and query "PG(3,7) parameter 25" | `api.openalex.org/works?filter=from_publication_date:2026-11-01&search=Cameron-Liebler` (21), `…?search=Cameron-Liebler%20line%20classes%20PG(3%2C7)%20parameter%2025` (7) | all CL records are the author's Zenodo notes (24810796, 25297489, 25311243, 25464395, 25496740, 25502935, 24992507, 24793066, 25171313, 25171193, 24786627, 24850931), the survey and one arXiv preprint; no earlier classification with x = 25 at q = 7. |
+| 4 | Zenodo API, `Cameron-Liebler`, newest 50 | `https://zenodo.org/api/records?q=%22Cameron-Liebler%22&size=50&sort=newest` | 12 relevant records, all by the author (including the series' own generators: 25546305 lattice points; 25534366 affine AG(3,9) x = 36; 25502936 / 25496741 collineations; 25464396 affine collineations; 25311305 PG(n,11); 25297490 PG(3,7) x = 18; 25093408 PG(n,7)/PG(n,8); 25171314 affine two-intersection sets; 24793066 (q²−1)/2; 24850931 / 24786627 two-intersection sets). No third-party work on q = 7, x = 25. |
+| 5 | GitHub code search, Lean and all languages | `gh api search/code?q="Cameron-Liebler" language:Lean` → 0; repo search `Cameron-Liebler stabiliser PG(3,7)` → 1 (the author's own) | no Lean/Isabelle/Coq development of Cameron–Liebler classes located (same finding as `AFM/PaperCL7/SCOUT.md` row 8). |
+| 6 | Paper §8 literature statement (the author's search 21–22 December 2026) | read in the PDF | arXiv (2 searches on 22 Dec), OpenAlex (11 records since 15 Nov), GitHub, Mathlib (commit `e533319`, no file), Zenodo (11 records, all the author's): no list of the x = 25 classes under a symmetry assumption, no statement on their number, no bound on the stabiliser of a further class, no stabiliser order 784 for the Cossidente–Pavese class. |
+| 7 | Classical references cited by the paper | abstracts/full texts per the series' earlier gates and [GM14], [GM16] as recorded in `AFM/PaperPG37X18/SCOUT.md` | [16] Gavrilyuk–Mogilnykh, Des. Codes Cryptogr. 73 (2014) 969–982: Lemma 4 (the pattern identities); [15] Gavrilyuk–Metsch, JCTA 127 (2014) 224–242, Thm 1.1 (modular equality); [14] Gavrilyuk–Matkin, JCD 26 (2018): PG(3,5) and the q = 7 frontier; [8] Bruen–Drudge; [17] Gavrilyuk–Matkin–Penttila (derivation); [10] Cossidente–Pavese (arXiv:1707.01878, x = (q²+1)/2, q = 7 CF class); [19] Ihringer survey. |
+| 8 | The series' own prior gates | `AFM/PaperPG37X18/GATE.md`, `SCOUT.md`; `AFM/PaperD_lattice/GATE.md`; `AFM/PaperCL7/SCOUT.md` | PG37X18 excludes x = 18 at q = 7; CL7 proves trivial stabiliser for x ∈ {18,21,24}; PaperD treats the lattice-point formulation (the method [6] of §3). None states the x = 25 non-trivial-stabiliser classification. |
+
+## 1. Verdict rows (frozen claim sheet numbering, `GATE.md`)
+
+| id | claim | verdict | locator / gap |
+|----|-------|---------|----------------|
+| C1 | **Theorem 1.1.** A CL line class of PG(3,7) with x = 25 whose stabiliser in PGL(4,7) is not trivial is equivalent to BD, D, CP, BD*, D*, CP*. | `NONE-FOUND` | arXiv 33 entries, zbMATH 51, OpenAlex 21, Zenodo 12 relevant — none; paper §8 (21–22 Dec 2026); no paper in the series states it. Gap: paywalled 2025–26 issues through indexing; private manuscripts cannot be excluded. |
+| C2 | **Lemma 2.1.** For a class X with parameter x: Σ_{P∈l} n_P = (q+1)x + q(q+1)[l∈X] for every line l; conversely, if w : points → Z has line sums (q+1)x or (q+1)x + q(q+1), the lines of the larger sum form a CL class. | `EXISTS-PARTIAL` | the first sentence is the classical line-count identity [16] (and the series' PG37X18/PG37D counting system); the converse is the standard row-space characterisation ([9, 22]) — elementary, no priority claimed |
+| C3 | **Lemma 2.2** (= [16, Lemma 4]). Pattern of a line: (1) 0 ≤ t(Q,σ) ≤ q, (2) Σ t = (q+1)x + (q²−1)χ, (3) t(Q,σ) = r_Q + c_σ, (4) Σ t(Q,σ)² = (x−χ)² + q(x−χ) + χ q²(q+1)/2. | `EXISTS-FULL` | Gavrilyuk–Mogilnykh, Des. Codes Cryptogr. 73 (2014), Lemma 4 — published, cited as [16]; tested on the six classes and three trivial ones (`pattern_identity.py`) |
+| C4 | **Modular equality** ([15, Thm 1.1]): C(x,2) + n(n−x) ≡ 0 (mod q+1), for n = n_P or m_π. | `EXISTS-FULL` | Gavrilyuk–Metsch, JCTA 127 (2014), Theorem 1.1 — published, cited as [15]; test in `pattern_identity.py` |
+| C5 | **Theorem 3.1** (order 19, 7, 5: lattice enumerations; Table 3 numbers; rank, d_H, nodes). | `NONE-FOUND` | no published enumeration with these numbers; parts by hand in the author's [3, 4] (elations, order 7 types (4),(2,2), order 19) as §3 says; must be reproduced here |
+| C6 | **Lemma 4.1.** r ≥ 3 | q−1, g of order r fixing two skew lines pointwise, X g-invariant class ⇒ the transversals in X form a union of full pencils on one side. | `NONE-FOUND` | no source read states it; §8 says for affine classes a statement like Cor. 4.2 is in [5] (abstract only read) |
+| C7 | **Corollary 4.2.** (q+1)|S| = x + q([L1∈X] + [L2∈X]); x ≡ 0, 1 or 2 (mod q+1). | `EXISTS-PARTIAL` | affine analogue in [5] (abstract); projective statement and the count not located in a source read |
+| C8 | **Lemma 4.3.** r ≥ 3, g conjugate to diag(1,1,ω,ω′): a_P − b_P is constant. | `NONE-FOUND` | no source read states it |
+| C9 | **Theorem 4.4** (order 3 fixing two skew lines: no class for x ∈ {18,21,24,25}; 72 patterns, nodes). | `NONE-FOUND` | no source; computation |
+| C10 | **Lemma 4.5.** Homology of order r ≥ 3: N = (|U|+|V|−x)/(q+1) ∈ Z and (a), (b), (c). | `NONE-FOUND` | related identities in [3, 4] but not this lemma as stated |
+| C11 | **Theorem 4.6** (homologies of order 3: none; Table 4). | `NONE-FOUND` | computation; no published list |
+| C12 | **Theorem 4.7** (order 3 with ten fixed points: x = 25 → BD, BD*, D, D*; 1512; Table 5). | `NONE-FOUND` | computation; [16, Lemma 4] and [15, Thm 1.1] are the cited inputs |
+| C13 | **Corollary 4.8.** x = 25 fixed by an order-3 element ⇒ equivalent to BD, BD*, D, D*; 1512 classes, counts 252/252/504/504. | `NONE-FOUND` | assembly of Thms 4.4, 4.6, 4.7 |
+| C14 | **Lemma 5.1.** Involution fixing two skew lines: (a)–(d) for t_ab, t′_ab, n_{P_a}, m_{α_b}. | `NONE-FOUND` | no source read states it |
+| C15 | **Theorem 5.2** (involution fixing two skew lines: 254 016 classes with x = 25, the predicted numbers; none for 18, 21, 24). | `NONE-FOUND` | computation; identities [16, Lemma 4] used |
+| C16 | **Lemma 5.3.** Homology of order 2: (a)–(d), N = (|U|+|V|−x)/8, local types. | `NONE-FOUND` | no source read states it |
+| C17 | **Proposition 5.4.** x = 25 fixed by a homology of order 2 ⇒ (n_C, m_A) ∈ {(28,21), (21,28), (36,29), (29,36)}; F2 excluded by exact Farkas certificates; F3 by complete search. | `NONE-FOUND` | computation |
+| C18 | **Lemma 5.5.** ≥5 points of a projective plane with no four collinear contain a quadrangle; likewise ≥4 with no three collinear. | `EXISTS-PARTIAL` | elementary finite geometry (folklore); no specific source located in the searches; not claimed |
+| C19 | **Theorem 5.6.** Homology of order 2: 6 636 168 classes with x = 25 fixed (100 548 BD, 804 384 D, 2 413 152 CP and duals); steps 1–3, second route (403 distributions), stage 2 (1 659 042 for (28,21)). | `NONE-FOUND` | computation; proof-check of step 2 for profiles 4,5,6,7,11 in this task (docx) |
+| C20 | **Eq. (2).** Number of classes equivalent to Y fixed by g is t|C_G(g)|/|Stab(Y)|, t = # elements of Stab(Y) conjugate to g. | `EXISTS-PARTIAL` | elementary orbit–stabiliser counting (folklore); applied by `copycount.py` |
+| C21 | **§2 element types; Table 2 copy numbers.** Twelve types of prime-order elements of PGL(4,7) (fixed points, fixed lines); |PGL(4,7)| = 2⁹3⁴5²7⁶19; stabiliser orders 117600, 2352, 784; numbers of invariant copies. | `EXISTS-PARTIAL` | semisimple/unipotent Jordan-classification folklore; the tables are computed by `conjclasses.py` and `copycount.py`; §8 says a bound on stabilisers was not found |
+| C22 | **§7 "what was checked and what was not".** Every class verified exactly; numbers of copies match; lattices SNF-certified and pruning interval-certified; trivial-class controls; identities tested; redundant tests; homologies of order 2 route checks; list of what is not checked. | `NONE-FOUND` | the paper's own verification record; audited in layers 10–15 |
+| C23 | **§8 literature and priority paragraph.** Not found: any list under a symmetry assumption, any number of x = 25 classes, a stabiliser bound, the order 784 of CP; relations to [3,4,5,15,16]. | `EXISTS-PARTIAL` | own search 2026-12-23 agrees with §8 (rows 1–6); cited items taken as printed |
+| C24 | **Supplement / docx proof check.** Profiles 4, 5, 6, 7, 11 of step 2; 13 of 13 proof-checked; `checks_F.py --hom2` ALL CHECKS PASSED. | `NONE-FOUND` | the paper's own computation; reproduced here on two machines per the docx |
+| C25 | **Table 1.** The six classes BD, BD*, D, D*, CP, CP*: |Stab| 117600, 2352, 784; n_P and m_π value numbers; sets 39 414 816 / 1 970 740 800 / 5 912 222 400. | `EXISTS-PARTIAL` | BD [8], D [17], CP [10, Thm 3.9]; numbers and stabiliser orders partly computed here (`copycount.py`, `checks_F.py`) |
+
+## 2. Competitor sources read in detail
+
+- **Gavrilyuk–Mogilnykh, Des. Codes Cryptogr. 73 (2014) 969–982, Lemma 4** — the four pattern identities;
+  used as published (C3).
+- **Gavrilyuk–Metsch, JCTA 127 (2014) 224–242, Theorem 1.1** — the modular equality (C4).
+- **Cossidente–Pavese, J. Algebraic Combin. 49 (2019) 193–208 (arXiv:1707.01878), Theorem 3.9 and
+  Remark 3.16** — the CP class at q = 7 and its n_P, m_π.
+- **Gavrilyuk–Matkin, JCD 26 (2018) 563–580** — the q = 7 frontier (x ∈ {18,21,24,25} up to complements).
+- **The author's own Zenodo notes [1]–[5]** — cited as the source of the x = 21, 24 stabiliser-theorem and
+  of hand proofs for elations / orders 7, 19; the paper's §8 says they were not all read in full.
+- **No Lean/Isabelle/Coq development** of Cameron–Liebler line classes (GitHub search 0; Mathlib has no
+  file with the name at commit e533319, as the paper states).
+
+## 3. Published mathematics
+
+The classification of all Cameron–Liebler line classes of PG(3,5) [14]; the modular equality [15]; the
+pattern identities [16]; the constructions BD [8], D [17], CP [10]; the survey [19]. The paper's
+theorem is a *computer-assisted classification with a stabiliser assumption at q = 7, x = 25*, which
+none of these states.
+
+## 4. Gaps
+
+- Paywalled 2025–2026 journal issues are covered through zbMATH indexing only.
+- Private or unindexed manuscripts cannot be excluded.
+- Some cited notes [3,4,5] were not read in full by this scout (the paper's own §8 says the same).
+- A search cannot prove absence; the `NONE-FOUND` rows mean "not found in the sources listed".
+
+## 5. What the paper may claim and may not
+
+May claim: Theorem 1.1 (the x = 25 classification under a non-trivial stabiliser) as its own
+computer-assisted result, with §8's coverage limits; the hand lemmas C6–C18 and C20 as the paper's own
+(with the elementary-lemma caveat for C18, C20); the computations C5, C9, C11, C12, C15, C17, C19,
+C24, C25 as own computations reproduced in the supplement.
+
+May **not** claim first-ness for: the modular equality [15], the pattern identities [16], the
+constructions BD, D, CP, the q ≤ 5 classifications, the semisimple/unipotent class count, or the
+pattern-table method. No unqualified "first" language: the paper's §8 is a search record, and the
+paper's abstract/introduction state the theorem without priority wording.
+
+
+LEAN SOURCES (pinned commit; read the statements and check what is actually claimed):
+
+
+
+--- lean/PG25/Basic.lean ---
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic
+
+/-!
+# PG(3,q)-like incidence setup and Lemma 2.1
+
+An abstract incidence structure with points `P` and lines `L` (no planes, no field): every line has
+`q + 1` points, every point lies on `q² + q + 1` lines, two distinct points lie on a unique line,
+two distinct lines share at most one point. A Cameron–Liebler line class is taken in its row-space
+form: a line set `X` with rational weights `u` on the points whose line sums are the indicator of `X`
+and whose total is `x`.
+
+* `pencil_sum_identity` is the first sentence of Lemma 2.1.
+* `converse_point_sums` is the second sentence of Lemma 2.1.
+-/
+
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+
+namespace PG25
+
+open Finset
+
+variable {P L : Type*} [Fintype P] [Fintype L] [DecidableEq P] [DecidableEq L]
+
+structure Setup where
+  q : ℕ
+  hq : 2 ≤ q
+  inc : P → L → Bool
+  card_line : ∀ l, (univ.filter (fun P => inc P l = true)).card = q + 1
+  card_point : ∀ P, (univ.filter (fun l => inc P l = true)).card = q ^ 2 + q + 1
+  uniq_line : ∀ P Q, P ≠ Q → ∃! l, inc P l = true ∧ inc Q l = true
+  inter_le_one : ∀ l m, l ≠ m → ∀ P Q, inc P l = true → inc P m = true →
+    inc Q l = true → inc Q m = true → P = Q
+
+namespace Setup
+
+variable (S : Setup (P := P) (L := L))
+
+abbrev Inc (p : P) (l : L) : Prop := S.inc p l = true
+
+/-- the points of the line `l` -/
+def lnPts (l : L) : Finset P := univ.filter (fun P => S.Inc P l)
+
+/-- the lines through the point `P` -/
+def ptLines (P : P) : Finset L := univ.filter (fun l => S.Inc P l)
+
+/-- the number `n_P` of lines of `X` through `P` -/
+def nCount (X : Finset L) (P : P) : ℚ := ((X.filter (fun l => S.Inc P l)).card : ℚ)
+
+/-- the line sum `∑_{P ∈ l} u_P` in `ℚ` -/
+def lsumQ (u : P → ℚ) (l : L) : ℚ := ∑ P ∈ S.lnPts l, u P
+
+/-- row-space form of a Cameron–Liebler line class of parameter `x`: weights `u` whose line sums
+are the indicator of `X` and whose total is `x` -/
+def IsCL (X : Finset L) (x : ℚ) : Prop :=
+  ∃ u : P → ℚ, (∀ l, S.lsumQ u l = if l ∈ X then 1 else 0) ∧ ∑ P, u P = x
+
+lemma mem_lnPts {l : L} {P : P} : P ∈ S.lnPts l ↔ S.Inc P l := by
+  simp [lnPts, Inc]
+
+lemma card_lines_through_eq_one {a b : P} (hab : a ≠ b) :
+    (univ.filter (fun l : L => S.Inc a l ∧ S.Inc b l)).card = 1 := by
+  obtain ⟨m, hm, huniq⟩ := S.uniq_line a b hab
+  rw [Finset.card_eq_one]
+  refine ⟨m, ?_⟩
+  ext z
+  simp only [mem_filter, mem_univ, true_and, mem_singleton]
+  exact ⟨fun hz => huniq z hz, fun hz => hz ▸ hm⟩
+
+/-- swap a sum over the lines through `a` and the points of each line -/
+lemma sum_line_point_swap (a : P) (f : P → ℚ) :
+    ∑ l ∈ S.ptLines a, ∑ P ∈ S.lnPts l, f P
+      = ∑ P, ∑ l ∈ univ.filter (fun l : L => S.Inc a l ∧ S.Inc P l), f P := by
+  classical
+  have h1 : ∀ l : L, (if S.Inc a l then ∑ P ∈ S.lnPts l, f P else 0)
+      = ∑ P, if S.Inc a l ∧ S.Inc P l then f P else 0 := by
+    intro l
+    by_cases ha : S.Inc a l
+    · rw [if_pos ha, lnPts, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro P _
+      by_cases hP : S.Inc P l
+      · rw [if_pos hP, if_pos ⟨ha, hP⟩]
+      · rw [if_neg hP, if_neg (fun h => hP h.2)]
+    · rw [if_neg ha]
+      symm
+      apply Finset.sum_eq_zero
+      intro P _
+      simp [ha]
+  calc ∑ l ∈ S.ptLines a, ∑ P ∈ S.lnPts l, f P
+      = ∑ l, if S.Inc a l then ∑ P ∈ S.lnPts l, f P else 0 := by
+        rw [ptLines, Finset.sum_filter]
+    _ = ∑ l, ∑ P, if S.Inc a l ∧ S.Inc P l then f P else 0 :=
+        Finset.sum_congr rfl (fun l _ => h1 l)
+    _ = ∑ P, ∑ l, if S.Inc a l ∧ S.Inc P l then f P else 0 := Finset.sum_comm
+    _ = ∑ P, ∑ l ∈ univ.filter (fun l : L => S.Inc a l ∧ S.Inc P l), f P := by
+        apply Finset.sum_congr rfl
+        intro P _
+        rw [Finset.sum_filter]
+
+/-- **point count from the weights**: for a class with weights `u` and parameter `x`,
+`n_P = q(q+1) u_P + x` -/
+lemma nCount_eq_of_CL (X : Finset L) (x : ℚ) (u : P → ℚ)
+    (hu : ∀ l, S.lsumQ u l = if l ∈ X then 1 else 0) (hx : ∑ P, u P = x) (a : P) :
+    S.nCount X a = (S.q : ℚ) * (S.q + 1) * u a + x := by
+  classical
+  have hX : S.nCount X a = ∑ l ∈ S.ptLines a, S.lsumQ u l := by
+    unfold nCount lsumQ
+    have hf : X.filter (fun l => S.Inc a l) = (S.ptLines a).filter (fun l => l ∈ X) := by
+      ext l; simp [ptLines]; tauto
+    calc ((X.filter (fun l => S.Inc a l)).card : ℚ)
+        = ∑ l ∈ (S.ptLines a).filter (fun l => l ∈ X), (1 : ℚ) := by
+          rw [hf, Finset.sum_const, nsmul_eq_mul, mul_one]
+      _ = ∑ l ∈ S.ptLines a, (if l ∈ X then (1 : ℚ) else 0) := by
+          rw [Finset.sum_filter]
+      _ = ∑ l ∈ S.ptLines a, S.lsumQ u l := by
+          apply Finset.sum_congr rfl
+          intro l _
+          exact (hu l).symm
+  rw [hX]
+  simp only [lsumQ]
+  rw [sum_line_point_swap]
+  have hcard : ∀ P : P, (∑ l ∈ univ.filter (fun l : L => S.Inc a l ∧ S.Inc P l), u P)
+      = u P * (if P = a then ((S.q : ℚ) ^ 2 + S.q + 1) else 1) := by
+    intro P
+    rw [Finset.sum_const, nsmul_eq_mul]
+    by_cases hP : P = a
+    · subst hP
+      have hf : univ.filter (fun l : L => S.Inc P l ∧ S.Inc P l) = S.ptLines P := by
+        ext l; simp [ptLines]
+      rw [if_pos rfl, hf]
+      have hc : (((S.ptLines P).card : ℕ) : ℚ) = ((S.q : ℚ) ^ 2 + S.q + 1) := by
+        rw [show (S.ptLines P).card = S.q ^ 2 + S.q + 1 from S.card_point P]; push_cast; ring
+      rw [hc]
+      ring
+    · rw [if_neg hP, card_lines_through_eq_one S (Ne.symm hP)]
+      norm_num
+  have hsum2 : ∑ P, u P * (if P = a then ((S.q : ℚ) ^ 2 + S.q + 1) else 1)
+      = u a * ((S.q : ℚ) ^ 2 + S.q + 1) + ∑ P ∈ univ.erase a, u P := by
+    have hsa := Finset.sum_erase_add (univ : Finset P)
+      (fun P => u P * (if P = a then ((S.q : ℚ) ^ 2 + S.q + 1) else 1)) (mem_univ a)
+    rw [← hsa]
+    dsimp only
+    rw [if_pos rfl, add_comm]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro P hP
+    rw [if_neg (Finset.ne_of_mem_erase hP)]
+    ring
+  have herase : ∑ P ∈ univ.erase a, u P = x - u a := by
+    have h := Finset.sum_erase_add (univ : Finset P) u (mem_univ a)
+    rw [hx] at h
+    linarith
+  calc ∑ P, ∑ l ∈ univ.filter (fun l : L => S.Inc a l ∧ S.Inc P l), u P
+      = ∑ P, u P * (if P = a then ((S.q : ℚ) ^ 2 + S.q + 1) else 1) :=
+        Finset.sum_congr rfl (fun P _ => hcard P)
+    _ = u a * ((S.q : ℚ) ^ 2 + S.q + 1) + ∑ P ∈ univ.erase a, u P := hsum2
+    _ = u a * ((S.q : ℚ) ^ 2 + S.q + 1) + (x - u a) := by rw [herase]
+    _ = (S.q : ℚ) * (S.q + 1) * u a + x := by ring
+
+/-- **Lemma 2.1, first part**: for a class `X` with parameter `x` and every line `m`,
+`∑_{P ∈ m} n_P = (q+1) x + q (q+1) [m ∈ X]`. -/
+theorem pencil_sum_identity (X : Finset L) (x : ℚ) (h : S.IsCL X x) (m : L) :
+    ∑ P ∈ S.lnPts m, S.nCount X P
+      = ((S.q : ℚ) + 1) * x + (S.q : ℚ) * ((S.q : ℚ) + 1) * (if m ∈ X then 1 else 0) := by
+  obtain ⟨u, hu, hx⟩ := h
+  have hterm : ∀ P ∈ S.lnPts m, S.nCount X P
+      = (S.q : ℚ) * (S.q + 1) * u P + x :=
+    fun P _ => S.nCount_eq_of_CL X x u hu hx P
+  have hc : ((S.lnPts m).card : ℚ) = (S.q : ℚ) + 1 := by
+    rw [lnPts, S.card_line m]; push_cast; ring
+  calc ∑ P ∈ S.lnPts m, S.nCount X P
+      = ∑ P ∈ S.lnPts m, ((S.q : ℚ) * (S.q + 1) * u P + x) := Finset.sum_congr rfl hterm
+    _ = (S.q : ℚ) * (S.q + 1) * (∑ P ∈ S.lnPts m, u P)
+          + ((S.lnPts m).card : ℚ) * x := by
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+    _ = (S.q : ℚ) * (S.q + 1) * (if m ∈ X then 1 else 0) + ((S.q : ℚ) + 1) * x := by
+        have hu' : ∑ P ∈ S.lnPts m, u P = if m ∈ X then 1 else 0 := hu m
+        rw [hu', hc]
+    _ = ((S.q : ℚ) + 1) * x + (S.q : ℚ) * ((S.q : ℚ) + 1) * (if m ∈ X then 1 else 0) := by ring
+
+/-- **Lemma 2.1, second part**: integer point weights whose line sums are `(q+1)x` or
+`(q+1)x + q(q+1)` give a class on the lines of larger sum. -/
+theorem converse_point_sums (w : P → ℤ) (x : ℤ)
+    (hw : ∀ l, (∑ P ∈ S.lnPts l, w P) = (S.q + 1 : ℤ) * x ∨
+                (∑ P ∈ S.lnPts l, w P) = (S.q + 1 : ℤ) * x + (S.q : ℤ) * (S.q + 1)) :
+    ∃ (X : Finset L) (u : P → ℚ),
+      (∀ l, l ∈ X ↔ (∑ P ∈ S.lnPts l, w P) = (S.q + 1 : ℤ) * x + (S.q : ℤ) * (S.q + 1)) ∧
+      (∀ l, S.lsumQ u l = if l ∈ X then 1 else 0) := by
+  classical
+  set X : Finset L := univ.filter
+    (fun l => (∑ P ∈ S.lnPts l, w P) = (S.q + 1 : ℤ) * x + (S.q : ℤ) * (S.q + 1)) with hXdef
+  set u : P → ℚ := fun P => ((w P : ℚ) - (x : ℚ)) / ((S.q : ℚ) * ((S.q : ℚ) + 1)) with hudef
+  have hden : ((S.q : ℚ) * ((S.q : ℚ) + 1)) ≠ 0 := by
+    have hq := S.hq
+    have hq' : (0 : ℚ) < S.q := by exact_mod_cast (show 0 < S.q by omega)
+    positivity
+  refine ⟨X, u, ?_, ?_⟩
+  · intro l
+    rw [hXdef]
+    simp
+  · intro l
+    have hl := hw l
+    have hmem : l ∈ X ↔ (∑ P ∈ S.lnPts l, w P) = (S.q + 1 : ℤ) * x + (S.q : ℤ) * (S.q + 1) := by
+      rw [hXdef]; simp
+    have hq1 : ((S.q : ℚ) + 1) ≠ 0 := by positivity
+    have hcast : ((∑ P ∈ S.lnPts l, w P : ℤ) : ℚ) = ∑ P ∈ S.lnPts l, (w P : ℚ) := by
+      push_cast; ring
+    have hsum : S.lsumQ u l
+        = (((∑ P ∈ S.lnPts l, w P : ℤ) : ℚ) - ((S.q : ℚ) + 1) * x) / ((S.q : ℚ) * ((S.q : ℚ) + 1)) := by
+      rw [lsumQ]
+      change (∑ P ∈ S.lnPts l, ((w P : ℚ) - (x : ℚ)) / ((S.q : ℚ) * ((S.q : ℚ) + 1)))
+        = (((∑ P ∈ S.lnPts l, w P : ℤ) : ℚ) - ((S.q : ℚ) + 1) * x) / ((S.q : ℚ) * ((S.q : ℚ) + 1))
+      rw [← Finset.sum_div, hcast, Finset.sum_sub_distrib, Finset.sum_const]
+      have hc : (S.lnPts l).card = S.q + 1 := S.card_line l
+      rw [hc]
+      ring
+    rw [hsum]
+    by_cases h : (∑ P ∈ S.lnPts l, w P) = (S.q + 1 : ℤ) * x + (S.q : ℤ) * (S.q + 1)
+    · have hmeml : l ∈ X := hmem.mpr h
+      have hnum : ((∑ P ∈ S.lnPts l, w P : ℤ) : ℚ) - ((S.q : ℚ) + 1) * x
+          = (S.q : ℚ) * ((S.q : ℚ) + 1) := by
+        rw [h]; push_cast; ring
+      rw [if_pos hmeml, hnum]
+      exact div_self hden
+    · have hmeml : l ∉ X := fun hh => h (hmem.mp hh)
+      rw [if_neg hmeml]
+      rcases hl with hl | hl
+      · have hnum : ((∑ P ∈ S.lnPts l, w P : ℤ) : ℚ) - ((S.q : ℚ) + 1) * x = 0 := by
+          rw [hl]; push_cast; ring
+        rw [hnum]; simp
+      · exact absurd hl h
+
+end Setup
+
+end PG25
+
+
+--- lean/PG25/Lemmas.lean ---
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Tactic
+
+/-!
+# The residue and arithmetic lemmas of Sections 4 and 5
+
+* `residue_lemma` — the combinatorial core of Lemma 4.1: if `α a + β b ∈ {0, 1}` in `ZMod r`
+  for all `a, b` and `r ≥ 3`, then `α` or `β` is constant.
+* `diag_constant` — Lemma 4.3: two functions into `{0, 1}` whose difference is constant modulo `r`
+  have constant difference.
+* `transversal_corollary` — Corollary 4.2: `x = (q+1)|S| − q(e1 + e2)` gives
+  `(q+1) ∣ x − (e1 + e2)`.
+* `homology_r_point`, `homology_r_line`, `homology_r_flag` — Lemma 4.5 (a), (b), (c).
+* `homology_two_s` — Lemma 5.3 (b).
+* `involution_two_lines` — Lemma 5.1 (c) (the alternating sum).
+* `int_dvd_small` — a small divisibility helper (`r ≥ 3` and `|d| ≤ 2` imply `d = 0`).
+-/
+
+set_option linter.unusedVariables false
+
+namespace PG25
+
+open Finset
+
+/-- `r ≥ 3` and `|d| ≤ 2` and `r ∣ d` imply `d = 0`. -/
+lemma int_dvd_small {r : ℕ} (hr : 3 ≤ r) {d : ℤ} (hd : (r : ℤ) ∣ d)
+    (hlo : -2 ≤ d) (hhi : d ≤ 2) : d = 0 := by
+  have hnat : r ∣ d.natAbs := by
+    have h1 : Int.natAbs r ∣ d.natAbs := Int.natAbs_dvd_natAbs.mpr hd
+    simpa using h1
+  have hlt : d.natAbs < r := by
+    have hle : d.natAbs ≤ 2 := by omega
+    omega
+  have hzero : d.natAbs = 0 := Nat.eq_zero_of_dvd_of_lt hnat hlt
+  exact Int.natAbs_eq_zero.mp hzero
+
+lemma zmod_three (r : ℕ) (hr : 3 ≤ r) :
+    (1 : ZMod r) ≠ 0 ∧ (2 : ZMod r) ≠ 0 ∧ (2 : ZMod r) ≠ 1 ∧
+      (-1 : ZMod r) ≠ 0 ∧ (-1 : ZMod r) ≠ 1 := by
+  have h1 : (1 : ZMod r) ≠ 0 := by
+    intro hh
+    have hd : r ∣ 1 := (ZMod.natCast_eq_zero_iff 1 r).mp (by simpa using hh)
+    have := Nat.le_of_dvd (by norm_num) hd
+    omega
+  have h2 : (2 : ZMod r) ≠ 0 := by
+    intro hh
+    have hd : r ∣ 2 := (ZMod.natCast_eq_zero_iff 2 r).mp hh
+    have := Nat.le_of_dvd (by norm_num) hd
+    omega
+  have h21 : (2 : ZMod r) ≠ 1 := by
+    intro hh
+    have hh2 : ((2 : ℕ) : ZMod r) = ((1 : ℕ) : ZMod r) := by simpa using hh
+    have hmod := (ZMod.natCast_eq_natCast_iff 2 1 r).mp hh2
+    change 2 % r = 1 % r at hmod
+    rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at hmod
+    omega
+  have hneg : (-1 : ZMod r) = ((r - 1 : ℕ) : ZMod r) := by
+    rw [Nat.cast_sub (by omega : 1 ≤ r), ZMod.natCast_self]
+    ring
+  have hn0 : (-1 : ZMod r) ≠ 0 := by
+    intro hh
+    rw [hneg] at hh
+    have hd : r ∣ (r - 1) := (ZMod.natCast_eq_zero_iff (r - 1) r).mp hh
+    have := Nat.le_of_dvd (by omega : 0 < r - 1) hd
+    omega
+  have hn1 : (-1 : ZMod r) ≠ 1 := by
+    intro hh
+    rw [hneg] at hh
+    have hh2 : ((r - 1 : ℕ) : ZMod r) = ((1 : ℕ) : ZMod r) := by simpa using hh
+    have hmod := (ZMod.natCast_eq_natCast_iff (r - 1) 1 r).mp hh2
+    change (r - 1) % r = 1 % r at hmod
+    rw [Nat.mod_eq_of_lt (by omega : r - 1 < r), Nat.mod_eq_of_lt (by omega)] at hmod
+    omega
+  exact ⟨h1, h2, h21, hn0, hn1⟩
+
+/-- **Lemma 4.1, combinatorial core.** If `α a + β b ∈ {0, 1}` in `ZMod r` for all `a, b`,
+and `r ≥ 3`, then `α` or `β` is constant. -/
+theorem residue_lemma {A B : Type*} [Nonempty A] [Nonempty B]
+    {r : ℕ} (hr : 3 ≤ r) (α : A → ZMod r) (β : B → ZMod r)
+    (h : ∀ a b, α a + β b = 0 ∨ α a + β b = 1) :
+    (∀ a a', α a = α a') ∨ (∀ b b', β b = β b') := by
+  obtain ⟨h1ne, h2ne0, h2ne1, hneg0, hneg1⟩ := zmod_three r hr
+  by_contra hc
+  push_neg at hc
+  obtain ⟨a, a', ha⟩ := hc.1
+  obtain ⟨b, b', hb⟩ := hc.2
+  have hx := h a b
+  have hy := h a' b
+  have hz := h a b'
+  have hw := h a' b'
+  rcases hx with hx0 | hx1
+  · -- x = 0
+    have hy1 : α a' + β b = 1 := by
+      rcases hy with hy0 | hy1
+      · exfalso
+        exact ha (add_right_cancel (by rw [hx0, hy0] : α a + β b = α a' + β b))
+      · exact hy1
+    have hz1 : α a + β b' = 1 := by
+      rcases hz with hz0 | hz1
+      · exfalso
+        exact hb (add_left_cancel (by rw [hx0, hz0] : α a + β b = α a + β b'))
+      · exact hz1
+    have htwo : α a' + β b' = (2 : ZMod r) := by
+      have heq : α a' + β b' = (α a' + β b) + (α a + β b') - (α a + β b) := by ring
+      rw [heq, hy1, hz1, hx0]
+      ring
+    rcases hw with hw0 | hw1
+    · rw [htwo] at hw0
+      exact h2ne0 hw0
+    · rw [htwo] at hw1
+      exact h2ne1 hw1
+  · -- x = 1
+    have hy0 : α a' + β b = 0 := by
+      rcases hy with hy0 | hy1
+      · exact hy0
+      · exfalso
+        exact ha (add_right_cancel (by rw [hx1, hy1] : α a + β b = α a' + β b))
+    have hz0 : α a + β b' = 0 := by
+      rcases hz with hz0 | hz1
+      · exact hz0
+      · exfalso
+        exact hb (add_left_cancel (by rw [hx1, hz1] : α a + β b = α a + β b'))
+    have hmone : α a' + β b' = (-1 : ZMod r) := by
+      have heq : α a' + β b' = (α a' + β b) + (α a + β b') - (α a + β b) := by ring
+      rw [heq, hy0, hz0, hx1]
+      ring
+    rcases hw with hw0 | hw1
+    · rw [hmone] at hw0
+      exact hneg0 hw0
+    · rw [hmone] at hw1
+      exact hneg1 hw1
+
+/-- **Lemma 4.3.** Two functions `a, b : A → ℤ` with values in `{0, 1}` whose difference
+`a P − b P` is constant modulo `r ≥ 3` have constant difference. -/
+theorem diag_constant {A : Type*} {r : ℕ} (hr : 3 ≤ r)
+    (a b : A → ℤ) (ha : ∀ P, a P = 0 ∨ a P = 1) (hb : ∀ P, b P = 0 ∨ b P = 1)
+    (h : ∀ P Q, ((a P - b P : ℤ) : ZMod r) = ((a Q - b Q : ℤ) : ZMod r)) :
+    ∀ P Q, a P - b P = a Q - b Q := by
+  intro P Q
+  have hdvd : (r : ℤ) ∣ (a P - b P) - (a Q - b Q) := by
+    have hz : ((((a P - b P) - (a Q - b Q) : ℤ)) : ZMod r) = 0 := by
+      rw [Int.cast_sub, h P Q, sub_self]
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ r).mp hz
+  have hlo : -2 ≤ (a P - b P) - (a Q - b Q) := by
+    rcases ha P with h1 | h1 <;> rcases hb P with h2 | h2 <;>
+      rcases ha Q with h3 | h3 <;> rcases hb Q with h4 | h4 <;> simp [h1, h2, h3, h4]
+  have hhi : (a P - b P) - (a Q - b Q) ≤ 2 := by
+    rcases ha P with h1 | h1 <;> rcases hb P with h2 | h2 <;>
+      rcases ha Q with h3 | h3 <;> rcases hb Q with h4 | h4 <;> simp [h1, h2, h3, h4]
+  have hzero := int_dvd_small hr hdvd hlo hhi
+  omega
+
+/-- **Corollary 4.2, arithmetic.** `x = (q+1) s − q (e1 + e2)` implies
+`(q+1) ∣ x − (e1 + e2)` and `x = (q+1) (s − e1 − e2) + (e1 + e2)`. -/
+theorem transversal_corollary {q s e1 e2 x : ℤ}
+    (h : x = (q + 1) * s - q * (e1 + e2)) :
+    (q + 1) ∣ (x - (e1 + e2)) ∧ x = (q + 1) * (s - e1 - e2) + (e1 + e2) := by
+  constructor
+  · refine ⟨s - e1 - e2, ?_⟩
+    rw [h]; ring
+  · rw [h]; ring
+
+/-- **Lemma 4.5 (c)** (and its dual (b)): `x − |V| + (q+1) s = s + u + r k` gives
+`x − |V| + q s − u = r k`. -/
+theorem homology_r_point {q r x V s u k : ℤ}
+    (h : x - V + (q + 1) * s = s + u + r * k) :
+    x - V + q * s - u = r * k := by
+  linarith
+
+/-- **Lemma 4.5 (a)**: from the two power-counting identities and the pencil identity for a flag,
+`s + t − u − v − N = r k`. -/
+theorem homology_r_flag {q r x U V N s t u v k : ℤ}
+    (hq : (q : ℤ) + 1 ≠ 0)
+    (hN : x = U + V - (q + 1) * N)
+    (hpen : (x - V + (q + 1) * s) + (x - U + (q + 1) * t)
+      = x + (q + 1) * (v + u + r * k)) :
+    s + t - u - v - N = r * k := by
+  have hmain : (q + 1) * (s + t - u - v - N) = (q + 1) * (r * k) := by
+    rw [hN] at hpen
+    linarith
+  exact mul_left_cancel₀ hq hmain
+
+/-- **Lemma 5.3 (b)**: `2 s = a + b − u − v − N`. -/
+theorem homology_two_s {a b u v N s : ℤ}
+    (h : a + b - u - v - N = 2 * s) : 2 * s = a + b - u - v - N := h.symm
+
+/-- **Lemma 5.1 (c)**, the alternating sum of the four pencil identities. -/
+theorem involution_two_lines {q x e1 e2 t tp Cb Ra nPa nQb mAb mBa : ℤ}
+    (hq : (q : ℤ) + 1 ≠ 0)
+    (h1 : nPa + mAb = x + (q + 1) * (e1 + t))
+    (h2 : nQb + mAb = x + (q + 1) * Cb)
+    (h3 : nPa + mBa = x + (q + 1) * Ra)
+    (h4 : nQb + mBa = x + (q + 1) * (e2 + tp)) :
+    tp = Ra + Cb - t - e1 - e2 := by
+  have hmain : (q + 1) * (e1 + t - Cb) = (q + 1) * (Ra - e2 - tp) := by
+    linarith
+  have hEq : e1 + t - Cb = Ra - e2 - tp := mul_left_cancel₀ hq hmain
+  linarith
+
+/-- **Lemma 5.1 (b)**: the parity and the orbit number `s = (t − T)/2`. -/
+theorem involution_parity {t T s : ℤ} (h : t = T + 2 * s) :
+    (t - T) = 2 * s ∧ (t - T) % 2 = 0 := by
+  constructor
+  · linarith
+  · omega
+
+end PG25
+
+
+--- lean/PG25/Geometry.lean ---
+import PG25.Basic
+
+/-!
+# Lemma 5.5 — a quadrangle from five points
+
+In the abstract incidence setup: if `A` has at least five points and no line contains four of
+them, then `A` contains four points no three of which are collinear (a quadrangle). Dually, four
+points with no three collinear are a quadrangle.
+
+* `quadrangle_of_five` is the first clause of Lemma 5.5.
+* `quadrangle_of_four` is the second clause.
+-/
+
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+namespace PG25
+
+open Finset
+
+variable {P L : Type*} [Fintype P] [Fintype L] [DecidableEq P] [DecidableEq L]
+
+/-- no line contains three of the four points -/
+def IsQuad (S : Setup (P := P) (L := L)) (B : Finset P) : Prop :=
+  B.card = 4 ∧ ∀ l : L, (B.filter (fun P => S.Inc P l)).card ≤ 2
+
+lemma quadrangle_of_five (S : Setup (P := P) (L := L)) (A : Finset P)
+    (h5 : 5 ≤ A.card) (hno4 : ∀ l : L, (A.filter (fun P => S.Inc P l)).card ≤ 3) :
+    ∃ B : Finset P, B ⊆ A ∧ IsQuad S B := by
+  classical
+  by_cases hcase : ∀ l : L, (A.filter (fun P => S.Inc P l)).card ≤ 2
+  · obtain ⟨B, hBsub, hBcard⟩ := Finset.exists_subset_card_eq (s := A) (n := 4) (by omega)
+    refine ⟨B, hBsub, hBcard, fun l => ?_⟩
+    have hle := Finset.card_le_card
+      (Finset.filter_subset_filter (fun P => S.Inc P l) hBsub)
+    exact le_trans hle (hcase l)
+  · push_neg at hcase
+    obtain ⟨l0, hl0⟩ := hcase
+    have hl0le : (A.filter (fun P => S.Inc P l0)).card ≤ 3 := hno4 l0
+    have hl0eq : (A.filter (fun P => S.Inc P l0)).card = 3 := by omega
+    set Lset : Finset P := A.filter (fun P => S.Inc P l0) with hLset
+    obtain ⟨a, b, c, hab, hac, hbc, hLset_eq⟩ := Finset.card_eq_three.mp hl0eq
+    -- the three points are in A and on l0
+    have haL : a ∈ Lset := by rw [hLset_eq]; simp
+    have hbL : b ∈ Lset := by rw [hLset_eq]; simp
+    have hcL : c ∈ Lset := by rw [hLset_eq]; simp
+    have haA : a ∈ A := (Finset.mem_filter.mp haL).1
+    have hbA : b ∈ A := (Finset.mem_filter.mp hbL).1
+    have hcA : c ∈ A := (Finset.mem_filter.mp hcL).1
+    have ha0 : S.Inc a l0 := (Finset.mem_filter.mp haL).2
+    have hb0 : S.Inc b l0 := (Finset.mem_filter.mp hbL).2
+    have hc0 : S.Inc c l0 := (Finset.mem_filter.mp hcL).2
+    -- two points off l0
+    have hsub : Lset ⊆ A := Finset.filter_subset _ _
+    have hinter : Lset ∩ A = Lset := Finset.inter_eq_left.mpr hsub
+    have hdiffcard : (A \ Lset).card = A.card - 3 := by
+      rw [Finset.card_sdiff, hinter, hl0eq]
+    have hdiff2 : 2 ≤ (A \ Lset).card := by omega
+    obtain ⟨D, hDsub, hDcard⟩ := Finset.exists_subset_card_eq (s := A \ Lset) (n := 2) hdiff2
+    obtain ⟨d, e, hde, hD_eq⟩ := Finset.card_eq_two.mp hDcard
+    have hdD : d ∈ A \ Lset := hDsub (by rw [hD_eq]; simp)
+    have heD : e ∈ A \ Lset := hDsub (by rw [hD_eq]; simp)
+    have hdA : d ∈ A := (Finset.mem_sdiff.mp hdD).1
+    have heA : e ∈ A := (Finset.mem_sdiff.mp heD).1
+    have hdL : d ∉ Lset := (Finset.mem_sdiff.mp hdD).2
+    have heL : e ∉ Lset := (Finset.mem_sdiff.mp heD).2
+    have hd0 : ¬ S.Inc d l0 := fun hh => hdL (Finset.mem_filter.mpr ⟨hdA, hh⟩)
+    have he0 : ¬ S.Inc e l0 := fun hh => heL (Finset.mem_filter.mpr ⟨heA, hh⟩)
+    -- the line through d and e
+    obtain ⟨m0, hm0, huniq0⟩ := S.uniq_line d e hde
+    have hm0d : S.Inc d m0 := hm0.1
+    have hm0e : S.Inc e m0 := hm0.2
+    have hm0ne : m0 ≠ l0 := by
+      intro hh; rw [hh] at hm0d; exact hd0 hm0d
+    -- at most one point of Lset on m0
+    have hle1 : (Lset.filter (fun P => S.Inc P m0)).card ≤ 1 := by
+      rw [Finset.card_le_one]
+      intro x hx y hy
+      simp only [Finset.mem_filter] at hx hy
+      exact S.inter_le_one l0 m0 (Ne.symm hm0ne) x y
+        (Finset.mem_filter.mp hx.1).2 hx.2 (Finset.mem_filter.mp hy.1).2 hy.2
+    have hcomp : (Lset.filter (fun P => ¬ S.Inc P m0)).card
+        = Lset.card - (Lset.filter (fun P => S.Inc P m0)).card := by
+      have hfc := Finset.filter_card_add_filter_neg_card_eq_card (s := Lset) (p := fun P => S.Inc P m0)
+      change (Lset.filter (fun P => S.Inc P m0)).card
+        + (Lset.filter (fun P => ¬ S.Inc P m0)).card = Lset.card at hfc
+      omega
+    have hcomp2 : 2 ≤ (Lset.filter (fun P => ¬ S.Inc P m0)).card := by
+      rw [hcomp, hl0eq]; omega
+    obtain ⟨W, hWsub, hWcard⟩ := Finset.exists_subset_card_eq
+      (s := Lset.filter (fun P => ¬ S.Inc P m0)) (n := 2) hcomp2
+    obtain ⟨a', b', ha'b', hW_eq⟩ := Finset.card_eq_two.mp hWcard
+    have ha'W : a' ∈ Lset.filter (fun P => ¬ S.Inc P m0) := hWsub (by rw [hW_eq]; simp)
+    have hb'W : b' ∈ Lset.filter (fun P => ¬ S.Inc P m0) := hWsub (by rw [hW_eq]; simp)
+    have ha'L : a' ∈ Lset := (Finset.mem_filter.mp ha'W).1
+    have hb'L : b' ∈ Lset := (Finset.mem_filter.mp hb'W).1
+    have ha'm0 : ¬ S.Inc a' m0 := (Finset.mem_filter.mp ha'W).2
+    have hb'm0 : ¬ S.Inc b' m0 := (Finset.mem_filter.mp hb'W).2
+    have ha'A : a' ∈ A := (Finset.mem_filter.mp ha'L).1
+    have hb'A : b' ∈ A := (Finset.mem_filter.mp hb'L).1
+    have ha'l0 : S.Inc a' l0 := (Finset.mem_filter.mp ha'L).2
+    have hb'l0 : S.Inc b' l0 := (Finset.mem_filter.mp hb'L).2
+    have ha'd : a' ≠ d := by
+      intro h; rw [h] at ha'm0; exact ha'm0 hm0d
+    have ha'e : a' ≠ e := by
+      intro h; rw [h] at ha'm0; exact ha'm0 hm0e
+    have hb'd : b' ≠ d := by
+      intro h; rw [h] at hb'm0; exact hb'm0 hm0d
+    have hb'e : b' ≠ e := by
+      intro h; rw [h] at hb'm0; exact hb'm0 hm0e
+    have hset : ({a', b', d, e} : Finset P) = insert a' (insert b' (insert d {e})) := rfl
+    have hcard4 : ({a', b', d, e} : Finset P).card = 4 := by
+      rw [Finset.card_insert_of_notMem (by simp [ha'b', ha'd, ha'e]),
+        Finset.card_insert_of_notMem (by simp [hb'd, hb'e]),
+        Finset.card_insert_of_notMem (by simp [hde]),
+        Finset.card_singleton]
+    refine ⟨{a', b', d, e}, ?_, hcard4, ?_⟩
+    · intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact ha'A
+      · exact hb'A
+      · exact hdA
+      · exact heA
+    · intro m
+      have hsum : (({a', b', d, e} : Finset P).filter (fun P => S.Inc P m)).card
+          = (if S.Inc a' m then 1 else 0) + (if S.Inc b' m then 1 else 0)
+            + (if S.Inc d m then 1 else 0) + (if S.Inc e m then 1 else 0) := by
+        rw [Finset.card_filter]
+        rw [show ({a', b', d, e} : Finset P) = insert a' (insert b' (insert d {e})) from rfl]
+        rw [Finset.sum_insert (by simp [ha'b', ha'd, ha'e]), Finset.sum_insert (by simp [hb'd, hb'e]),
+          Finset.sum_insert (by simp [hde]), Finset.sum_singleton]
+        ring
+      rw [hsum]
+      by_cases h1 : S.Inc a' m ∧ S.Inc b' m
+      · have hml : m = l0 := by
+          have h := S.uniq_line a' b' ha'b'
+          exact (h.choose_spec.2 m ⟨h1.1, h1.2⟩).trans
+            (h.choose_spec.2 l0 ⟨ha'l0, hb'l0⟩).symm
+        rw [hml] at h1 ⊢
+        rw [if_pos h1.1, if_pos h1.2, if_neg hd0, if_neg he0]
+      · by_cases h2 : S.Inc d m ∧ S.Inc e m
+        · have hmm : m = m0 := by
+            have h := S.uniq_line d e hde
+            exact (h.choose_spec.2 m ⟨h2.1, h2.2⟩).trans
+              (h.choose_spec.2 m0 ⟨hm0d, hm0e⟩).symm
+          rw [hmm] at h2 ⊢
+          rw [if_pos h2.1, if_pos h2.2, if_neg ha'm0, if_neg hb'm0]
+        · have hle_ab : (if S.Inc a' m then 1 else 0) + (if S.Inc b' m then 1 else 0) ≤ 1 := by
+            by_cases hα : S.Inc a' m <;> by_cases hβ : S.Inc b' m
+            · exact absurd ⟨hα, hβ⟩ h1
+            · rw [if_pos hα, if_neg hβ]
+            · rw [if_neg hα, if_pos hβ]
+            · rw [if_neg hα, if_neg hβ] <;> norm_num
+          have hle_de : (if S.Inc d m then 1 else 0) + (if S.Inc e m then 1 else 0) ≤ 1 := by
+            by_cases hα : S.Inc d m <;> by_cases hβ : S.Inc e m
+            · exact absurd ⟨hα, hβ⟩ h2
+            · rw [if_pos hα, if_neg hβ]
+            · rw [if_neg hα, if_pos hβ]
+            · rw [if_neg hα, if_neg hβ] <;> norm_num
+          omega
+
+lemma quadrangle_of_four (S : Setup (P := P) (L := L)) (A : Finset P)
+    (h4 : 4 ≤ A.card) (hno3 : ∀ l : L, (A.filter (fun P => S.Inc P l)).card ≤ 2) :
+    ∃ B : Finset P, B ⊆ A ∧ IsQuad S B := by
+  classical
+  obtain ⟨B, hBsub, hBcard⟩ := Finset.exists_subset_card_eq (s := A) (n := 4) h4
+  refine ⟨B, hBsub, hBcard, fun l => ?_⟩
+  have hle := Finset.card_le_card (Finset.filter_subset_filter (fun P => S.Inc P l) hBsub)
+  exact le_trans hle (hno3 l)
+
+end PG25
+
+
+--- lean/PG25/Copies.lean ---
+import Mathlib.GroupTheory.GroupAction.Defs
+import Mathlib.GroupTheory.GroupAction.FixedPoints
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic
+
+/-!
+# Equation (2): the number of invariant copies of a class
+
+For a finite group `G` acting on a finite set `X`, `g : G` and `Y : X`, the number of classes
+equivalent to `Y` (points of the orbit of `Y`) fixed by `g` is `t * |C_G(g)| / |Stab(Y)|`, where
+`t` is the number of elements of `Stab(Y)` conjugate to `g`.
+
+The formal statement is the cleared-denominator form
+
+  `|{h ∈ Stab(Y) : h conjugate to g}| * |C_G(g)|
+     = |Stab(Y)| * |{Z in orbit(Y) : g · Z = Z}|`.
+
+Two counting steps are proved:
+* `conj_fiber_card`: `|{x : G : x⁻¹ g x ∈ H}| = |{h ∈ H : h conjugate to g}| · |C_G(g)|`;
+* `orbit_fiber_card`: `|{x : G : x⁻¹ g x ∈ H}| = |{Z ∈ orbit(Y) : g · Z = Z}| · |H|`.
+-/
+
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+set_option linter.unreachableTactic false
+
+namespace PG25
+
+open Finset
+open scoped Classical
+
+variable {G X : Type*} [Group G] [MulAction G X] [Fintype G] [Fintype X]
+  [DecidableEq G] [DecidableEq X]
+
+/-- the `G`-elements `x` with `x⁻¹ g x ∈ H`, counted by the fibers of `x ↦ x⁻¹ g x` -/
+lemma conj_fiber_card (H : Subgroup G) (g : G) :
+    Nat.card {x : G // x⁻¹ * g * x ∈ H}
+      = Nat.card {h : H // ∃ x : G, x⁻¹ * g * x = (h : G)}
+        * Nat.card (Subgroup.centralizer ({g} : Set G)) := by
+  classical
+  rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
+  let f : G → G := fun x => x⁻¹ * g * x
+  let C : Subgroup G := Subgroup.centralizer ({g} : Set G)
+  let S0 : Finset G := univ.filter (fun x => f x ∈ H)
+  let Cset : Finset G := univ.filter (fun c => c ∈ C)
+  rw [Fintype.card_subtype (fun x : G => x⁻¹ * g * x ∈ H)]
+  change S0.card = Fintype.card {h : H // ∃ x : G, x⁻¹ * g * x = (h : G)} * Fintype.card C
+  have hCc : Fintype.card C = Cset.card := by
+    rw [← Fintype.card_subtype (fun c : G => c ∈ C)]
+  rw [hCc]
+  have hfib : ∀ b ∈ S0.image f, (S0.filter (fun a => f a = b)).card = Cset.card := by
+    intro b hb
+    obtain ⟨x0, hx0S, rfl⟩ := Finset.mem_image.mp hb
+    have hx0H : f x0 ∈ H := (Finset.mem_filter.mp hx0S).2
+    have hset : S0.filter (fun a => f a = f x0) = Cset.image (fun c => c * x0) := by
+      ext x
+      simp only [S0, Cset, C, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+      constructor
+      · intro ⟨hxS, hfx⟩
+        refine ⟨x * x0⁻¹, ?_, by group⟩
+        rw [Subgroup.mem_centralizer_iff]
+        intro h hh
+        rw [Set.mem_singleton_iff] at hh
+        subst hh
+        have hc := congrArg (fun t => x * t * x0⁻¹) hfx
+        simpa [f, mul_assoc] using hc
+      · intro ⟨c, hcC, hcx⟩
+        have hcg : g * c = c * g := (Subgroup.mem_centralizer_iff.mp hcC) g (by simp)
+        have hcomm : c⁻¹ * g * c = g := by
+          calc c⁻¹ * g * c = c⁻¹ * (g * c) := by group
+            _ = c⁻¹ * (c * g) := by rw [hcg]
+            _ = g := by group
+        have hfc : f (c * x0) = f x0 := by
+          simp only [f]
+          have hinv : (c * x0)⁻¹ = x0⁻¹ * c⁻¹ := mul_inv_rev c x0
+          rw [hinv]
+          calc x0⁻¹ * c⁻¹ * g * (c * x0)
+              = x0⁻¹ * (c⁻¹ * g * c) * x0 := by group
+            _ = x0⁻¹ * g * x0 := by rw [hcomm]
+        refine ⟨?_, ?_⟩
+        · show f x ∈ H
+          rw [← hcx]
+          rw [hfc]
+          exact hx0H
+        · show f x = f x0
+          rw [← hcx]
+          exact hfc
+    rw [hset, Finset.card_image_of_injective]
+    · exact fun c1 c2 h => by simpa using congrArg (fun z => z * x0⁻¹) h
+  have hsum := Finset.card_eq_sum_card_fiberwise (f := f) (s := S0) (t := S0.image f)
+    (fun a ha => Finset.mem_image_of_mem f ha)
+  rw [hsum]
+  rw [Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul]
+  congr 1
+  let Tset : Finset G := univ.filter (fun h => h ∈ H ∧ ∃ x : G, x⁻¹ * g * x = h)
+  have himg : S0.image f = Tset := by
+    ext h
+    simp only [Tset, S0, f, Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨x, hxH, rfl⟩
+      exact ⟨hxH, x, rfl⟩
+    · rintro ⟨hH, x, rfl⟩
+      exact ⟨x, hH, rfl⟩
+  rw [himg, ← Fintype.card_subtype (fun h : G => h ∈ H ∧ ∃ x : G, x⁻¹ * g * x = h)]
+  apply Fintype.card_congr
+  exact
+    { toFun := fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩
+      invFun := fun h => ⟨h.1.1, h.1.2, h.2⟩
+      left_inv := fun h => by ext; rfl
+      right_inv := fun h => by ext; rfl }
+
+/-- the same set of `x`, counted by the orbit point `x • Y` -/
+lemma orbit_fiber_card (Y : X) (g : G) :
+    Nat.card {x : G // x⁻¹ * g * x ∈ MulAction.stabilizer G Y}
+      = Nat.card {Z : X // (∃ x : G, x • Y = Z) ∧ g • Z = Z}
+        * Nat.card (MulAction.stabilizer G Y) := by
+  classical
+  rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
+  let H := MulAction.stabilizer G Y
+  let φ : G → X := fun x => x • Y
+  let Fset : Finset X := univ.filter (fun Z : X => (∃ x : G, x • Y = Z) ∧ g • Z = Z)
+  let S1 : Finset G := univ.filter (fun x => x⁻¹ * g * x ∈ H)
+  rw [Fintype.card_subtype (fun x : G => x⁻¹ * g * x ∈ MulAction.stabilizer G Y)]
+  rw [Fintype.card_subtype (fun Z : X => (∃ x : G, x • Y = Z) ∧ g • Z = Z)]
+  change S1.card = Fset.card * Fintype.card H
+  have hfib : ∀ b ∈ S1.image φ, (S1.filter (fun a => φ a = b)).card = Fintype.card H := by
+    intro b hb
+    obtain ⟨x0, hx0S, rfl⟩ := Finset.mem_image.mp hb
+    have hx0H : x0⁻¹ * g * x0 ∈ H := (Finset.mem_filter.mp hx0S).2
+    have hset : S1.filter (fun a => φ a = φ x0) = univ.filter (fun a : G => φ a = φ x0) := by
+      ext a
+      simp only [S1, Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · intro h; exact h.2
+      · intro h
+        refine ⟨?_, h⟩
+        have u : a⁻¹ * x0 ∈ H := by
+          rw [MulAction.mem_stabilizer_iff]
+          have := congrArg (fun z => a⁻¹ • z) h
+          simpa [φ, mul_smul] using this.symm
+        have h2 : a⁻¹ * g * a = (a⁻¹ * x0) * (x0⁻¹ * g * x0) * (a⁻¹ * x0)⁻¹ := by group
+        rw [h2]
+        exact H.mul_mem (H.mul_mem u hx0H) (H.inv_mem u)
+    rw [hset, ← Fintype.card_subtype (fun a : G => φ a = φ x0)]
+    apply Fintype.card_congr
+    exact
+      { toFun := fun a => ⟨x0⁻¹ * a.1, by
+          rw [MulAction.mem_stabilizer_iff]
+          have ha2 : a.1 • Y = x0 • Y := a.2
+          show (x0⁻¹ * a.1) • Y = Y
+          rw [mul_smul, ha2]
+          rw [← mul_smul]
+          simp⟩
+        invFun := fun h => ⟨x0 * h.1, by
+          show (x0 * h.1) • Y = x0 • Y
+          rw [mul_smul, (MulAction.mem_stabilizer_iff.mp h.2)]⟩
+        left_inv := fun a => by ext; simp [mul_inv_cancel_left]
+        right_inv := fun h => by ext; group }
+  have hsum := Finset.card_eq_sum_card_fiberwise (f := φ) (s := S1) (t := S1.image φ)
+    (fun a ha => Finset.mem_image_of_mem φ ha)
+  have himg : S1.image φ = Fset := by
+    ext Z
+    simp only [S1, Fset, Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, φ, H]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      refine ⟨⟨x, rfl⟩, ?_⟩
+      have hfix : g • (x • Y) = x • Y := by
+        have := congrArg (fun z => x • z) ((MulAction.mem_stabilizer_iff.mp hx))
+        simpa [mul_smul] using this
+      exact hfix
+    · rintro ⟨⟨x, rfl⟩, hfix⟩
+      refine ⟨x, ?_, rfl⟩
+      rw [MulAction.mem_stabilizer_iff]
+      have h2 := congrArg (fun z => x⁻¹ • z) hfix
+      simpa [mul_smul] using h2
+  rw [hsum]
+  rw [Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul]
+  rw [himg]
+
+/-- **Equation (2)** (cleared denominators). -/
+theorem invariant_copy_count (Y : X) (g : G) :
+    Nat.card {h : MulAction.stabilizer G Y // ∃ x : G, x⁻¹ * g * x = (h : G)}
+        * Nat.card (Subgroup.centralizer ({g} : Set G))
+      = Nat.card (MulAction.stabilizer G Y)
+        * Nat.card {Z : X // (∃ x : G, x • Y = Z) ∧ g • Z = Z} := by
+  classical
+  have h1 := conj_fiber_card (MulAction.stabilizer G Y) g
+  have h2 := orbit_fiber_card Y g
+  calc Nat.card {h : MulAction.stabilizer G Y // ∃ x : G, x⁻¹ * g * x = (h : G)}
+          * Nat.card (Subgroup.centralizer ({g} : Set G))
+      = Nat.card {x : G // x⁻¹ * g * x ∈ MulAction.stabilizer G Y} := h1.symm
+    _ = Nat.card {Z : X // (∃ x : G, x • Y = Z) ∧ g • Z = Z}
+          * Nat.card (MulAction.stabilizer G Y) := h2
+    _ = Nat.card (MulAction.stabilizer G Y)
+          * Nat.card {Z : X // (∃ x : G, x • Y = Z) ∧ g • Z = Z} := mul_comm _ _
+
+end PG25
+
+
+--- lean/PG25/Bridge.lean ---
+import PG25.Basic
+import PG25.Lemmas
+import PG25.Geometry
+import PG25.Copies
+
+/-!
+# Layer-10 definition bridges
+
+Restatements of the local definitions and main declarations under the prose names of the paper.
+-/
+
+set_option linter.unusedSectionVars false
+
+namespace PG25
+
+open Finset
+open scoped Classical
+
+variable {P L : Type*} [Fintype P] [Fintype L] [DecidableEq P] [DecidableEq L]
+
+lemma bridge_isCL_iff (S : Setup (P := P) (L := L)) (X : Finset L) (x : ℚ) :
+    S.IsCL X x ↔ ∃ u : P → ℚ,
+      (∀ l, ∑ P ∈ S.lnPts l, u P = if l ∈ X then 1 else 0) ∧ ∑ P, u P = x := Iff.rfl
+
+lemma bridge_nCount (S : Setup (P := P) (L := L)) (X : Finset L) (P : P) :
+    S.nCount X P = ((X.filter (fun l => S.Inc P l)).card : ℚ) := rfl
+
+lemma bridge_lsumQ (S : Setup (P := P) (L := L)) (u : P → ℚ) (l : L) :
+    S.lsumQ u l = ∑ P ∈ S.lnPts l, u P := rfl
+
+alias bridge_pencil_sum_identity := PG25.Setup.pencil_sum_identity
+alias bridge_converse_point_sums := PG25.Setup.converse_point_sums
+alias bridge_residue_lemma := PG25.residue_lemma
+alias bridge_diag_constant := PG25.diag_constant
+alias bridge_transversal_corollary := PG25.transversal_corollary
+alias bridge_homology_r_point := PG25.homology_r_point
+alias bridge_homology_r_flag := PG25.homology_r_flag
+alias bridge_homology_two_s := PG25.homology_two_s
+alias bridge_involution_two_lines := PG25.involution_two_lines
+alias bridge_involution_parity := PG25.involution_parity
+alias bridge_quadrangle_of_five := PG25.quadrangle_of_five
+alias bridge_quadrangle_of_four := PG25.quadrangle_of_four
+alias bridge_conj_fiber_card := PG25.conj_fiber_card
+alias bridge_orbit_fiber_card := PG25.orbit_fiber_card
+alias bridge_invariant_copy_count := PG25.invariant_copy_count
+
+end PG25
+
+
+--- lean/PG25.lean ---
+import PG25.Basic
+import PG25.Lemmas
+import PG25.Geometry
+import PG25.Copies
+import PG25.Bridge
+
+
+YOUR REMIT — check all of it, and report findings:
+
+(A) Mathematics. Is every numbered statement TRUE as stated, with its hypotheses? Attack the proofs of
+Lemma 2.1, Lemma 2.2 (cited), Lemma 4.1, Corollary 4.2, Lemma 4.3, Lemma 4.5, Lemma 5.1, Lemma 5.3,
+Lemma 5.5, equation (2), and the computations stated as Theorems 3.1, 4.4, 4.6, 4.7, 5.2, 5.6 and
+Proposition 5.4. Look for missing hypotheses, wrong quantifiers, edge cases (q+1=0, r=2 vs r>=3, values
+mod 2 and mod 3), sign slips, unsupported steps, and numbers in the tables or prose that do not match
+the formulas or the records (check the order of PGL(4,7), the stabiliser orders, Table 1’s sets column,
+the totals of Tables 2, 5 and 6, the copies predicted by equation (2), the constants in §3–§5).
+
+(B) The Lean <-> paper correspondence. Do the Lean declarations say exactly what the paper claims they
+say? Check each item of the STATEMENT SHEET against the Lean statement: `pencil_sum_identity`,
+`converse_point_sums`, `residue_lemma`, `transversal_corollary`, `diag_constant`, `homology_r_point`,
+`homology_r_flag`, `homology_two_s`, `involution_two_lines`, `involution_parity`, `quadrangle_of_five`,
+`quadrangle_of_four`, `conj_fiber_card`, `orbit_fiber_card`, `invariant_copy_count`, and the bridge
+aliases. Note any mismatch of domain, hypotheses or conclusion. Is the "not formalised" list honest and
+complete? Does §8 claim any layer or number that the records do not support?
+
+(C) Labelling and verification record. Every numbered result must carry an accurate label (Lean in
+abstract form, checked computation, cited, prose). Is any label missing or wrong? Are the reproduction
+claims (SHA256SUMS, checks_F.py, the proof check of step 2 on two independent machines, the rerun of step
+2) supported by the text? Are the numbers of §8 (3373 files / 3372 entries, 17 checks, 10685 cases, 33
+declarations, 120 constants, battery figures) consistent?
+
+(D) Numbers and the inventories. Every number in the paper must be traceable to a command or a record.
+Check the tables against the text. Are two statements given the same number, or any reference
+unresolved? Is the statement apparatus internally consistent (every numbered item referenced exactly,
+no duplicate numbers)?
+
+(E) Prior art. Is §9 correctly scoped? Is any novelty claim too strong given the cited sources? The gate
+marked [GMo14, Lemma 4] (Lemma 2.2) and [GMe14, Theorem 1.1] (modular equality) as EXISTS-FULL and cites
+them; check that the paper does not claim them as new and that it claims no priority beyond the search
+record.
+
+(F) Consistency and presentation. Abstract against the body (word count, no citations), tables against
+the text, references cited in the text and vice versa, the house format rules (British spelling, no
+machine or host names, no version token, no draft label).
+
+(G) The computational claims. Are the stated reproduction results coherent with the supplement README
+and with the text: the lattice enumerations and their certificates, the order-3 cases, the order-2
+searches, the histogram certificates, the thirteen step-2 problems and their proof check, the second
+route through the 403 distributions, the second stage?
+
+(H) The interpretation gap. Does the paper say plainly what the Lean core does not establish, and is the
+verification apparatus described without overclaiming?
+
+OUTPUT FORMAT. Start with one line: "**Verdict: <accept | minor revision | major revision>**" and one
+sentence. Then a numbered list of findings, each: "**F<n> (<major|minor|informational>) — <section>.**
+<what is wrong> <why it matters> <the concrete fix>". Be specific and terse; quote the offending
+phrase. If you find no issue in a category, say so in one line ("Checked: ...; no issue."). Do not invent
+problems; do not praise.

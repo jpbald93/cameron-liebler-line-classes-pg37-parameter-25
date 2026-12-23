@@ -1,0 +1,18 @@
+PASS checksums of all files  [0 mismatches]
+PASS step 1: 268 and 285 histograms, 255 excluded alone, 3692 pairs excluded, 13 open
+PASS step 1: the open pairs are the pairs of step 2
+PASS step 1: every stored certificate verified again in exact arithmetic (no LP solver)  [= 21: 268 histograms h, 285 histograms g; 255 histograms h excluded alone and 3692 pairs (h, g) excluded, every certificate verified exactly; 13 pairs open; 5 s]
+PASS second route: 1920 integer solutions, 403 distributions
+PASS second route: the independent enumeration agrees with the list wherever it finished  [5 of 13 pairs recomputed: [0, 3, 8, 9, 12]]
+PASS second route: intsol.c rerun for three pairs
+PASS second route: every one of the 403 distributions has a result
+PASS second route: every labelling found has a line type on every line and a point type at every point, |U| = 28, |V| = 21  [distributions with labellings: [381, 394, 402]]
+PASS second route: three labellings up to PGL(3,7), stabilisers 336, 42, 14; summary complete  [{'line': 156, 'frame': 75, 'cubes': 172}, 240 in both ways, 22 with a checked proof]
+PASS second route: collector rerun (canonical forms with nauty; all runs of a distribution agree)  [esult; by way: {'line': 169, 'frame': 76, 'cubes': 403}), 22 with a checked proof; labellings up to PGL(3,7): 3, stabilisers [14, 42, 336], in distributions [381, 394, 402]; missing: 0; 3.3 core-hours]
+PASS step 2 (per pair of histograms): all 13 pairs decided; labellings only for the pairs of D, CP, BD, stabilisers 42, 14, 336  [cases per pair: [6, 68, 68, 68, 837, 837, 837, 7049, 2, 6, 68, 837, 2]]
+PASS step 2 with checked proofs: the same labellings as the plain runs for every pair that is proof-checked  [pairs with every solver answer proof-checked: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (13 of 13; cases with a verified proof: 10685 of 10685)]
+PASS step 2 and the second route give the same three labellings up to PGL(3,7); each has its types and its histograms
+PASS second stage: three classes over each labelling; 50274 + 402192 + 1206576 = 1659042 classes, the predicted numbers
+PASS second stage: the numbers are those predicted from the stabilisers
+PASS rupcheck.c: accepts a valid proof and rejects an invalid one  [VERIFIED UNSAT: 2 variables, 4 clauses, 1 lemmas checked (0  / FAILED: lemma 1 does not follow by unit propagation]
+ALL CHECKS PASSED

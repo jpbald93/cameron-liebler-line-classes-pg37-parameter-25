@@ -1,0 +1,16 @@
+proof check of step 2: 13 of 13 profiles are complete; 0 tasks with about 0 cases to do on 16 cores.
+On the machine this was written on a case takes 4 to 10 seconds on one core, so expect 0.0 to 0.0 hours (a rough estimate; the time left is printed after every task).
+   profile  0:     6 cases,     6 with a verified proof   PROOF-CHECKED
+   profile  1:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  2:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  3:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  4:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile  5:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile  6:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile  7:  7049 cases,  7049 with a verified proof   PROOF-CHECKED
+   profile  8:     2 cases,     2 with a verified proof   PROOF-CHECKED
+   profile  9:     6 cases,     6 with a verified proof   PROOF-CHECKED
+   profile 10:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile 11:   837 cases,   837 with a verified proof   PROOF-CHECKED
+   profile 12:     2 cases,     2 with a verified proof   PROOF-CHECKED
+PROOF CHECK COMPLETE: every solver answer of step 2 is verified for 13 of 13 profiles; three labellings (stabilisers 14, 42, 336), the same as in the stored runs

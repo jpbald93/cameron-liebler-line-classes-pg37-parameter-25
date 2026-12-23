@@ -1,0 +1,22 @@
+# PIN — PaperPG37X25
+
+Lean commit `4dc41c58552ef446410587e5c60938cbe5999293` (battery at this commit; Lean 4.25.0, Mathlib v4.25.0; battery records in `records/lean_battery/`).
+
+PAPER.md sha256 `7fddf8060b8184fbb3070fc013c883acd738a87d1f152c5bfb0b7787d9cd40d0`.
+
+Lean source hashes:
+
+```
+2c442f0711a4167aa85238eadeb81006682a554270c857b9c924b7e324517c9b  PG25/Basic.lean
+3d3ea02c3fefbe9d522e07f8407615a991467d55ae66fc910b42be82a7e0fc24  PG25/Lemmas.lean
+e5890f1db6b32ad230d7204d01925be6330de0d0abe5c316b36a87e388e73764  PG25/Geometry.lean
+3ffbca93bec9330f48b784b22d22bc1bf8e4ad44726d6fcc10e16e55221986ed  PG25/Copies.lean
+7f44a31cb4e37a33bfc92c2a761e592ff24136d463e6c1697090bcbf23bd89db  PG25/Bridge.lean
+5ba7befb963e0cc734af1f8ee17cf54a10350cb3de4a4a41d8faed34aaaea1b4  PG25.lean
+c210e96a06af5341e924de9018b7e4143b9724477da07c98719d2a29cd5c6be7  lakefile.toml
+5bbb950493e12eeab74c003cbb4d2435b7382d6df338b8f788334fa78aab283a  lake-manifest.json
+dbbf063fc415c8e718172605f23a8f86679a3c320eff6d3890cc009534452925  lean-toolchain
+320cd3ac9f7bd6b46f7dc377b46cf6aff651f564798b22f4a26bacc9567c91fa  gate.sh
+daed9efd1930ccfdca6cc591f742bb9de1269f5b89f37f8600b9faad09f31e21  tests/tamper.sh
+f3e252060c07aba7cf34dde2e032871e1357264e2caea5a3c7a01f3a116baa38  Check.lean
+```

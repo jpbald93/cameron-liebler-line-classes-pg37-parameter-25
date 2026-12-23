@@ -1,0 +1,97 @@
+PASS checksums of all files  [0 mismatches]
+PASS boxenum.c compiles
+PASS complete x = 25 results for all 28 types of order 4, 5, 6, 7, 8, 9, 19  [missing []]
+PASS exactly six classes occur, with stabilisers 117600, 2352, 784 (twice each)  [[784, 784, 2352, 2352, 117600, 117600]]
+PASS numbers of invariant classes with x = 25  [[32, 72, 72, 216, 1512, 2940, 6048, 6048]]
+PASS the six representatives pass the exact Cameron-Liebler test and have 1425 lines
+PASS in each pair the dual is the complement
+PASS no class in any of the 63 complete runs with x = 18, 21, 24  [[]]
+PASS 34 second enumerations (boxenum on the generator lattice) agree with the first (fplll)  [[]]
+PASS 4 enumerations repeated on a basis reduced with BKZ-30 agree  [[]]
+PASS certified build: all 28 reruns agree with the first runs
+PASS pruning certificates hold for all 1668 lattices  [{'C1': 0.035073159035207684, 'C2': 0.0035927322797258614, 'C3': 0.0687952501765782, 'C4': 0.0008046189480855961, 'C5': 0.036253705536367635}]
+PASS every stored certificate file says ok  [1671 files]
+PASS order 3, two skew lines, x = 25: 72 cases, each excluded or enumerated completely, no class  [8 enumerated, 1.11e+09 nodes]
+PASS order 3, two skew lines, x = 24: 72 cases, each excluded or enumerated completely, no class  [2 enumerated, 3.22e+08 nodes]
+PASS order 3, two skew lines, x = 21: 72 cases, each excluded or enumerated completely, no class  [0 enumerated, 0 nodes]
+PASS order 3, two skew lines, x = 18: 72 cases, each excluded or enumerated completely, no class  [0 enumerated, 0 nodes]
+PASS CP-SAT: the 10 enumerated cases of the order-3 theorem are infeasible
+PASS lemma test: 32 and 112 trivial classes for x = 1, 2
+PASS order 3 with 10 fixed points, case L0M1_a1b0: 85 representatives, each excluded or enumerated completely, no class  [67 enumerated, 2.08e+09 nodes]
+PASS order 3 with 10 fixed points, case L0M1_a0b1: 85 representatives, each excluded or enumerated completely, no class  [67 enumerated, 2.6e+09 nodes]
+PASS three-level split test: 20 trivial classes for x = 1
+PASS two-stage method reproduces the 2940 classes of order 7
+PASS case split rerun on the order-7 case: 2940 classes  [reference 2940 classes; case split over 256 patterns: 2940 classes, statuses {'infeasible': 250, 'DONE': 6}, 9.39e+06 no]
+PASS certificate recomputed for one lattice  [1e-5), C2 5.0e-12 (<=1e-7), C3 5.7e-08 (<=1e-4), C4 9.2e-11 (<=1e-5), C5 5.1e-12 (<=1e-8); X<=23; deltas mu 2.8e-17, b* 8.0e-17, p 1.9e-16; 0 s
+1 of 1 certified]
+PASS certified build: the 55 reruns for x = 18, 21, 24 agree with the first runs  [{'18': 6, '21': 25, '24': 24, '25': 28}]
+PASS homologies of order 3: 30 searches for the pairs complete, and the self-check of the reduction holds in each
+PASS homologies of order 3, x = 25: every orbit of pairs enumerated completely, 0 classes; the numbers of conic orbits agree  [34 orbits, 63800 pairs found, 6.1e+06 nodes]
+PASS homologies of order 3, x = 24: every orbit of pairs enumerated completely, 0 classes; the numbers of conic orbits agree  [7 orbits, 9691 pairs found, 2.92e+06 nodes]
+PASS homologies of order 3, x = 21: every orbit of pairs enumerated completely, 0 classes; the numbers of conic orbits agree  [4 orbits, 2168 pairs found, 2.82e+04 nodes]
+PASS homologies of order 3, x = 18: every orbit of pairs enumerated completely, 0 classes; the numbers of conic orbits agree  [6 orbits, 11682 pairs found, 1.91e+04 nodes]
+PASS homologies of order 3, x = 1: every orbit of pairs enumerated completely, 116 classes; the numbers of conic orbits agree  [4 orbits, 28 pairs found, 228 nodes]
+PASS homologies of order 3, x = 2: every orbit of pairs enumerated completely, 2794 classes; the numbers of conic orbits agree  [2 orbits, 68 pairs found, 114 nodes]
+PASS homologies of order 3: the earlier program finds no pair outside the orbits
+PASS homologies of order 3: nine searches repeated without the test on the differences give the same pairs
+PASS homologies of order 3: one search (phi = 0, no tangent) rerun, identical output  [DONE nodes=129899634 solutions=376 pointcond=4260 reps=34740 secantsets=11139810 orbitsum=]
+PASS homologies of order 3: the lemma holds for the 116 + 2794 invariant trivial classes
+PASS homologies of order 3: pipeline rerun for x = 1 (canonical forms, conic orbits, sublattices): 116 classes  [x = 1: 4 patterns, 0 not in the projected coset, 228 nodes, classes with these patterns (with multiplicity of ]
+PASS order 3, ten fixed points, x = 25: six patterns with EE' in X, every representative enumerated; with complements 1512 classes: 252 BD, 252 BD*, 504 D, 504 D*  [2764966 patterns of sums, 7854 pass the tests, 676 representatives, 2.816e+09 nodes]
+PASS order 3, ten fixed points, x = 25: the six complementary patterns run directly; all twelve without complementation give the same 1512 classes  [2.696e+09 nodes]
+PASS order 3, ten fixed points, x = 24: 0 invariant classes  [3 patterns on the fixed lines with solutions of the relations, 12 representatives, 3.644e+07 nodes]
+PASS order 3, ten fixed points, x = 21: 0 invariant classes  [3 patterns on the fixed lines with solutions of the relations, 0 representatives, 0 nodes]
+PASS order 3, ten fixed points, x = 18: 0 invariant classes  [3 patterns on the fixed lines with solutions of the relations, 39 representatives, 3.06e+07 nodes]
+PASS order 3, ten fixed points, x = 1: 20 invariant classes  [12 patterns on the fixed lines with solutions of the relations, 6 representatives, 390 nodes]
+PASS order 3, ten fixed points, x = 2: 58 invariant classes  [3 patterns on the fixed lines with solutions of the relations, 3 representatives, 195 nodes]
+PASS order 3, ten fixed points, x = 49: 20 invariant classes  [12 patterns on the fixed lines with solutions of the relations, 6 representatives, 390 nodes]
+PASS order 3, ten fixed points, x = 48: 58 invariant classes  [3 patterns on the fixed lines with solutions of the relations, 3 representatives, 195 nodes]
+PASS order 3, ten fixed points: the list of the patterns of the sums by hand equals the list from the lattice wherever both were made  [60 comparisons]
+PASS order 3, ten fixed points: a certificate for every lattice enumerated  [1400 certificates]
+PASS order 3, ten fixed points: 52 enumerations repeated on a second basis give the same classes
+PASS the identities for the pattern of a line and the modular equality hold for the six classes and three trivial ones (rerun)
+PASS the tests accept invariant copies of BD, BD*, D, D* (rerun)
+PASS order 3, ten fixed points: one case rerun (x = 24, 12 representatives): same status, solutions and nodes  [x = 24: 1 first-level cases, 0 solutions (representatives), 3.644e+07 nodes, 60 s]
+PASS involutions fixing two skew lines, x = 25: 720 labelled patterns, 36 classes found, 254016 invariant classes, the numbers predicted from the stabilisers  [40 pairs of multisets at level A]
+PASS involutions fixing two skew lines, x = 24: 0 invariant classes  [0 pairs at level A, 0 labelled patterns]
+PASS involutions fixing two skew lines, x = 21: 0 invariant classes  [4 pairs at level A, 36 labelled patterns]
+PASS involutions fixing two skew lines, x = 18: 0 invariant classes  [11 pairs at level A, 248 labelled patterns]
+PASS involutions fixing two skew lines, x = 1: 32 invariant classes  [4 pairs at level A, 4 labelled patterns]
+PASS involutions fixing two skew lines, x = 2: 112 invariant classes  [2 pairs at level A, 2 labelled patterns]
+PASS involutions fixing two skew lines, x = 49: 32 invariant classes  [4 pairs at level A, 4 labelled patterns]
+PASS involutions fixing two skew lines, x = 48: 112 invariant classes  [2 pairs at level A, 2 labelled patterns]
+PASS involutions fixing two skew lines: the controls without the modular equality and without the identities for L2 give the same classes  [labelled patterns: x = 25: 952, x = 24: 242, x = 21: 734, x = 18: 248]
+PASS involutions fixing two skew lines: rerun for x = 2  [x = 2, part 0 of 1: 2 families passed to the line test; classes with multiplicity: 112; by class: {'?1,9,57': 112}; 2 s]
+PASS involutions fixing two skew lines: rerun for x = 21  [x = 21, part 0 of 1: 0 families passed to the line test; classes with multiplicity: 0; by class: {}; 153 s]
+PASS abenum3.c compiles
+PASS homologies of order 2: the lemma holds for the 924 involutory homologies of the six classes (rerun)
+PASS homologies of order 2, x = 25: 36 pairs (|U|,|V|) without local types, 4 with an exactly verified certificate of infeasibility, 8 open  [x = 25: 48 pairs; 36 without local types, 4 with a verified certificate of infeasibility, 8 open]
+PASS homologies of order 2, x = 25: the four pairs of the family of (20,45): first stage complete, one labelling each, no class over it  [(20,45): 252 jobs, 5.72e+06 nodes; (45,20): 1038 jobs, 3.63e+07 nodes; (12,37): 1257 jobs, 7.67e+07 nodes; (37,12): 1266 jobs, 1.2e+07 nodes]
+PASS homologies of order 2, x = 25: both stages rerun for (20,45): same jobs, nodes and result  [|U| = 20, |V| = 45: 26 pencil types, 15 line multisets, 252 jobs, 5718144 nodes, DONE; 1 labellings up to PGL(3,7); invariant classes 0; 7 s]
+PASS homologies of order 2, x = 25, (28,21): the 195 jobs of the first line type are complete; second stage rerun: 3 classes over the labelling, 50274 copies of BD, as predicted  [x = 25, |U| = 28, |V| = 21: 1 labellings; invariant classes with these sizes: 50274; by class: {'BD': 50274}]
+PASS homologies of order 2: both stages rerun for x = 1: 116 trivial classes  [x = 1: 64 pairs (|U|, |V|), 60 without local types; all searches complete: True; invariant classes: 116; by class: {'e1c1938886aef4ca74acbef]
+PASS homologies of order 2: both stages rerun for x = 2: 2794 trivial classes  [x = 2: 56 pairs (|U|, |V|), 54 without local types; all searches complete: True; invariant classes: 2794; by class: {'7a1f51b8a7498889789b20]
+PASS homologies of order 2, x = 18: the search is complete for all three pairs, no class
+PASS homologies of order 2, x = 21 and 24: no class in the pairs that were completed (the others are open)  [x = 21: complete for (14,47), (47,14); x = 24: complete for (6,18), (10,14), (14,10)]
+PASS types of elements: exact count agrees with the sampled lists
+PASS numbers of invariant copies agree with the stabilisers
+PASS report tables regenerate identically
+PASS ledger of the order-3 run: finished prefixes are distinct prefixes of the list  [3287 of 7456 prefixes finished, 0 solutions]
+PASS rerun of the order-7 case: 2940 classes, the same six certificates and copy numbers
+PASS step 1: 268 and 285 histograms, 255 excluded alone, 3692 pairs excluded, 13 open
+PASS step 1: the open pairs are the pairs of step 2
+PASS step 1: every stored certificate verified again in exact arithmetic (no LP solver)  [= 21: 268 histograms h, 285 histograms g; 255 histograms h excluded alone and 3692 pairs (h, g) excluded, every certificate verified exactly; 13 pairs open; 6 s]
+PASS second route: 1920 integer solutions, 403 distributions
+PASS second route: the independent enumeration agrees with the list wherever it finished  [5 of 13 pairs recomputed: [0, 3, 8, 9, 12]]
+PASS second route: intsol.c rerun for three pairs
+PASS second route: every one of the 403 distributions has a result
+PASS second route: every labelling found has a line type on every line and a point type at every point, |U| = 28, |V| = 21  [distributions with labellings: [381, 394, 402]]
+PASS second route: three labellings up to PGL(3,7), stabilisers 336, 42, 14; summary complete  [{'line': 156, 'frame': 75, 'cubes': 172}, 240 in both ways, 22 with a checked proof]
+PASS second route: collector rerun (canonical forms with nauty; all runs of a distribution agree)  [esult; by way: {'line': 169, 'frame': 76, 'cubes': 403}), 22 with a checked proof; labellings up to PGL(3,7): 3, stabilisers [14, 42, 336], in distributions [381, 394, 402]; missing: 0; 3.3 core-hours]
+PASS step 2 (per pair of histograms): all 13 pairs decided; labellings only for the pairs of D, CP, BD, stabilisers 42, 14, 336  [cases per pair: [6, 68, 68, 68, 837, 837, 837, 7049, 2, 6, 68, 837, 2]]
+PASS step 2 with checked proofs: the same labellings as the plain runs for every pair that is proof-checked  [pairs with every solver answer proof-checked: [0, 1, 2, 3, 8, 9, 10, 12] (8 of 13; cases with a verified proof: 408 of 10685)]
+PASS step 2 and the second route give the same three labellings up to PGL(3,7); each has its types and its histograms
+PASS second stage: three classes over each labelling; 50274 + 402192 + 1206576 = 1659042 classes, the predicted numbers
+PASS second stage: the numbers are those predicted from the stabilisers
+PASS rupcheck.c: accepts a valid proof and rejects an invalid one  [VERIFIED UNSAT: 2 variables, 4 clauses, 1 lemmas checked (0  / FAILED: lemma 1 does not follow by unit propagation]
+ALL CHECKS PASSED

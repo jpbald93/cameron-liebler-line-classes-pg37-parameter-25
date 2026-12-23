@@ -1,0 +1,134 @@
+proof check of step 2: 8 of 13 profiles are complete; 118 tasks with about 7049 cases to do on 28 cores.
+On the machine this was written on a case takes 4 to 10 seconds on one core, so expect 0.3 to 0.7 hours (a rough estimate; the time left is printed after every task).
+[1/118, 2 min, about 230 min left] profile 7, part 27 of 118: ok
+[2/118, 2 min, about 127 min left] profile 7, part 23 of 118: ok
+[3/118, 2 min, about 86 min left] profile 7, part 2 of 118: ok
+[4/118, 2 min, about 64 min left] profile 7, part 15 of 118: ok
+[5/118, 2 min, about 51 min left] profile 7, part 25 of 118: ok
+[6/118, 2 min, about 42 min left] profile 7, part 7 of 118: ok
+[7/118, 2 min, about 36 min left] profile 7, part 28 of 118: ok
+[8/118, 2 min, about 32 min left] profile 7, part 17 of 118: ok
+[9/118, 2 min, about 28 min left] profile 7, part 3 of 118: ok
+[10/118, 2 min, about 26 min left] profile 7, part 1 of 118: ok
+[11/118, 2 min, about 23 min left] profile 7, part 8 of 118: ok
+[12/118, 2 min, about 21 min left] profile 7, part 21 of 118: ok
+[13/118, 2 min, about 20 min left] profile 7, part 11 of 118: ok
+[14/118, 2 min, about 18 min left] profile 7, part 12 of 118: ok
+[15/118, 2 min, about 17 min left] profile 7, part 14 of 118: ok
+[16/118, 2 min, about 16 min left] profile 7, part 4 of 118: ok
+[17/118, 2 min, about 14 min left] profile 7, part 10 of 118: ok
+[18/118, 2 min, about 14 min left] profile 7, part 16 of 118: ok
+[19/118, 2 min, about 13 min left] profile 7, part 20 of 118: ok
+[20/118, 2 min, about 12 min left] profile 7, part 22 of 118: ok
+[21/118, 2 min, about 11 min left] profile 7, part 24 of 118: ok
+[22/118, 2 min, about 11 min left] profile 7, part 18 of 118: ok
+[23/118, 2 min, about 10 min left] profile 7, part 6 of 118: ok
+[24/118, 2 min, about 10 min left] profile 7, part 19 of 118: ok
+[25/118, 2 min, about 9 min left] profile 7, part 26 of 118: ok
+[26/118, 3 min, about 9 min left] profile 7, part 5 of 118: ok
+[27/118, 3 min, about 8 min left] profile 7, part 13 of 118: ok
+[28/118, 3 min, about 9 min left] profile 7, part 9 of 118: ok
+[29/118, 4 min, about 14 min left] profile 7, part 29 of 118: ok
+[30/118, 4 min, about 13 min left] profile 7, part 32 of 118: ok
+[31/118, 4 min, about 13 min left] profile 7, part 33 of 118: ok
+[32/118, 5 min, about 12 min left] profile 7, part 36 of 118: ok
+[33/118, 5 min, about 12 min left] profile 7, part 43 of 118: ok
+[34/118, 5 min, about 11 min left] profile 7, part 30 of 118: ok
+[35/118, 5 min, about 11 min left] profile 7, part 31 of 118: ok
+[36/118, 5 min, about 11 min left] profile 7, part 55 of 118: ok
+[37/118, 5 min, about 10 min left] profile 7, part 37 of 118: ok
+[38/118, 5 min, about 10 min left] profile 7, part 39 of 118: ok
+[39/118, 5 min, about 10 min left] profile 7, part 34 of 118: ok
+[40/118, 5 min, about 9 min left] profile 7, part 47 of 118: ok
+[41/118, 5 min, about 9 min left] profile 7, part 35 of 118: ok
+[42/118, 5 min, about 9 min left] profile 7, part 42 of 118: ok
+[43/118, 5 min, about 8 min left] profile 7, part 46 of 118: ok
+[44/118, 5 min, about 8 min left] profile 7, part 38 of 118: ok
+[45/118, 5 min, about 8 min left] profile 7, part 45 of 118: ok
+[46/118, 5 min, about 8 min left] profile 7, part 49 of 118: ok
+[47/118, 5 min, about 7 min left] profile 7, part 53 of 118: ok
+[48/118, 5 min, about 7 min left] profile 7, part 52 of 118: ok
+[49/118, 5 min, about 7 min left] profile 7, part 40 of 118: ok
+[50/118, 5 min, about 7 min left] profile 7, part 41 of 118: ok
+[51/118, 5 min, about 7 min left] profile 7, part 51 of 118: ok
+[52/118, 5 min, about 6 min left] profile 7, part 54 of 118: ok
+[53/118, 5 min, about 6 min left] profile 7, part 44 of 118: ok
+[54/118, 5 min, about 6 min left] profile 7, part 48 of 118: ok
+[55/118, 5 min, about 6 min left] profile 7, part 56 of 118: ok
+[56/118, 5 min, about 6 min left] profile 7, part 50 of 118: ok
+[57/118, 7 min, about 7 min left] profile 7, part 57 of 118: ok
+[58/118, 7 min, about 7 min left] profile 7, part 58 of 118: ok
+[59/118, 7 min, about 7 min left] profile 7, part 61 of 118: ok
+[60/118, 7 min, about 7 min left] profile 7, part 63 of 118: ok
+[61/118, 7 min, about 7 min left] profile 7, part 59 of 118: ok
+[62/118, 7 min, about 6 min left] profile 7, part 67 of 118: ok
+[63/118, 7 min, about 6 min left] profile 7, part 68 of 118: ok
+[64/118, 7 min, about 6 min left] profile 7, part 65 of 118: ok
+[65/118, 7 min, about 6 min left] profile 7, part 66 of 118: ok
+[66/118, 7 min, about 6 min left] profile 7, part 62 of 118: ok
+[67/118, 7 min, about 5 min left] profile 7, part 71 of 118: ok
+[68/118, 7 min, about 5 min left] profile 7, part 69 of 118: ok
+[69/118, 7 min, about 5 min left] profile 7, part 70 of 118: ok
+[70/118, 7 min, about 5 min left] profile 7, part 60 of 118: ok
+[71/118, 7 min, about 5 min left] profile 7, part 64 of 118: ok
+[72/118, 7 min, about 5 min left] profile 7, part 73 of 118: ok
+[73/118, 7 min, about 4 min left] profile 7, part 80 of 118: ok
+[74/118, 7 min, about 4 min left] profile 7, part 75 of 118: ok
+[75/118, 7 min, about 4 min left] profile 7, part 72 of 118: ok
+[76/118, 7 min, about 4 min left] profile 7, part 76 of 118: ok
+[77/118, 7 min, about 4 min left] profile 7, part 78 of 118: ok
+[78/118, 7 min, about 4 min left] profile 7, part 79 of 118: ok
+[79/118, 7 min, about 4 min left] profile 7, part 83 of 118: ok
+[80/118, 7 min, about 3 min left] profile 7, part 74 of 118: ok
+[81/118, 7 min, about 3 min left] profile 7, part 77 of 118: ok
+[82/118, 7 min, about 3 min left] profile 7, part 82 of 118: ok
+[83/118, 7 min, about 3 min left] profile 7, part 81 of 118: ok
+[84/118, 7 min, about 3 min left] profile 7, part 84 of 118: ok
+[85/118, 9 min, about 3 min left] profile 7, part 86 of 118: ok
+[86/118, 9 min, about 3 min left] profile 7, part 85 of 118: ok
+[87/118, 9 min, about 3 min left] profile 7, part 88 of 118: ok
+[88/118, 9 min, about 3 min left] profile 7, part 87 of 118: ok
+[89/118, 9 min, about 3 min left] profile 7, part 90 of 118: ok
+[90/118, 9 min, about 3 min left] profile 7, part 92 of 118: ok
+[91/118, 9 min, about 3 min left] profile 7, part 89 of 118: ok
+[92/118, 9 min, about 3 min left] profile 7, part 91 of 118: ok
+[93/118, 9 min, about 3 min left] profile 7, part 93 of 118: ok
+[94/118, 9 min, about 2 min left] profile 7, part 95 of 118: ok
+[95/118, 10 min, about 2 min left] profile 7, part 100 of 118: ok
+[96/118, 10 min, about 2 min left] profile 7, part 102 of 118: ok
+[97/118, 10 min, about 2 min left] profile 7, part 98 of 118: ok
+[98/118, 10 min, about 2 min left] profile 7, part 103 of 118: ok
+[99/118, 10 min, about 2 min left] profile 7, part 94 of 118: ok
+[100/118, 10 min, about 2 min left] profile 7, part 99 of 118: ok
+[101/118, 10 min, about 2 min left] profile 7, part 101 of 118: ok
+[102/118, 10 min, about 2 min left] profile 7, part 105 of 118: ok
+[103/118, 10 min, about 1 min left] profile 7, part 106 of 118: ok
+[104/118, 10 min, about 1 min left] profile 7, part 96 of 118: ok
+[105/118, 10 min, about 1 min left] profile 7, part 108 of 118: ok
+[106/118, 10 min, about 1 min left] profile 7, part 97 of 118: ok
+[107/118, 10 min, about 1 min left] profile 7, part 104 of 118: ok
+[108/118, 10 min, about 1 min left] profile 7, part 107 of 118: ok
+[109/118, 10 min, about 1 min left] profile 7, part 112 of 118: ok
+[110/118, 10 min, about 1 min left] profile 7, part 109 of 118: ok
+[111/118, 10 min, about 1 min left] profile 7, part 110 of 118: ok
+[112/118, 10 min, about 1 min left] profile 7, part 111 of 118: ok
+[113/118, 10 min, about 0 min left] profile 7, part 113 of 118: ok
+[114/118, 10 min, about 0 min left] profile 7, part 114 of 118: ok
+[115/118, 10 min, about 0 min left] profile 7, part 115 of 118: ok
+[116/118, 10 min, about 0 min left] profile 7, part 118 of 118: ok
+[117/118, 10 min, about 0 min left] profile 7, part 116 of 118: ok
+[118/118, 11 min, about 0 min left] profile 7, part 117 of 118: ok
+   profile  0:     6 cases,     6 with a verified proof   PROOF-CHECKED
+   profile  1:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  2:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  3:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile  4:   837 cases,     0 with a verified proof
+   profile  5:   837 cases,     0 with a verified proof
+   profile  6:   837 cases,     0 with a verified proof
+   profile  7:  7049 cases,  7049 with a verified proof   PROOF-CHECKED
+   profile  8:     2 cases,     2 with a verified proof   PROOF-CHECKED
+   profile  9:     6 cases,     6 with a verified proof   PROOF-CHECKED
+   profile 10:    68 cases,    68 with a verified proof   PROOF-CHECKED
+   profile 11:   837 cases,   120 with a verified proof
+   profile 12:     2 cases,     2 with a verified proof   PROOF-CHECKED
+PROOF CHECK NOT COMPLETE: 9 of 13 profiles proof-checked; open: [4, 5, 6, 11]; failed tasks: []; profiles whose proof run disagrees with the stored run: []

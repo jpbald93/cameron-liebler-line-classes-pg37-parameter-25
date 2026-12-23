@@ -1,0 +1,15 @@
+rerun of step 2: 13 profiles to do on 28 cores (about 25 core-minutes in all on the machine it was written on)
+[1/13, 0 min, about 0 min left] profile 8 (rerun, 2 cases): ok
+[2/13, 0 min, about 0 min left] profile 12 (rerun, 2 cases): ok
+[3/13, 0 min, about 1 min left] profile 9 (rerun, 6 cases): ok
+[4/13, 0 min, about 0 min left] profile 0 (rerun, 6 cases): ok
+[5/13, 0 min, about 0 min left] profile 1 (rerun, 68 cases): ok
+[6/13, 0 min, about 0 min left] profile 3 (rerun, 68 cases): ok
+[7/13, 0 min, about 0 min left] profile 2 (rerun, 68 cases): ok
+[8/13, 1 min, about 0 min left] profile 10 (rerun, 68 cases): ok
+[9/13, 1 min, about 0 min left] profile 6 (rerun, 837 cases): ok
+[10/13, 1 min, about 0 min left] profile 11 (rerun, 837 cases): ok
+[11/13, 2 min, about 0 min left] profile 4 (rerun, 837 cases): ok
+[12/13, 3 min, about 0 min left] profile 5 (rerun, 837 cases): ok
+[13/13, 4 min, about 0 min left] profile 7 (rerun, 7049 cases): ok
+RERUN COMPLETE AND IN AGREEMENT: 13 of 13 profiles give the same labellings as the stored runs

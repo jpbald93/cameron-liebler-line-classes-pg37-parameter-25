@@ -1,0 +1,40 @@
+ok pencil_sum_identity_coeff rejected (exit 1)
+hu : ∀ (l : L), S.lsumQ u l = if l ∈ X then 1 else 0
+hx : ∑ P, u P = x
+hterm : ∀ P_1 ∈ S.lnPts m, S.nCount X P_1 = ↑S.q * (↑S.q + 1) * u P_1 + x
+hc : ↑(#(S.lnPts m)) = ↑S.q + 1
+⊢ ((↑S.q + 1) * x + ↑S.q * (↑S.q + 1) * if m ∈ X then 1 else 0) =
+    (↑S.q + 1) * x + ↑S.q * (↑S.q + 1) * if m ∈ X then 2 else 0
+ok converse_point_sums_rhs rejected (exit 1)
+hXdef : X = {l | ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1)}
+u : P → ℚ := fun P_1 => (↑(w P_1) - ↑x) / (↑S.q * (↑S.q + 1))
+hudef : u = fun P_1 => (↑(w P_1) - ↑x) / (↑S.q * (↑S.q + 1))
+hden : ↑S.q * (↑S.q + 1) ≠ 0
+l : L
+⊢ ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 1) ↔ ∑ P ∈ S.lnPts l, w P = (↑S.q + 1) * x + ↑S.q * (↑S.q + 2)
+ok residue_lemma_disjunction rejected (exit 1)
+PG25/Lemmas.lean:86:24: error: Invalid projection: Projections cannot be used on functions
+  hc
+has type
+  (∀ (a a' : A), α a = α a') → ∃ b b', β b ≠ β b'
+PG25/Lemmas.lean:86:9: error: Tactic `rcases` failed: `x✝ : ?m.67` is not an inductive datatype
+ok diag_constant_conclusion rejected (exit 1)
+PG25/Lemmas.lean:152:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 3
+where
+ c := ↑r
+ok quadrangle_of_five_bound rejected (exit 1)
+PG25/Geometry.lean:40:62: error: Type mismatch
+  hno4 l0
+has type
+  #({P_1 ∈ A | S.Inc P_1 l0}) ≤ 4
+but is expected to have type
+  #({P_1 ∈ A | S.Inc P_1 l0}) ≤ 3
+ok invariant_copy_count_rhs rejected (exit 1)
+    Nat.card { h // ∃ x, x⁻¹ * g * x = ↑h } * Nat.card ↥(Subgroup.centralizer {g})
+h2 :
+  Nat.card { x // x⁻¹ * g * x ∈ MulAction.stabilizer G Y } =
+    Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z } * Nat.card ↥(MulAction.stabilizer G Y)
+⊢ Nat.card ↥(MulAction.stabilizer G Y) * Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z } =
+    Nat.card ↥(MulAction.stabilizer G Y) + Nat.card { Z // (∃ x, x • Y = Z) ∧ g • Z = Z }

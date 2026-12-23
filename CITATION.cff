@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser, with a Lean 4 core"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-23
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/cameron-liebler-line-classes-pg37-parameter-25"
+license: CC-BY-4.0
+type: article
+abstract: >-
+  A Cameron–Liebler line class of PG(3,7) with parameter 25 is a set of 1425
+  lines that meets every line spread in 25 lines. Three such classes are known
+  up to collineations and dualities: the class of Bruen and Drudge, its
+  derived class, and a class of Cossidente and Pavese. We show, with computer
+  assistance, that these are the only ones with a non-trivial stabiliser: a
+  class with parameter 25 that is fixed by a collineation other than the
+  identity is equivalent to one of the three or to the dual of one. The proof
+  goes through the twelve conjugacy classes of subgroups of prime order of
+  PGL(4,7). For the orders 5, 7 and 19 the invariant classes are found by
+  complete lattice enumerations with certified pruning. For the six types of
+  elements of order 2 and 3 the three order-3 types and the involution fixing
+  two skew lines are settled by an argument on the fixed lines, the involution
+  without fixed points by the value d_H = 2 of a Smith normal form, and the
+  homologies of order 2 by counting arguments with exact certificates reducing
+  to thirteen satisfiability problems whose solver refutations are verified.
+  Whether there is a class with parameter 25 and trivial stabiliser is not
+  decided. The deposit carries the paper in house format, the supplement and
+  its proof check, the Lean 4 core and its battery records, the prior-art
+  gate, the blind restatement, layers 14-15, and the overlapping vendor
+  reviews with their triage.
